@@ -1,0 +1,11 @@
+/* Editing / Live Preview */
+.HyperMD-codeblock {
+  white-space: pre !important;
+  overflow-x: auto;
+}
+
+/* Reading View */
+pre > code,
+code[class*="language-"] {
+  white-space: pre !important;
+}

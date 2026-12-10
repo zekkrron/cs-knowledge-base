@@ -1,6 +1,7 @@
 {
   "enabledCssSnippets": [
-    "print-fit"
+    "print-fit",
+    "code-block"
   ],
   "cssTheme": "",
   "accentColor": "",

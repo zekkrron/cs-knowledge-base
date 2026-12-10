@@ -8,6 +8,9 @@ updated: 2026-11-09
 > [!abstract] Priority #1. Mini designs: [[MD-16 - Time-Sortable ID and Token Generator|MD-16]] (short codes) → [[MD-19 - Baseline Scaling Path|MD-19]] + [[MD-11 - Multi-Tier Hot-Key Shield|MD-11]] (redirect read path) → [[MD-14 - Streaming Window Watermark and Top-K Pipeline|MD-14]] (click analytics) → [[MD-20 - Partitioning Shard Keys and Resharding|MD-20]] (storage growth) → [[MD-02 - Traffic Shaper Rate Limiter and Waiting Room|MD-02]] (abuse) → [[MD-21 - Multi-Region Replication and Disaster Recovery|MD-21]] (regions).
 > The hard part: a redirect path that answers in a few milliseconds for billions of clicks a day, with code generation that never collides and is not guessable, while analytics and abuse checks stay **off** that path.
 
+> [!info] Map entries this problem uses
+> [[03 - Scaling Reads Writes and Data#Globally unique IDs across shards|Short codes]] · [[09 - APIs Networking and Realtime#URL shortener: 301 or 302?|301 vs 302]] · [[03 - Scaling Reads Writes and Data#Read QPS too high for the primary|Read path]] · [[07 - Caching and the Edge#Hot key saturates one cache node|Viral link]] · [[07 - Caching and the Edge#Requests for keys that don't exist hit the database every time (cache penetration)|Scrapers and misses]] · [[06 - Async Messaging and Workflows#Slow work sits on the user's request path|Clicks off the hot path]] · [[10 - Search Geo and Analytics#Distinct counts, heavy hitters, membership at huge scale|Unique clicks]] · [[03 - Scaling Reads Writes and Data#Should I shard? (data size)|When to shard]] · [[03 - Scaling Reads Writes and Data#Picking the shard key|Shard key]] · [[05 - Replication Consistency and Recovery#Writes from several regions|Two regions]] · [[07 - Caching and the Edge#Far-away users pay full round trips for static content|Edge]] · [[11 - Security#Scraping, bad bots, abusive clients|Abuse]]
+
 ---
 
 ## 1. Clarify Script

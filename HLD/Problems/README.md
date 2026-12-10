@@ -57,6 +57,28 @@ Applies to every problem note in the new format. The note structure (template in
 
 ---
 
+## Definition of Done
+
+A problem note is finished only when every box below is true. Writing the note is most of the work; the wiring is what makes it findable from the map, the mini designs and the tracker.
+
+**The note itself**
+- [ ] Research done per the procedure above: 10–20 dated reports, tallied, and the `## Evidence` table filled in before `## Sources`.
+- [ ] Every ladder step has an `Evidence:` line with confidence; twist cards are grouped into *Most asked* and *Lower priority (recall / judgement)*.
+- [ ] Every number is sourced with a date or marked *assumed*.
+- [ ] One Mermaid diagram for V0 and one after each ladder step, each showing the whole system.
+- [ ] *Map entries this problem uses* callout under the abstract, linking exact headings in the [[25 - Problem to Solution Map]] files.
+- [ ] No MD mechanics re-explained: problem-specific choice and numbers, then the MD link.
+
+**Wiring**
+- [ ] [[25 - Problem to Solution Map]]: any symptom the walk needs that has no entry gets one (with evidence); where this problem is the clearest worked example of an entry, add it to that entry's **Depth** line.
+- [ ] [[12 - Mini Designs]]: the problem → MD row lists exactly the MDs the note uses; any new MD has its own note.
+- [ ] *The list* above: add a row (number, link, deep dive on the board).
+- [ ] [[HLD/README]] *Problems* table: add a row.
+- [ ] [[Interview Question Priority]]: the entry links the note.
+- [ ] [[LLD and HLD Tracker]]: plain text becomes a link and the box is ticked.
+
+---
+
 ## NotebookLM Bundle (made only on request)
 
 A problem note leans on mini designs in separate files, so for NotebookLM it is uploaded as **one Markdown bundle**: the problem note plus the mini designs it uses. The narration stays on the problem; the mini designs are context. Bundles live in `HLD/bundles/` (gitignored) and are rebuilt whenever asked.

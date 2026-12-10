@@ -30,7 +30,7 @@ The questions most likely to appear anywhere, and the ones Indian companies lean
 
 | # | Question | Indian flavour | Core patterns it teaches |
 |---|---|---|---|
-| 1 | **URL Shortener** (TinyURL/Bitly) | Flipkart, Amazon screens | Key generation (base62), read-heavy caching, capacity maths, 301 vs 302 analytics |
+| 1 | **URL Shortener** (TinyURL/Bitly) · [[13 - URL Shortener\|note]] | Flipkart, Amazon screens | Key generation (base62), read-heavy caching, capacity maths, 301 vs 302 analytics |
 | 2 | **Rate Limiter** (distributed) | Razorpay, Swiggy, any API platform | Token bucket vs sliding window, atomic Redis/Lua, fail-open vs fail-closed |
 | 3 | **Notification System** (push, SMS, email) | Flipkart, Meesho, Razorpay (reported senior question) | Fan-out over queues, priority lanes (OTP vs marketing), retries, DLQ, dedup, provider failover |
 | 4 | **Chat / Messaging** (WhatsApp, Slack) | Common everywhere | WebSockets at scale, per-conversation ordering, delivery receipts, presence, group fan-out |
@@ -38,7 +38,7 @@ The questions most likely to appear anywhere, and the ones Indian companies lean
 | 6 | **Payment System / Payment Gateway** (Stripe, Razorpay, UPI flows) | Razorpay, PhonePe, Paytm, CRED, every fintech | Idempotency keys, double-entry append-only ledger, sagas, reconciliation, webhooks |
 | 7 | **Ride Hailing** (Uber/Ola) | Uber Bengaluru, Ola, Rapido | Geospatial index (geohash/H3), high-rate location writes, matching, surge |
 | 8 | **Food Delivery / Order Management + Live Tracking** (Swiggy/Zomato) | Swiggy, Zomato, Zepto, Blinkit | Order state machine, sync vs async paths, real-time tracking over WebSockets, dispatch, ETA |
-| 9 | **Ticket / Seat Booking** (BookMyShow, Ticketmaster) | BookMyShow, Paytm Insider, IRCTC-style | Contended inventory, seat holds with TTL, double-booking prevention, waiting room |
+| 9 | **Ticket / Seat Booking** (BookMyShow, Ticketmaster) · [[06 - Seat Booking\|note]] | BookMyShow, Paytm Insider, IRCTC-style | Contended inventory, seat holds with TTL, double-booking prevention, waiting room |
 | 10 | **E-commerce Inventory and Flash Sale** (Big Billion Day, Zepto dark stores) | Flipkart, Amazon India, Zepto, Meesho | Atomic stock decrement, reservations with expiry, hot keys, overselling, queue-based admission |
 
 ---

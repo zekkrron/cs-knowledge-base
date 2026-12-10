@@ -379,6 +379,11 @@ created: YYYY-MM-DD
 
 > [!abstract] Priority #N. Mini designs: MD-a (role) → MD-b (role) → ... The hard part, in one sentence.
 
+> [!info] Map entries this problem uses
+> [[<map file>#<entry heading>|<short label>]] · ... (one link per Problem to Solution Map entry the walk relies on, in the order the walk meets them)
+
+---
+
 ## 1. Clarify Script
 Questions to ask, the default assumption for each, and the twist card that applies if the answer differs.
 
@@ -401,6 +406,8 @@ Trigger (the number and the maths) → what breaks → the change → the trade-
 ## 7. Twist Cards
 Problem-specific follow-ups across consistency, features, failures, cost, multi-region, compliance, abuse and Indian-scale spikes.
 Each card: what the interviewer says → what it hits → the answer → which version it attaches to.
+### Most asked
+### Lower priority (recall / judgement)
 
 ## 8. Break It
 | Failure | What you say |
@@ -408,6 +415,9 @@ Each card: what the interviewer says → what it hits → the answer → which v
 ## 9. Operations and Cost
 
 ## 10. One-Minute Close
+
+## Evidence
+| Follow-up | Reports | Count | Placed as | Deep dive? |
 
 ## Sources
 ## Related Notes
@@ -420,6 +430,9 @@ Each card: what the interviewer says → what it hits → the answer → which v
 - An MD never carries one problem's numbers as if they were universal. Problem-specific numbers belong in the problem note; the MD gives ranges.
 - **One Mermaid diagram per version, V0 and every ladder step.** Each ladder diagram shows the whole system as it stands after that step (not only the new boxes), so V0 → V1 → … reads as the board you'd redraw in the round. Keep earlier boxes and add the new ones.
 - In a 45-minute round you reach V0 plus one or two ladder steps or twist cards. The rest of the note exists so that whichever way the interviewer turns, the answer is already written.
+- **Map entries callout.** Under the abstract, link every [[25 - Problem to Solution Map]] entry the walk relies on, to the exact heading, with a short label. If the walk needs a symptom → options → default that has no map entry yet, add the entry to the right map file (with its evidence) rather than explaining it only in the problem note.
+- **Evidence and Sources.** Every ladder step carries an `Evidence:` line with confidence; twist cards are split into *Most asked* and *Lower priority*; the `## Evidence` tally table sits before `## Sources`. Procedure: `HLD/Problems/README.md`, *Researching and Prioritising a Problem*.
+- **A problem isn't done until its links are wired.** The checklist is in `HLD/Problems/README.md`, *Definition of Done*.
 
 ---
 
