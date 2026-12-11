@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prep timeline</title>
+<meta name="claude:search" content="A study and job-hunt timeline drawn as a hand-lettered Gantt chart. Phases run left to right from a syllabus sprint through systems design, revision and job hunting, a notice period and a builder phase, with lanes for study, phone revision, laptop practice, daily habits and life outside study. A roadmap or season plan for interview preparation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday planning, the person's own chart redrawn
+   IDEA their hand-lettered season roadmap, kept in its own look
+   PICTURE the Gantt itself: phases across, lanes down, today marked
+   COLOUR white ground, ink, working blue, red for today, amber life, violet builder
+   TYPE Kalam for phase names and dates + Inter for text
+   LAYOUT title over the chart; chart scrolls sideways on phones with the lane labels pinned */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#16181d,#e9ebf0);--soft:light-dark(#5b6170,#a4abba);--rule:light-dark(#d9dce3,#2a2f38);--blue:light-dark(#1f63e6,#5b8cff);--blue2:light-dark(#c9d6ff,#2a3c78);--red:light-dark(#e0412f,#ff6b5a);--redbg:light-dark(#fdf1ee,#231715);--amber:light-dark(#d18a12,#e8a83a);--amberbg:light-dark(#fff7e6,#241d10);--violet:light-dark(#8a2be2,#b48cff);--grey:light-dark(#eef0f4,#1b1f26)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font:700 clamp(32px,5vw,46px)/1.05 Kalam,cursive;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--soft);margin:0;max-width:70ch}
+.hint{display:none;color:var(--soft);font-size:13px;margin:10px 0 0}
+@media(max-width:900px){.hint{display:block}}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gantt{min-width:1340px;padding:0 max(4vw,16px) 8px 0}
+.row{display:grid;grid-template-columns:210px minmax(0,1fr);border-top:1px solid var(--rule)}
+.row.nob{border-top:0}
+.lab{position:sticky;left:0;z-index:3;background:var(--bg);padding:14px 14px 14px max(4vw,16px)}
+.lab b{display:block;font-weight:600;font-size:16px}
+.lab small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+.grp .lab{font-weight:600;color:var(--soft);font-size:14px;padding-top:18px;padding-bottom:4px}
+.trk{position:relative;min-height:56px}
+.vl{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--rule);pointer-events:none}
+.today{position:absolute;top:0;bottom:0;border-left:2px solid var(--red);opacity:.5;pointer-events:none;z-index:1}
+.hot{position:absolute;top:0;bottom:0;background:var(--redbg);pointer-events:none}
+.bar{position:absolute;top:12px;height:32px;border-radius:16px;background:var(--blue);color:#fff;font-weight:600;font-size:13px;padding:0 14px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;z-index:2}
+.bar.ghost{background:transparent;color:var(--blue);border:2px dashed var(--blue)}
+.bar.dash{background:transparent;color:var(--violet);border:2px dashed var(--violet)}
+.bar.stripe{background:repeating-linear-gradient(90deg,var(--blue2) 0 12px,var(--blue) 12px 16px);color:var(--ink)}
+.bar.stripe span,.bar.week span{background:var(--bg);padding:1px 6px;border-radius:6px}
+.bar.week{background:repeating-linear-gradient(90deg,var(--blue2) 0 34px,var(--blue) 34px 38px);color:var(--ink)}
+.bar.out{background:transparent;color:var(--violet);border:2px solid var(--violet)}
+.bar.vio{background:var(--violet)}
+.note{position:absolute;font-size:13.5px;line-height:1.4;z-index:2}
+.note strong{font-weight:600}
+.box{position:absolute;top:10px;bottom:10px;border-radius:12px;padding:10px 16px;z-index:2}
+.box h3{font:700 20px/1.1 Kalam,cursive;margin:0 0 4px}
+.box p{margin:0;font-size:14px}
+.box.down{background:var(--grey);border:1.5px solid var(--rule)}
+.box.up{background:var(--amberbg);border:1.5px solid var(--amber)}
+.box.up h3{color:var(--amber)}
+.ms{position:absolute;top:4px;z-index:2;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.ms .d{font:700 21px/1.1 Kalam,cursive}
+.ms .e{font-size:12px;color:var(--soft)}
+.ms .l{color:var(--soft);font-size:13px}
+.axis{position:absolute;left:0;right:0;bottom:12px;height:2px;background:var(--ink)}
+.dot{position:absolute;bottom:6px;width:14px;height:14px;border-radius:50%;background:var(--ink);transform:translateX(-50%);z-index:2}
+.dot.est{background:var(--bg);border:2.5px solid var(--ink)}
+.pill{position:absolute;bottom:-2px;transform:translateX(-50%);background:var(--red);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:8px;z-index:4}
+.ph{position:absolute;top:10px;padding-right:18px;z-index:2}
+.ph h2{font:700 24px/1.1 Kalam,cursive;margin:0}
+.ph.now h2{color:var(--red)}
+.ph .n{color:var(--soft);font-size:13px}
+.ph p{margin:6px 0 0;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px;border-top:1px solid var(--rule)}
+.cols h2{font:700 24px/1.1 Kalam,cursive;margin:0 0 8px}
+.cols ul{margin:0;padding-left:18px}
+.cols li{margin:0 0 6px}
+</style>
+</head>
+<body>
+<header class="band">
+<h1>Prep timeline</h1>
+<p class="sub">Redrawn on 11 Dec 2026 from the decisions made since the 29 Nov version. Theory moves to the phone, typing stays at the laptop, and the hunt starts warm on 1 Feb.</p>
+<p class="hint">Scroll the chart sideways; lane names stay pinned.</p>
+</header>
+<div class="scroll"><div class="gantt" id="g"></div></div>
+<section class="band cols">
+<div>
+<h2>Changed since 29 Nov</h2>
+<ul>
+<li><strong>Job hunting</strong> is weekly networking until 31 Jan, then the daily loop. Not applying now is your call, and the network makes February start warm.</li>
+<li><strong>LLD + HLD</strong> has a cut line: the top 8–10 of each tracker list by 31 Jan, and anything left becomes a lighter note in February.</li>
+<li><strong>Revision splits by device:</strong> theory drills on the phone, LLD typing and DSA at the laptop.</li>
+<li><strong>LLD typing practice</strong> gets its own lane, graded by your own JUnit tests.</li>
+<li><strong>A setup weekend</strong> at the end of January builds the drill skills and moves the Ratta Sheet into the vault.</li>
+<li><strong>A frontier slot</strong> (optional) lets new material in from February without competing with core.</li>
+</ul>
+</div>
+<div>
+<h2>How it runs</h2>
+<ul>
+<li><strong>Phone first:</strong> Remote Control to the laptop. If it's down, a cloud session on the GitHub repo. If both are down, read in Obsidian on the phone.</li>
+<li><strong>Push before leaving home</strong>, so the cloud and the phone see what the laptop sees.</li>
+<li><strong>Core builds a backlog, frontier never does.</strong> Skipping a week of core means catching up; skipping frontier costs nothing.</li>
+<li><strong>Cloud edits land on a branch:</strong> merge them before working on the laptop again.</li>
+</ul>
+</div>
+</section>
+<script>
+{
+const D=(s)=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).getTime()};
+const M=[['2026-11-29',0],['2026-12-14',.16],['2027-01-31',.34],['2027-05-13',.62],['2027-07-13',.81],['2027-09-11',1]].map(([d,x])=>[D(d),x]);
+const X=(s)=>{const t=D(s);if(t<=M[0][0])return 0;for(let i=1;i<M.length;i++){if(t<=M[i][0]){const[a,xa]=M[i-1],[b,xb]=M[i];return xa+(t-a)/(b-a)*(xb-xa)}}return 1};
+const P=(x)=>(x*100).toFixed(2)+'%';
+const TODAY='2026-12-11';
+const lines=M.slice(0,5).map(([,x])=>x);
+const deco=(hot)=>(hot?`<div class="hot" style="left:0;width:${P(X('2026-12-14'))}"></div>`:'')+lines.map(x=>`<div class="vl" style="left:${P(x)}"></div>`).join('')+`<div class="today" style="left:${P(X(TODAY))}"></div>`;
+const bar=(a,b,t,c='')=>`<div class="bar ${c}" style="left:${P(X(a))};width:calc(${P(X(b)-X(a))} - 4px)">${c==='stripe'||c==='week'?`<span>${t}</span>`:t}</div>`;
+const note=(a,t,w)=>{const x=X(a);const right=x>.7;return `<div class="note" style="${right?`right:${P(1-X(w||'2027-09-11'))}`:`left:${P(x)}`};top:52px;max-width:${w?`calc(${P(X(w)-x)} - 10px)`:'360px'};min-width:${w?'0':'200px'}">${t}</div>`};
+const ms=[['2026-11-29','29 Nov ’26','Start',''],['2026-12-14','14 Dec','Agentic done',''],['2027-01-31','31 Jan ’27','LLD + HLD done',''],['2027-05-13','~13 May','Offer in hand, resign','est. Apr–Jun'],['2027-07-13','~13 Jul','Final company locked','60-day notice'],['2027-09-11','∞','App income = freedom','']];
+const ph=[['2026-11-29','2026-12-14','Agentic sprint','15 days · you are here','One subject only. 14 Dec is the worst case; finish early if you can.',1],['2026-12-14','2027-01-31','Systems design','48 days','LLD + HLD, must-do list first. Work is heavy (Titan V2), so the cut line protects 31 Jan.'],['2027-01-31','2027-05-13','Sharpen & hunt','102 days (est.)','No new syllabus. Theory on the phone, typing at the laptop, apply hard through the network you built.'],['2027-05-13','2027-07-13','Notice-period hunt','61 days (est.)','Offer in hand, pressure off. Keep everything warm and interview for something better.'],['2027-07-13','2027-09-11','Builder mode','open-ended','Dailies stop. The app is the main work; one small revision slot keeps you ready.']];
+const lanes=[
+{h:118,b:'Life outside study',html:`<div class="box down" style="left:4px;width:calc(${P(X('2027-01-31'))} - 10px)"><h3>Heads down</h3><p>Syllabus first. Keep social plans light until 31 Jan.</p></div><div class="box up" style="left:calc(${P(X('2027-01-31'))} + 4px);right:4px"><h3>Open up</h3><p>Still studying your best, but not burning the whole year. Meet people, go out more, take a 3–4 day trip.</p></div>`},
+{g:'Study track, one after another'},
+{b:'Agentic AI syllabus',html:bar('2026-11-29','2026-12-14','15 days')+note('2026-11-29','Topic notes, problems, problem → solution map, basics of agentic rounds','2026-12-14')},
+{b:'LLD + HLD syllabus',html:bar('2026-12-14','2027-01-31','48 days · must-do first')+bar('2027-01-31','2027-02-28','overflow','ghost')+note('2026-12-14','<strong>Must-do:</strong> top 8–10 LLD and top 8–10 HLD from the tracker, with full research. Anything left becomes a lighter note in February, read on the phone.','2027-03-20')},
+{b:'Setup weekend',s:'about an hour',html:bar('2027-01-23','2027-01-31','')+note('2027-01-31','/drill, /ratta and /coach skills with one log file · Ratta Sheet moved from the Google Doc into the vault · Frontier.md · one test cloud session','2027-04-10').replace('left:','left:calc(6px + ').replace('%;top:52px','%);top:16px')},
+{g:'On the phone · theory by voice or typing'},
+{b:'Revise Agentic + LLD + HLD',s:'/drill, core pool',html:bar('2027-01-31','2027-07-13','163 days (est.) · core first, always')+note('2027-01-31','<strong>Agentic:</strong> problems, drills, the problem → solution map and the topic notes it opens. <strong>LLD:</strong> problems, patterns, idioms. <strong>HLD:</strong> problems, the map and its topic notes. Missed questions return the next day, solid ones in two weeks.','2027-07-13')},
+{b:'Frontier slot',s:'optional · new territory',html:bar('2027-01-31','2027-07-13','1 in ~10 questions, only when core is not behind','dash')+note('2027-01-31','Taught first, then asked. Skipping it never builds a backlog. Gaps found in core drills go first (locks, testing), Spring AI later.','2027-07-13')},
+{g:'At the laptop · mornings, nights, weekends'},
+{b:'LLD typing',s:'Java by hand',html:bar('2027-01-31','2027-07-13','2 timed V0 rebuilds a week')+note('2027-01-31','Type V0 from scratch in 50 or 90 minutes, run that problem’s JUnit tests on it, then compare with the reference. Idioms typed from memory until they come out without thinking.','2027-07-13')},
+{b:'DSA practice (proper)',html:bar('2027-01-31','2027-07-13','163 days (est.)')+note('2027-01-31','Concept Basis by topic, random 1700–2200 (work the approach with /coach on the phone, type it at home), Codeforces kept minimal.','2027-07-13')},
+{b:'HLD drawing',s:'a few days',html:bar('2027-03-01','2027-03-10','')+note('2027-03-10','Before the first design rounds (date est.). Knowing what to draw is the hard part, and that’s covered.','2027-05-13').replace('left:','left:calc(6px + ').replace('%;top:52px','%);top:16px')},
+{g:'Ongoing · miss max 1 day'},
+{b:'DSA ratta sheet',s:'3–5 questions a day',html:bar('2026-11-29','2027-07-13','daily · until job locked','stripe')+note('2027-01-31','From February in the vault: /ratta writes the answer in your format and ticks the checklist.','2027-07-13')},
+{b:'Job hunting',s:'network, apply, follow up',html:bar('2026-11-29','2027-01-31','weekly · 20 min','week')+bar('2027-01-31','2027-07-13','daily · ~30 min','stripe')+note('2026-11-29','~20 LinkedIn invites (NSUT first), after-accept messages; profile and portal setup once.','2027-01-31')+note('2027-01-31','Referrals from warm contacts first, then applications and follow-ups. Log which channel gets interviews and drop the rest.','2027-07-13')},
+{b:'Resume perfection',s:'tweak a little, by phone',html:bar('2026-11-29','2027-07-13','regular · until job locked','stripe')},
+{g:'After lock-in'},
+{b:'Revision + expansion',s:'one combined track',html:bar('2027-07-13','2027-09-11','small slot · ongoing →','out')},
+{b:'Consumer app',s:'research, plan, build',html:bar('2027-07-13','2027-09-11','main focus · ongoing →','vio')}
+];
+const g=document.getElementById('g');
+const head=`<div class="row nob"><div class="lab"></div><div class="trk" style="height:112px">${ms.map(([d,a,b,e],i)=>{const x=X(d);const al=i===0?'translateX(0)':i===ms.length-1?'translateX(-100%)':'translateX(-50%)';return `<div class="ms" style="left:${P(x)};transform:${al};text-align:${i===0?'left':i===ms.length-1?'right':'center'}"><div class="d">${a}</div><div class="l">${b}</div>${e?`<div class="e">${e}</div>`:''}</div>${i<ms.length-1?`<div class="dot ${i>2?'est':''}" style="left:${P(x)}"></div>`:''}`}).join('')}<div class="axis"></div><div class="pill" style="left:${P(X(TODAY))}">TODAY</div></div></div>`;
+const phases=`<div class="row nob"><div class="lab"><small style="font-weight:600;font-size:14px">Season and mindset</small></div><div class="trk ph-trk">${deco(1)}${ph.map(([a,b,n,d,t,now])=>`<div class="ph ${now?'now':''}" style="left:calc(${P(X(a))} + 12px);width:calc(${P(X(b)-X(a))} - 12px)"><h2>${n}</h2><div class="n">${d}</div><p>${t}</p></div>`).join('')}</div></div>`;
+g.innerHTML=head+phases+lanes.map(l=>l.g?`<div class="row grp"><div class="lab">${l.g}</div><div class="trk" style="min-height:0">${deco(1)}</div></div>`:`<div class="row"><div class="lab">${l.b?`<b>${l.b}</b>`:''}${l.s?`<small>${l.s}</small>`:''}</div><div class="trk" ${l.h?`style="height:${l.h}px"`:''}>${deco(1)}${l.html}</div></div>`).join('');
+const fit=()=>{for(const t of g.querySelectorAll('.trk')){if(t.style.height||t.style.minHeight==='0px')continue;let h=t.classList.contains('ph-trk')?0:56;for(const n of t.querySelectorAll('.note,.ph'))h=Math.max(h,n.offsetTop+n.offsetHeight+14);if(h)t.style.minHeight=h+'px'}};
+const ro=new ResizeObserver(fit);ro.observe(g);
+document.fonts&&document.fonts.ready.then(fit);
+}
+</script>
+</body>
+</html>

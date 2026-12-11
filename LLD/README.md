@@ -5,9 +5,8 @@ Low Level Design notes.
 | Folder | What it covers |
 |---|---|
 | [[LLD/Concurrency/README\|Concurrency]] | Threads, locks, the Java memory model, concurrent collections, executors, classic concurrent problems |
-| [[LLD/Foundations/README\|Foundations]] | Exception handling, value objects, object modelling, state machines, generics, collections, DI and layering, testability |
+| [[LLD/Foundations/README\|Foundations]] | Exception handling, value objects, object modelling, state machines, generics, collections, DI and layering, testability; SOLID principles in `SOLID Principles/` |
 | `Patterns/` | Design patterns (creational, structural, behavioural) |
-| `Sanket Singh Course/` | Course record notes (SOLID, Simple Rule Engine) |
 | [[LLD/Problems/README\|Problems]] | Researched LLD / machine-coding problem notes: V0, extension ladder E1–E4, review cards |
 | `Code/` | Maven project with all LLD code: two self-contained packages per problem (`v0`, `full`) and JUnit tests. Run `.\mvnw.cmd test` inside it |
 | [[Problem Catalog]] | Every LLD problem by archetype, market priority (Oct 2026) and study order |
@@ -17,7 +16,7 @@ Low Level Design notes.
 
 Upload one note as the NotebookLM source, then Studio → Audio Overview → customise, paste the prompt, generate. Use **Interactive mode → Join** to ask questions by voice. **Problems** use a bundle of note plus code and their own prompt: see [[LLD/Problems/README|Problems README]], "NotebookLM bundle".
 
-**Theory notes** (`Concurrency/`, `Foundations/`, `Patterns/`, `Sanket Singh Course/`):
+**Theory notes** (`Concurrency/`, `Foundations/`, `Patterns/`):
 
 ````text
 Explain this low-level-design note to someone preparing for an SDE interview where they must write working Java, following the note's own order, section by section. Do not reorder, skip or jump ahead.

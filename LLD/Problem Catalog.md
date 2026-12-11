@@ -454,7 +454,7 @@ Ordering logic: cheap pattern first-touches up front (they're the vocabulary eve
 | 4 | Builder Pattern: Itinerary & HTTP Request `[LLD Course Question]` | Small and mechanical. Builder never sticks until you've written a fluent chain. |
 | 5 | Object Cloning Utility (Prototype) `[LLD Course Question]` | Deep vs shallow copy is a *coding* lesson, not a diagram lesson. |
 | 6 | In-Memory Cache with Multiple Eviction Policies `[LLD Course Question]` | HashMap + doubly linked list internals. Cannot be dictated. |
-| 7 | Simple Rule Engine `[LLD Course Question]` | Already in progress. Specification composition. |
+| 7 | Simple Rule Engine `[LLD Course Question]` | Specification composition. |
 | 8 | Text Editor (Undo/Redo Engine) `[LLD Course Question]` | Command + Memento. The undo stack only makes sense once you've built it. |
 | 9 | Middleware Framework `[LLD Course Question]` | Chain of Responsibility. The `next()` handoff is the whole lesson. |
 | 10 | Modular Logging Framework (log4j style) `[LLD Course Question]` | P0 at Amazon. Appenders + levels + formatters, three extension axes at once. |

@@ -53,7 +53,7 @@ class ParkingLot {
 }
 ```
 
-- Use inheritance only for a genuine **is-a** with a **stable** hierarchy where subclasses honour the parent's contract (Liskov substitution); otherwise prefer interfaces + composition. The SOLID notes go deeper ([[LLD/Sanket Singh Course/01 - SOLID Principles/01 - Single Responsibility Principle]]).
+- Use inheritance only for a genuine **is-a** with a **stable** hierarchy where subclasses honour the parent's contract (Liskov substitution); otherwise prefer interfaces + composition. The SOLID notes go deeper ([[LLD/Foundations/SOLID Principles/01 - Single Responsibility Principle]]).
 
 ---
 
