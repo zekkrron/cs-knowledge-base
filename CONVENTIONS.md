@@ -52,23 +52,26 @@ LLD/
 
 ```
 DSA/
-  Topics/           One folder per topic (e.g. Arrays/, Trees/, Graphs/)
-                    Each folder contains numbered MD files: 01 - <Topic>.md, 02 - <Topic>.md, etc.
-                    One special folder per topic: Indexing/ — contains MD files that map
-                    every question from the course to the thought process or pattern it teaches.
-  Ratta Sheet/      Standard/non-trivial questions to be memorised, not derived in an interview.
-                    One folder per section (e.g. Stack and Queue/, Arrays/, Graph/).
-                    Each folder holds numbered MD files: <Section> 1.md, <Section> 2.md, etc.
-                    Split into a new numbered file when one grows too long — no fixed count.
-  README.md
+  README.md         Map of the folder and which practice type lives where.
+  Ratta Sheet.md    THE list of standard questions to memorise. One tick per solved question,
+                    a link to its written answer, and the section → Answers/ folder mapping.
+  Answer Format.md  How an answer is written: the prompt and the vault formatting rules.
+  Coach Prompt.md   Socratic coach prompt for unstructured practice.
+  Practice Log.md   Unstructured practice (1700–2200 rated): one row per problem.
+  Concept Basis/    Structured: one file per topic, the minimal set of ideas, linking down to answers.
+  Answers/          Every written answer. One folder per topic, named after the Concept Basis topic.
+                    Files <Topic> 1.md, <Topic> 2.md … — append-only, 20 questions per file,
+                    never reordered, never moved between files.
+  maang.in/         Practice source: Vivek Gupta's course, one folder per course section, then topic.
+                    Notes map each question to the thought process it teaches and may link to Concept Basis.
 ```
 
-**Ratta Sheet source of truth:** lives in a Google Doc (needed during office hours where the
-vault isn't available). Content pasted into `temp.md` for conversion must be transcribed
-**exactly as given** — no rewording, paraphrasing, or restructuring of the explanation text.
+**Ratta Sheet source of truth:** `DSA/Ratta Sheet.md` since 14 Dec 2026 (imported from the Google Doc
+"copy of ratta", which stays read-only). Content pasted in for conversion must be transcribed
+**exactly as given**: no rewording, paraphrasing, or restructuring of the explanation text.
 Only the heading structure and bold labels are imposed on top of it.
 
-**Ratta Sheet answer format:** defined in one place, `DSA/README.md` → *Ratta Sheet Answer Format*. It holds the copyable Gemini prompt (Brute / Better / Optimal, each with Intuition, Explanation, Complexity, C++ Code) and the vault formatting rules the agent applies when transcribing.
+**Ratta Sheet answer format:** defined in one place, `DSA/Answer Format.md`. It holds the copyable prompt (Brute / Better / Optimal, each with Intuition, Explanation, Complexity, C++ Code) and the vault formatting rules the agent applies when transcribing.
 
 ---
 

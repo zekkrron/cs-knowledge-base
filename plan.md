@@ -17,6 +17,10 @@ Each top-level folder is one interview round, and these stay where they are:
 
 Other top-level folders support the rounds without being rounds themselves: `Languages/` (Java, Python, Go internals), `Resume/`, and `Job Hunt/` (a separate private repo, ignored by the vault). **Decided:** they stay at the top level beside the rounds.
 
+## Rule: no content or information is lost
+
+This rule applies to every phase. Moves and renames use `git mv`. Text that moves between files (for example, prompts leaving a README) is cut and pasted verbatim, then diff-checked. Nothing is deleted unless Akash names it in chat. Each move commit is checked before and after: same note count, every moved line still present somewhere, no broken links. Anything that would drop information, such as merging duplicates or dropping odd tags, is listed and asked about first, never done silently. The Google Doc is never touched.
+
 ## Current state (one level deep)
 
 - **Root:** `README.md`, `CONVENTIONS.md` (487 lines), `LLD and HLD Tracker.md`, plus stray files:
@@ -51,6 +55,79 @@ Other top-level folders support the rounds without being rounds themselves: `Lan
 - Deleted `prompt.md`, `temp.md` (the DSA workflow recreates it as a paste buffer), `.kiro/skills/aa/`, and the Agentic study scripts and outputs in `Job Hunt/Daily/` (`_evalstats.py`, `_roofline.py`, `_terms.py`, `_weights.py`, `_out.txt`, `_terms.txt`).
 - Moved `Prep Timeline.html` into a new root `Planning/` folder.
 
+### Phase 1.5: Folder structure, decided by discussion
+Goal: agree on a target layout for every folder before writing agent guidance, since `CLAUDE.md` and the skills will point at these paths. We discuss one folder at a time; each discussion ends in a short structure block in that folder's README (what lives where, and what never goes there), then the moves, with links rewritten and checked. One commit per folder.
+
+**First: a shared skeleton for round folders.** Most rounds already look alike: README, theory notes, problems, drills, generated output. Agree on common names and order (for example `Topics/`, `Problems/`, `Drills/`, `bundles/` ignored), so every round reads the same and the skills can rely on it.
+
+**Then folder by folder, in this order:**
+1. **`Planning/`**: what lives here. Candidates: the timeline, `plan.md`, `LLD and HLD Tracker.md` (now at the root), later the drill log and `Frontier.md`. File formats and naming for dated plans.
+2. **`LLD/`**: three layers (theory: Foundations with SOLID, Patterns, Concurrency; problems: Problems + Code; generated: bundles). Where `Problem Catalog.md` and `LLD Idioms.md` sit; whether SOLID gets numbering.
+3. **`HLD/`**: 25 numbered topic folders (84 files); `13 - Question Bank` versus `Problems/Interview Question Priority.md`; `15 - Out of Scope`; bundles.
+4. **`Agentic/`**: Topics, Problems, a one-file `Drills/`; the map and syllabus at the folder root.
+5. **`DSA/`** (in discussion; nothing moved yet). Draft layout:
+   ```
+   DSA/
+   ├── README.md          short map: which practice type lives where
+   ├── Ratta Sheet.md     the list you control (from the Google Doc): name · topic · source · sub-section · done (one tick) · link to answer
+   ├── Answer Format.md   moved out of README
+   ├── Coach Prompt.md    moved out of README
+   ├── Concept Basis/     structured ideas, unchanged; links down to answers
+   ├── Answers/           renamed from Ratta Sheet/; folder names follow Concept Basis
+   │   └── Arrays/ Arrays 1.md, Arrays 2.md …   append-only, 20 questions per file
+   ├── Practice Log.md    unstructured 1700–2200 practice: problem · rating · the trigger you missed
+   └── maang.in/          renamed from Topics/ (Vivek Gupta's course, a practice source); Indexing/ layer removed
+   ```
+   - **Decided:**
+     - Ratta and structured answers share one home, `Answers/`.
+     - Answer files sit in topic folders. They are append-only, with N questions per file, never reordered or moved.
+     - The Ratta Sheet is a list you control. The Google Doc stays read-only.
+     - maang.in stays separate under its own name; its notes may link to Concept Basis.
+     - 20 questions per answer file; keep `Practice Log.md` (decided 14 Dec).
+   - **Ratta Sheet facts (14 Dec):**
+     - The doc has 360 entries in 17 sections. The Design section is only a heading.
+     - 34 are ticked. A tick means *solved*, not written down.
+     - The vault has 21 written answers.
+     - 15 ticked questions have their answers in Gemini chats and will be added later as a solved-but-unwritten backlog.
+     - **One status only: a tick.** From now on, solving happens through Claude, which writes the answer as part of solving, so solved and written can't drift apart. Until the 15 Gemini answers are added, a ticked row without an answer link is the only sign of that backlog.
+   - **Cleanup during migration:**
+     - Duplicates: Pow(x, n), Assign Cookies, Sort Colors, Merge Intervals, Reverse LL, Floor/Ceil in BST, cycle detection in directed graphs.
+     - Entries that aren't questions belong in Concept Basis: complexity studies, subsequence theory, "requirements for a unique BT".
+     - Odd tags: "IDK", and wrong difficulties on LC 238 and LC 143.
+     - *House Robber III* has an answer in the vault but isn't on the list.
+   - **Section mapping (decided 14 Dec):** each doc section maps to one `Answers/` folder named after its Concept Basis topic:
+     - Arrays → `Arrays/`
+     - String → `Strings/`
+     - Binary Search → `Binary Search/`
+     - Linked List → `Linked List/`
+     - Recursion/Backtracking → `Backtracking/`
+     - Bit Manipulation → `Bit Manipulation/`
+     - Stack and Queue → `Stack and Queue/`
+     - Sliding Window 2 Pointer → `Sliding Window/` or `Two Pointers/`, by each question's own tag
+     - Heap → `Heap/`
+     - Greedy → `Greedy/`
+     - Binary Tree → `Binary Trees/`
+     - Binary Search Tree → `Binary Search Trees/`
+     - Graph → `Graphs/`
+     - DP → `Dynamic Programming/`
+     - Tries → `Tries/`
+     - Searching Sorting → `Sorting & Custom Comparators/`
+     - Internal Working → `Design/`
+
+     Questions stay in their doc section's folder even when a narrower topic exists (DSU, Intervals); Concept Basis cross-links by idea. Retrieval goes through Claude, so the mapping only has to be consistent.
+   - **Status:** done 14 Dec 2026.
+     - The 21 answers moved to `Answers/` and the course notes to `maang.in/`.
+     - The prompts were split out of the README verbatim.
+     - `Ratta Sheet.md` was built from the doc export: all 360 entries and 34 ticks checked, 20 answer links, plus House Robber III under "Answers not on the list".
+     - `CONVENTIONS.md` and the Cursor rule were updated.
+     - Not yet done:
+       - adding the 15 Gemini answers
+       - cleaning up duplicates and tags (needs Akash's OK first)
+       - 9 existing broken links inside Concept Basis (left for Phase 3)
+6. **`AI Assisted Coding Rounds/`** and **`HR/`**: both flat today; confirm that's enough.
+7. **Support folders**: `Languages/`, `Resume/` (does `docs/`, the work-system docs, belong here?), `Job Hunt/` (empty `People/` and `Processes/`).
+8. **Root**: what stays at the root (README, CONVENTIONS, plan.md?) and what moves into `Planning/`.
+
 ### Phase 2: Agent guidance foundation
 - Write a short root `CLAUDE.md` that acts as a router, not a copy of the conventions:
   - which README and which `CONVENTIONS.md` section to read for each round folder
@@ -62,15 +139,10 @@ Other top-level folders support the rounds without being rounds themselves: `Lan
 - A script lists broken wikilinks, orphan notes, missing or inconsistent frontmatter and tags, and empty or stub notes.
 - The output is a findings file. Nothing is fixed in this phase.
 
-### Phase 4: Structure decisions inside rounds
-- Generated `bundles/` folders: keep them inside `HLD/` and `LLD/`, or move them to one ignored `_bundles/` folder.
-- `DSA/Topics/`: fill it, fold it into Concept Basis, or remove it.
-- Every move is followed by a link rewrite and a broken-link check.
-
-### Phase 5: Fix lint findings
+### Phase 4: Fix lint findings
 - Work folder by folder, one commit per folder.
 
-### Phase 6: Skills, in the order they'll be needed
+### Phase 5: Skills, in the order they'll be needed
 1. `/problem-note`: writes an HLD or LLD problem note to the Definition of Done. This comes first because problem notes are next.
 2. `/bundle`: builds the NotebookLM bundle for a problem.
 3. `/lint`: reruns the Phase 3 checks.

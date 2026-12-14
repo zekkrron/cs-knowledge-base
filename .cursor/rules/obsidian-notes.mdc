@@ -26,17 +26,16 @@ belongs** — the destinations are fully specified below.
   One canonical note per concept, explained once and linked to from everywhere else.
 
 ### DSA
-- **Topics** — `DSA/Topics/<Topic Name>/`. One folder per topic.
-  Each folder holds numbered MD files: `01 - <Topic>.md`, `02 - <Topic>.md`, etc.
-  One special folder per topic: `Indexing/` — contains MD files that map every question
-  from the course to the thought process or pattern it teaches.
-- **Ratta Sheet** — `DSA/Ratta Sheet/<Section Name>/`. Standard/non-trivial interview
-  questions to memorise, not derive live. Source of truth is a Google Doc (needed during
-  office hours). Content pasted into `temp.md` must be transcribed **exactly as given** —
-  no rewording. Each folder holds numbered MD files: `<Section> 1.md`, `<Section> 2.md`, etc.
-  Answer format and transcription rules: `DSA/README.md` → *Ratta Sheet Answer Format*
-  (Brute / Better / Optimal; bold Intuition, Explanation, Complexity, Code labels; C++).
-  Impose headings and bold labels, never reword.
+- **Ratta Sheet** — `DSA/Ratta Sheet.md` is the list (one tick per solved question, link to
+  its answer, section → folder mapping). The Google Doc "copy of ratta" is read-only.
+- **Answers** — `DSA/Answers/<Topic>/<Topic> N.md`, topic names follow `DSA/Concept Basis/`.
+  Append-only, 20 questions per file, never reordered or moved. Pasted content must be
+  transcribed **exactly as given** — no rewording. Format and transcription rules:
+  `DSA/Answer Format.md` (Brute / Better / Optimal; bold Intuition, Explanation, Complexity,
+  Code labels; C++). Impose headings and bold labels, never reword.
+- **maang.in** — `DSA/maang.in/<Course Section>/<Topic>/`: notes mapping each course question
+  to the thought process or pattern it teaches.
+- **Practice Log** — `DSA/Practice Log.md`, one row per unstructured practice problem.
 
 ## Extraction Checklist — run on every module
 
