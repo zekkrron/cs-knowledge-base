@@ -104,6 +104,58 @@ Asked increasingly in general SWE loops at companies shipping AI features, and a
 
 ---
 
+## Light Rounds: What Entry-Level HLD Asks
+
+> [!info] Moved here word for word from the old Question Bank (Dec 2026)
+> Distilled in Sep 2026 from fresher loops, Hello Interview's "in a hurry" material, Grokking's problem set and Indian product-company write-ups. The tiers here are for **intern, entry-level and "light HLD" rounds**; they are separate from Tiers 1–3 above, which rank for SDE 1 to SDE 3 and decide the order of work.
+
+The designs cluster into three tiers by how often they come up. Tier 1 should be walkable cold; Tier 3 only needs the shape.
+
+### Tier 1 — treat as certain enough to walk cold
+
+These dominate intern, entry-level, and "light HLD" loops.
+
+| # | Design | Notes |
+|---|---|---|
+| 1 | [[13 - URL Shortener\|URL shortener]] | |
+| 2 | [[MD-02 - Traffic Shaper Rate Limiter and Waiting Room\|Rate limiter]] | |
+| 3 | [[MD-09 - Multi-Lane Priority Queue Retry and Vendor Failover Hub\|Notification system]] | Email / push / SMS, sometimes "notify users that X happened" |
+| 4 | [[MD-01 - Stateful Connection and Realtime Push Mesh\|1-1 chat]] | |
+| 5 | "Scale **this CRUD**" | A resume feature: auth, the feed of *your* app, file upload |
+
+### Tier 2 — very common once they want a "system"
+
+| # | Design | Full walk |
+|---|---|---|
+| 6 | News feed / Twitter-lite | |
+| 7 | File storage / share link | [[MD-03 - Presigned Direct-to-Blob Multipart and Chunk Sync Engine|MD-03]] |
+| 8 | Pastebin | |
+| 9 | Unique ID generator | Often inside #1 |
+| 10 | Autocomplete | |
+| 11 | E-commerce: cart / checkout / inventory | [[MD-06 - Distributed Saga and Compensating State Machine|MD-06]] · [[MD-04 - High-Contention Reservation and TTL Lease Sweeper|MD-04]] |
+| 12 | Ticket booking / BookMyShow-lite | [[06 - Seat Booking]] |
+| 13 | Payments backend | State + idempotency, not PCI. [[MD-05 - Immutable Double-Entry Ledger and Reconciliation Loop|MD-05]] |
+
+### Tier 3 — know the shape, 10-minute sketch
+
+| # | Design | Notes |
+|---|---|---|
+| 14 | Nearby places / drivers | |
+| 15 | Ride matching | |
+| 16 | Video upload + stream | CDN + transcode |
+| 17 | Web crawler | |
+| 18 | Search | Index pipeline |
+| 19 | Metrics / logging pipeline | [[20 - Data Processing and Analytics]] |
+| 20 | Leaderboard | Redis sorted set. (Typeahead is already #10.) |
+
+### The classic Grokking list
+
+This is for coverage; not all of it is asked at entry level: TinyURL, Pastebin, Instagram, Dropbox, Messenger, Twitter, YouTube, typeahead, rate limiter, Twitter search, crawler, newsfeed, Yelp, Uber, Ticketmaster.
+
+> [!tip] If you own Tier 1–2, Tier 3 is "same blocks, different noun."
+
+---
+
 ## Suggested Order of Work
 
 1. Tier 1 in order (10 questions). Each one introduces the patterns the rest reuse: key generation and caching, rate limiting, queues and fan-out, real-time connections, feeds, money and idempotency, geo, order state machines, contended inventory.

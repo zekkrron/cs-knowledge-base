@@ -75,9 +75,8 @@ Goal: agree on a target layout for every folder before writing agent guidance, s
    └── bundles/                   generated, ignored by Git, unchanged
    ```
    - **Checked:** all 89 notes present, 86 byte-identical, 3 READMEs edited on purpose, no newly broken links.
-   - **Still open (both notes left where they are):**
-     - `13 - Question Bank`: check it item by item against the map, then keep, retire or archive it.
-     - `15 - Out of Scope`: keep the name or rename it to `Backlog`.
+   - **Question Bank removed (19 Dec 2026):** sections A and C–F were already in the map. Section B (designs asked in light rounds) was not, so it moved word for word into `Problems/Interview Question Priority.md`. Number 13 stays empty and isn't reused.
+   - **`15 - Out of Scope` stays as it is:** it lists what we decided not to study, not a backlog.
 4. **`Agentic/`**: Topics, Problems, a one-file `Drills/`; the map and syllabus at the folder root.
 5. **`DSA/`** (in discussion; nothing moved yet). Draft layout:
    ```

@@ -37,7 +37,6 @@ HLD/
 | [[09 - Storage Search and Geo]] | S3, ES, geohash |
 | [[10 - Distributed Building Blocks]] | Hash ring, IDs, quorum |
 | [[11 - Services and Observability]] | Monolith vs MS, telemetry |
-| [[13 - Question Bank]] | Grill + prompts (folded into the map, Nov 2026) |
 | [[14 - Coordination and Concurrency]] | Locks, leases, fencing, SKIP LOCKED |
 | [[15 - Out of Scope]] | Named, not taught this week |
 | [[16 - Estimation and Decision Cheat Sheet]] | **Maths + the thresholds that pick the tech** |

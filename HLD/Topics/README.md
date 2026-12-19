@@ -16,6 +16,8 @@ updated: 2026-09-29
 
 The numbers are stable because every note links to folders by name. Renumbering would break those links, so grouping is done here instead.
 
+Gaps in the numbers are expected, and a freed number is not reused: 12 and 25 moved up to `HLD/`, and 13 (Question Bank) was folded into the map and [[Interview Question Priority]].
+
 | Group | Folder | What it covers |
 |---|---|---|
 | **Interview technique** | [[01 - How the Round Works]] | The script, what each level is graded on, red flags |
@@ -41,7 +43,6 @@ The numbers are stable because every note links to folders by name. Renumbering 
 | **Data at scale** | [[20 - Data Processing and Analytics]] | OLTP vs OLAP, warehouses, batch and stream processing |
 | **Problem → solution map** | [[25 - Problem to Solution Map]] | Every recurring design problem across the notes, mapped to its standard solutions, trade-offs and when to pick each |
 | **Mini designs** | [[12 - Mini Designs]] | Reusable sub-systems (MD-01 … MD-22) that problems are assembled from, plus a problem → MD map |
-| | [[13 - Question Bank]] | Concept grill with one-line answers (folded into the map, Nov 2026) |
 | **Backlog** | [[15 - Out of Scope]] | Named topics that don't have a note yet |
 
 ---
@@ -62,7 +63,7 @@ Read **aloud**. Silent reading does not survive a whiteboard. Each step ends wit
 | 8 | [[21 - Redis]] · [[22 - Elasticsearch]] · [[23 - MongoDB]] · [[24 - Cassandra and DynamoDB]] | For each tool, say how it fails over, how you'd pick its key, and what it can't do. |
 | 9 | [[25 - Problem to Solution Map]] | Read each heading and signal, say the options and the default out loud, then open the Answer callout. Start with the `strong` entries. |
 | 10 | [[12 - Mini Designs]] | Learn MD-19, MD-20 and MD-21 first (they appear in almost every problem), then the MDs of the next problem you'll do. Practise with [[13 - URL Shortener]] and [[06 - Seat Booking]]. |
-| 11 | [[13 - Question Bank]] | Concept grill out loud. |
+| 11 | [[25 - Problem to Solution Map#Failure Drill]] · [[25 - Problem to Solution Map#One-Liners and Red Flags]] | Concept grill out loud. |
 
 ---
 

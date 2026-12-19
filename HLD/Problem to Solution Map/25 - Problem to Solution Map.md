@@ -118,7 +118,7 @@ Answers interviewers have heard too often (each signals habit over judgement):
 
 ## What Is Deliberately Not Here
 
-Interview technique (the round script, how to draw) and the practice designs stay in their own notes: [[01 - How the Round Works]], [[12 - Mini Designs]]. Which designs get asked, and in what order, is in [[Interview Question Priority]]. The concept grills that used to live in [[13 - Question Bank]], [[05 - Databases/11 - Interview Questions]] and [[08 - Interview Questions]] are folded into the map files above (27 Nov 2026); the Kafka bank's long-form answers are still linked from the Depth lines. Topics without a note yet are in [[15 - Out of Scope]].
+Interview technique (the round script, how to draw) and the practice designs stay in their own notes: [[01 - How the Round Works]], [[12 - Mini Designs]]. Which designs get asked, and in what order, is in [[Interview Question Priority]]. The concept grills that used to live in the Question Bank (since removed), [[05 - Databases/11 - Interview Questions]] and [[08 - Interview Questions]] are folded into the map files above (27 Nov 2026); the Kafka bank's long-form answers are still linked from the Depth lines. Topics without a note yet are in [[15 - Out of Scope]].
 
 ## Related Notes
 
