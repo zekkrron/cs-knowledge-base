@@ -140,7 +140,7 @@ Goal: agree on a target layout for every folder before writing agent guidance, s
        - adding the 15 Gemini answers
        - cleaning up duplicates and tags (needs Akash's OK first)
        - 9 existing broken links inside Concept Basis (left for Phase 3)
-6. **`AI Assisted Coding Rounds/`** (settled 19 Dec 2026, no change) and **`HR/`** (audio prompt split out; question set under review, Akash feels there are too many).
+6. **`AI Assisted Coding Rounds/`** (settled 19 Dec 2026, no change) and **`HR/`** (done 19 Dec 2026): audio prompt split out; the 7 question notes (139 questions) moved unchanged into `Question Bank/`; `Stories.md` (10 slots) and `Direct Answers.md` (10 answers + fact sheet) added as empty templates for Akash to fill.
 7. **Support folders**: `Languages/`, `Resume/` (does `docs/`, the work-system docs, belong here?), `Job Hunt/` (empty `People/` and `Processes/`).
 8. **Root**: what stays at the root (README, CONVENTIONS, plan.md?) and what moves into `Planning/`.
 

@@ -4,17 +4,30 @@ created: 2026-09-18
 ---
 # HR
 
-> [!abstract] Company-agnostic HR / EM / hiring-manager questions. **Questions only.** Answers wait until [[Resume]] notes exist so STAR stories attach to real bullets, not invented ones.
+> [!abstract] Company-agnostic HR / EM / hiring-manager questions. Prepare about ten [[Stories]] and ten [[Direct Answers]]; the 139 questions in `Question Bank/` are for testing yourself, not for finishing. STAR stories attach to real [[Resume/README|Resume]] facts, not invented ones.
 
 This is **not** the Temple script. Same list at any product-startup backend loop. Company-specific "why us" is one blank you fill per process, not a second bank.
+
+## Structure
+
+```
+HR/
+  README.md            this map
+  Audio Prompts.md     NotebookLM Audio Overview prompt
+  Stories.md           about ten real stories, each listing the questions it can answer
+  Direct Answers.md    short non-story answers, plus the logistics fact sheet
+  Question Bank/       139 questions in 7 notes; pick at random and say which story fits
+```
+
+`HR/` covers what you did and how you behave, whoever asks (HR or the hiring manager). `Resume/` covers how the systems work.
 
 ## How this will get filled
 
 Everything eventually gets STAR (Situation, Task, Action, Result) — including "how do you resolve conflict," which they still want as a *time*, not a TED talk.
 
-When resume notes exist: pick **one primary story** per question family, reuse a story across at most two questions, never force a metric you will not defend. If a question is really a resume excavation, answer from the project file and only keep a 30-second HR wrap here.
+Pick **one primary story** per slot in [[Stories]]. One story can answer many questions, but don't tell it twice in the same interview. Never force a metric you will not defend. If a question is really a resume excavation, answer from the project file and only keep a 30-second HR wrap here.
 
-## Files
+## Question Bank
 
 | File | What |
 |---|---|
