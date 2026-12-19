@@ -7,7 +7,7 @@ created: 2026-12-14
 > [!abstract] The list of standard questions to memorise. Imported on 14 Dec 2026 from the Google Doc "copy of ratta" (360 entries, 34 ticked); from now on this file is the list.
 > - **Tick** = solved. Solving happens through Claude, which writes the answer as part of solving.
 > - **answer** link = the written answer in `Answers/<Topic>/<Topic> N.md` (append-only, 20 per file; format in [[Answer Format]]).
-> - A ticked row with no link is solved but not yet written. 15 such answers are in Gemini chats, to be added.
+> - Every ticked row has a written answer. On 19 Dec 2026, 15 rows that were ticked without one were unticked, to be solved again.
 > - Entry text is kept exactly as in the doc (tags, duplicates and all). Cleanup of duplicates and odd tags is a separate, approved-first step.
 
 ## Section to folder mapping
@@ -249,13 +249,13 @@ created: 2026-12-14
 - [x] Trapping Rainwater (Striver A2Z, Stack n Queue, Monotonic) · [[Stack and Queue 1#Trapping Rainwater (Striver A2Z, Stack n Queue, Monotonic)|answer]]
 - [ ] Sum of Subarray Minimums (Striver A2Z, Stack n Queue, Monotonic)
 - [ ] Sum of Subarray Ranges (Striver A2Z, Stack n Queue, Monotonic)
-- [x] Remove K Digits (Striver A2Z, Stack n Queue, Monotonic)
+- [ ] Remove K Digits (Striver A2Z, Stack n Queue, Monotonic)
 - [x] Largest Rectangle in a Histogram (Striver A2Z, Stack n Queue, Monotonic) · [[Stack and Queue 1#Largest Rectangle in a Histogram (Striver A2Z, Stack n Queue, Monotonic)|answer]]
 - [ ] Maximum Rectangles (Striver A2Z, Stack n Queue, Monotonic)
 
 - [ ] Sliding Window Maximum (Striver A2Z, Stack n Queue, Implementation)
 - [ ] Stock Span Problem (Striver A2Z, Stack n Queue, Implementation)
-- [x] Celebrity Problem (Striver A2Z, Stack n Queue, Implementation)
+- [ ] Celebrity Problem (Striver A2Z, Stack n Queue, Implementation)
 - [ ] LRU Cache (Striver A2Z, Stack n Queue, Implementation)
 - [ ] LFU Cache (Striver A2Z, Stack n Queue, Implementation)
 
@@ -269,7 +269,7 @@ created: 2026-12-14
 
 - [ ] Longest Substring Without Repeating Characters (Striver A2Z, Sliding, Medium)
 - [ ] Max Consecutive Ones III (Striver A2Z, Sliding, Medium)
-- [x] Fruit Into Baskets (Striver A2Z, Sliding, Medium)
+- [ ] Fruit Into Baskets (Striver A2Z, Sliding, Medium)
 - [ ] Longest Repeating Character Replacement (Striver A2Z, Sliding, Medium)
 - [ ] Binary Subarrays With Sum (Striver A2Z, Sliding, Medium)
 - [ ] Count number of Nice subarrays (Striver A2Z, Sliding, Medium)
@@ -297,21 +297,21 @@ created: 2026-12-14
 - [ ] Hand of Straights (Striver A2Z, heap, medium)
 
 - [ ] Design Twitter (Striver A2Z, heap, hard)
-- [x] Minimum Cost to Connect Sticks (Striver A2Z, heap, hard)
+- [ ] Minimum Cost to Connect Sticks (Striver A2Z, heap, hard)
 - [ ] Kth largest element in a stream of running integers (Striver A2Z, heap, hard)
 - [ ] Maximum Sum Combination (Striver A2Z, heap, hard)
 - [x] Find Median from Data Stream (Striver A2Z, heap, hard) · [[Heap 1#Find Median from Data Stream (Striver A2Z, heap, hard)|answer]]
-- [x] Top K Frequent Elements (Striver A2Z, heap, hard)
+- [ ] Top K Frequent Elements (Striver A2Z, heap, hard)
 
 - [ ] K Closest Points to Origin (Grind 75, heap, Medium)
 
 ## Greedy
 *Answers: `Answers/Greedy/`*
 
-- [x] Assign Cookies (Striver A2Z, greedy, easy)
+- [ ] Assign Cookies (Striver A2Z, greedy, easy)
 - [ ] Lemonade Change (Striver A2Z, greedy, easy)
 
-- [x] N meetings in one room (Striver A2Z, greedy, medium/hard)
+- [ ] N meetings in one room (Striver A2Z, greedy, medium/hard)
 - [ ] Jump Game \- I (Striver A2Z, greedy, medium/hard)
 - [ ] Jump Game II (Striver A2Z, greedy, medium/hard)
 - [ ] Minimum number of platforms required for a railway (Striver A2Z, greedy, medium/hard)
@@ -334,9 +334,9 @@ created: 2026-12-14
 - [ ] Post-order Traversal of Binary Tree using 2 stack (Striver A2Z, BT, traversal)
 - [ ] Post-order Traversal of Binary Tree using 1 stack (Striver A2Z, BT, traversal)
 
-- [x] Maximum Depth in BT (Striver A2Z, BT, medium)
+- [ ] Maximum Depth in BT (Striver A2Z, BT, medium)
 - [ ] Check for balanced binary tree (Striver A2Z, BT, medium)
-- [x] Diameter of Binary Tree (Striver A2Z, BT, medium)
+- [ ] Diameter of Binary Tree (Striver A2Z, BT, medium)
 - [ ] Maximum path sum (Striver A2Z, BT, medium)
 - [ ] Check if two trees are identical or not (Striver A2Z, BT, medium)
 - [ ] Zig Zag or Spiral Traversal (Striver A2Z, BT, medium)
@@ -407,7 +407,7 @@ created: 2026-12-14
 - [ ] Dijkstra's Algorithm (Striver A2Z, Graph, Shortest Path)
 - [ ] Shortest Distance in a Binary Maze (Striver A2Z, Graph, Shortest Path)
 - [ ] Path with minimum effort (Striver A2Z, Graph, Shortest Path)
-- [x] Cheapest flight within K stops (Striver A2Z, Graph, Shortest Path)
+- [ ] Cheapest flight within K stops (Striver A2Z, Graph, Shortest Path)
 - [ ] Network Delay Time (Striver A2Z, Graph, Shortest Path)
 - [ ] Number of ways to arrive at destination (Striver A2Z, Graph, Shortest Path)
 - [ ] Minimum multiplications to reach end (Striver A2Z, Graph, Shortest Path)
@@ -441,21 +441,21 @@ created: 2026-12-14
 - [ ] Partition set into 2 subsets with min absolute sum difference (Striver A2Z, DP, Subsequences)
 - [ ] Count subsets with sum K (Striver A2Z, DP, Subsequences)
 - [ ] Count partitions with given difference (Striver A2Z, DP, Subsequences)
-- [x] Assign Cookies (Striver A2Z, DP, Subsequences)
+- [ ] Assign Cookies (Striver A2Z, DP, Subsequences)
 - [ ] Minimum Coins (DP \- 20\) (Striver A2Z, DP, Subsequences)
 - [ ] Target Sum (Striver A2Z, DP, Subsequences)
 - [ ] Coin Change 2 (DP \- 22\) (Striver A2Z, DP, Subsequences)
 - [ ] Unbounded Knapsack (Striver A2Z, DP, Subsequences)
 - [ ] Rod Cutting Problem (DP \- 24\) (Striver A2Z, DP, Subsequences)
 
-- [x] Longest Common Subsequence (Striver A2Z, DP, String)
+- [ ] Longest Common Subsequence (Striver A2Z, DP, String)
 - [ ] Print Longest Common Subsequence (DP \- 26\) (Striver A2Z, DP, String)
 - [ ] Longest Common Substring (Striver A2Z, DP, String)
 - [ ] Longest Palindromic Subsequence (Striver A2Z, DP, String)
 - [ ] Minimum Insertions to Make String Palindrome (DP \- 29\) (Striver A2Z, DP, String)
 - [ ] Minimum Insertions or Deletions to Convert String A to B (Striver A2Z, DP, String)
 - [ ] Shortest Common Supersequence (Striver A2Z, DP, String)
-- [x] Distinct Subsequences (Striver A2Z, DP, String)
+- [ ] Distinct Subsequences (Striver A2Z, DP, String)
 - [ ] Edit Distance (Striver A2Z, DP, String)
 - [ ] Wildcard Matching (Striver A2Z, DP, String)
 
@@ -486,7 +486,7 @@ created: 2026-12-14
 - [ ] Word Break LC: 139 (Grind 75, DP, String)
 - [ ] 01 Matrix LC: 542 (Grind 75, DP, Grid)
 - [ ] Unique Paths LC: 62 (Grind 75, DP, Grid)
-- [x] Coin Change LC: 322 (Grind 75, DP, Grid)
+- [ ] Coin Change LC: 322 (Grind 75, DP, Grid)
 - [ ] Maximum Profit in Job Scheduling LC: 1235 (Grind 75, DP, Grid)
 
 - [ ] House Robber LC: 198 (Blind 75, DP, Grid)
@@ -500,7 +500,7 @@ created: 2026-12-14
 *Answers: `Answers/Tries/`*
 
 - [ ] Trie Implementation and Advanced Operations (Striver A2Z, Tries, problems)
-- [x] Longest Word with All Prefixes (Striver A2Z, Tries, problems)
+- [ ] Longest Word with All Prefixes (Striver A2Z, Tries, problems)
 - [ ] Number of distinct substrings in a string (Striver A2Z, Tries, problems)
 - [ ] Bit PreRequisites for TRIE Problems (Striver A2Z, Tries, problems)
 - [x] Maximum XOR of two numbers in an array (Striver A2Z, Tries, problems) · [[Tries 1#Maximum XOR of Two Numbers in an Array (Striver A2Z, Tries, problems)|answer]]
