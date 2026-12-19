@@ -147,9 +147,9 @@ Goal: agree on a target layout for every folder before writing agent guidance, s
 
 ### Active Recall (built 19 Dec 2026)
 - New top-level folder `Active Recall/`: `README.md` (rules), `Queue.md`, `Studied.md`, `Profile.md`. Planning holds the goals; Active Recall decides the next task.
-- Frequency-based mix of 25 slots, no dates or daily schedule, and files that stay a fixed size.
+- Frequency-based mix of 30 slots covering study, resume, HR essentials and the job hunt, with no dates or daily schedule. Tasks can be deferred without being lost, and files stay a fixed size.
 - Skills in `.claude/skills/`: `/next`, `/coach`, `/problem-note`.
-- Waiting on: Akash's studied list, which turns on theory recall and expansion. LLD typing is added when Akash asks.
+- Studied list filled in on 19 Dec 2026 (68 theory notes, 2 design problems), so every task type is on. LLD typing is added when Akash asks.
 
 ### Phase 2: Agent guidance foundation
 - Write a short root `CLAUDE.md` that acts as a router, not a copy of the conventions:

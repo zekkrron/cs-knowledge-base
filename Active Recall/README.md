@@ -5,33 +5,35 @@ updated: 2026-12-19
 ---
 # Active Recall
 
-> [!abstract] A queue that always knows the next small thing to study. Say `/next`, do the task, say how it went. The queue's job is the **mix**; meeting deadlines is Akash's job, so nothing here tracks days, hours or pace.
+> [!abstract] One queue for everything: study, resume, HR and the job hunt. Say `/next`, do the task, say how it went. The queue's job is the **mix**; meeting deadlines is Akash's job, so nothing here tracks days, hours or pace.
 
 | File | Holds | Limit |
 |---|---|---|
-| [[Active Recall/Queue\|Queue]] | The next tasks, in order | 20 tasks, one line each |
-| [[Active Recall/Studied\|Studied]] | Everything gone over at least once | One line per note |
+| [[Active Recall/Queue\|Queue]] | Deferred tasks and the next tasks, in order | 20 tasks and 5 deferred, one line each |
+| [[Active Recall/Studied\|Studied]] | Everything gone over at least once, plus resume and HR progress | One line per note |
 | [[Active Recall/Profile\|Profile]] | Weak, improving and strong areas | 40 lines |
-| README | These rules | One page |
+| README | These rules | Rules only, no progress |
 
-## The mix: 25 slots
+## The mix: 30 slots
 
 | Code | Type | Slots | One task |
 |---|---|---|---|
-| T | Theory recall | 6 | 1–2 map questions, or 2–3 subsections of one note |
+| T | Theory recall | 8 | 1–2 map questions, or 2–3 subsections of one note |
 | P | Problem recall | 1 | 2–3 subsections of a finished design problem |
 | R | Ratta Sheet | 5 | 2 questions from different sections, or 1 if it's Hard |
 | D | Current design problem | 5 | The next 2–3 subsections, or "curate this problem" if it has no note |
-| S | Structured DSA | 3 | 1 question from a Concept Basis main list |
-| U | Unstructured DSA | 3 | 1 problem rated about 1700–2200, with no topic or hint shown |
+| J | Job hunt | 3 | The next step of the current plan (see below) |
+| S | Structured DSA | 2 | 1 question from a Concept Basis main list |
+| U | Unstructured DSA | 2 | 1 problem rated about 1700–2200, with no topic or hint shown |
+| H | Resume and HR | 2 | 1 resume bullet, or 1 HR essential |
 | E | Expansion | 1 | 4–5 subsections not studied yet |
 | C | CP | 1 | 1 problem Akash picks, mostly from the CP31 sheet |
 
-**Slot order**, repeated forever. It alternates DSA with everything else:
+**Slot order**, repeated forever. Every third task is DSA:
 
-`T R D S T R D U T R E S T U D R T C D S P R T U D`
+`T R D J S T H R D T U E T R D J C T P R D T S J T R D T U H`
 
-- **Once 8 design problems are finished**, slot 9 changes from T to P (5 theory, 2 problems).
+- **Once 8 design problems are finished**, slot 13 changes from T to P (7 theory, 2 problems).
 - **LLD typing** is off until Akash asks for it. It then adds 1–2 extra slots, each a small piece of a finished LLD problem. Normal LLD problem recall stays.
 - **When the Ratta Sheet is finished**, its slots become recall of solved Ratta questions. Until then they aren't recalled.
 - A slot that can't be filled is skipped, not owed. Only Akash changes the mix.
@@ -39,8 +41,24 @@ updated: 2026-12-19
 ## Theory or problem?
 
 - **Problem** = a design problem note in `LLD/Problems/`, `HLD/Problems/` or `Agentic/Problems/`.
-- **Theory** = everything else that gets studied, from **any folder, including ones added later**. Today: topic notes, problem to solution maps, Mini Designs, LLD foundations, patterns, concurrency and Idioms. Languages, Resume, HR, AI Assisted Coding Rounds and the rest join as soon as they're studied. A new subject needs no rule change, only a line in Studied.
-- DSA questions are neither; they have their own slots.
+- **Theory** = everything else that gets studied, from **any folder, including ones added later**. Today: topic notes, problem to solution maps, Mini Designs, LLD foundations, patterns, concurrency and Idioms. Languages, AI Assisted Coding Rounds and the rest join as soon as they're studied. A new subject needs no rule change, only a line in Studied.
+- DSA, resume, HR and job hunt tasks are neither; they have their own slots.
+
+## Resume and HR
+
+- **Resume:** one bullet per task. First **improve** every bullet (wording, numbers, is each claim defensible), then **answer** each one (how to explain it and handle follow-ups). After both, weaker bullets return.
+- **HR essentials:** about yourself, why leaving, why this role, notice period and salary facts. They alternate with resume bullets until done.
+- The HR stories and question bank wait until an interview is scheduled.
+
+## Job hunt
+
+A **plan** is the list of tasks one pipeline run produces in the Job Hunt repo. A plan can last about three days.
+
+1. **No plan open:** run the pipeline.
+2. **A plan is open:** do its next 3–4 items, applications first because postings close quickly.
+3. **Akash's choice:** use the slot to improve the pipeline instead.
+
+The pipeline runs again only when every item in the plan is done or dropped. Files in this repo say only "job hunt: next step" and the plan's date, **never a person, company or contact**.
 
 ## Feedback and when things return
 
@@ -53,12 +71,29 @@ The clock counts **tasks done, not days**, so time off never builds a backlog.
 | **forgot** | Mostly gone | 10 tasks |
 
 - **Review gap:** 25 tasks between parts of the same note. After a full pass of a note: 100 tasks, then 200, then 400 at most.
-- DSA and reading tasks only need **done**; shaky or forgot is welcome.
+- DSA, reading, resume, HR and job hunt tasks only need **done**; shaky or forgot is welcome.
 - **Picking recall:** weak subsections that are due, then the most overdue notes, avoiding the subject used last.
+
+## When a task can't be done now
+
+| Akash says | What happens |
+|---|---|
+| **later** (reason optional) | Moves to Deferred and comes back after 3 more tasks |
+| **later, need …** | Moves to Deferred and waits until he says that's available, then comes first |
+| **part done** | The finished part is recorded; the rest moves to Deferred |
+| **swap it** | Replaced by another task of the same type; the original goes back to its source for later |
+| **drop it** | Removed. Only Akash drops a task |
+| **I'm at the office / on my phone** | Tasks marked `(laptop)` are passed over where they sit until he says he's back |
+
+- **No reply means not done.** A task stays on top until he says something, even across sessions.
+- **Order is protected.** When part of a design problem is deferred, its later parts wait too. Other types carry on.
+- **At most 5 deferred tasks**, not counting ones waiting for something he needs. When it's full, one must be finished or dropped before another is deferred.
+- **On the third "later" for the same task**, ask once: make it smaller, swap it, or drop it?
+- Deferring never counts as done and never changes the mix.
 
 ## Keeping it small
 
 - A finished task's line is deleted from Queue. No log is kept; Git has the history.
 - Studied updates a line in place. Once every section is covered, the section list becomes `all`.
 - Profile merges similar weaknesses and drops one after it comes back solid twice.
-- Results that belong elsewhere go there: ticks in [[Ratta Sheet]] and [[LLD HLD and Agentic Tracker]], solutions in `DSA/Answers/`, rows in [[Practice Log]], new notes in their own folder.
+- Results that belong elsewhere go there: ticks in [[Ratta Sheet]] and [[LLD HLD and Agentic Tracker]], solutions in `DSA/Answers/`, rows in [[Practice Log]], resume and HR text in their own folders, job hunt updates in the Job Hunt repo.
