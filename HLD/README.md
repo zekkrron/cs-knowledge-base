@@ -50,7 +50,7 @@ HLD/
 
 ## Problems (interview walks)
 
-[[HLD/Problems/README]] — the procedure and the list. Order of work: [[Interview Question Priority]]; this sprint's schedule: [[LLD and HLD Tracker]].
+[[HLD/Problems/README]] — the procedure and the list. Order of work: [[Interview Question Priority]]; this sprint's schedule: [[LLD HLD and Agentic Tracker]].
 
 | # | Note |
 |---|---|

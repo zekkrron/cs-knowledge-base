@@ -10,7 +10,7 @@ created: 2026-09-22
 
 ## The list
 
-Order of work: [[Interview Question Priority]] (this sprint: [[LLD and HLD Tracker]]). Only problems written in the current format are kept here; the older-format notes were removed on 2026-11-14 and each comes back only after its research.
+Order of work: [[Interview Question Priority]] (this sprint: [[LLD HLD and Agentic Tracker]]). Only problems written in the current format are kept here; the older-format notes were removed on 2026-11-14 and each comes back only after its research.
 
 | # | Problem | Deep dive on the board |
 |---|---|---|
@@ -75,7 +75,7 @@ A problem note is finished only when every box below is true. Writing the note i
 - [ ] *The list* above: add a row (number, link, deep dive on the board).
 - [ ] [[HLD/README]] *Problems* table: add a row.
 - [ ] [[Interview Question Priority]]: the entry links the note.
-- [ ] [[LLD and HLD Tracker]]: plain text becomes a link and the box is ticked.
+- [ ] [[LLD HLD and Agentic Tracker]]: plain text becomes a link and the box is ticked.
 
 ---
 

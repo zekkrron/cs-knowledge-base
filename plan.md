@@ -61,7 +61,7 @@ Goal: agree on a target layout for every folder before writing agent guidance, s
 **First: a shared skeleton for round folders.** Most rounds already look alike: README, theory notes, problems, drills, generated output. Agree on common names and order (for example `Topics/`, `Problems/`, `Drills/`, `bundles/` ignored), so every round reads the same and the skills can rely on it.
 
 **Then folder by folder, in this order:**
-1. **`Planning/`**: what lives here. Candidates: the timeline, `plan.md`, `LLD and HLD Tracker.md` (now at the root), later the drill log and `Frontier.md`. File formats and naming for dated plans.
+1. **`Planning/`** (done 19 Dec 2026): holds when to study and how far along it is; the round folders hold what to study. `LLD and HLD Tracker.md` moved in from the root and became `LLD HLD and Agentic Tracker.md` (46 problems, 44 open, three lists; the old week-by-week dates were dropped). `Prep Timeline.html` redrawn for the new plan. The drill log and `Frontier.md` join later if built. `plan.md` moves here once the cleanup ends.
 2. **`LLD/`** (done 19 Dec 2026). Three layers: theory (Foundations with SOLID, Patterns, Concurrency), problems (Problems + Code), generated (bundles).
    - `Problem Catalog.md` moved into `Problems/`; audio prompt split out of the README into `Audio Prompts.md`.
    - `LLD Idioms.md` stays at the folder root (used across all problems). Theory folders stay separate, with no `Topics/` wrapper. SOLID notes keep their 01–05 numbers.
