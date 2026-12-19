@@ -144,7 +144,7 @@ Goal: agree on a target layout for every folder before writing agent guidance, s
 7. **Support folders**
    - **`Resume/`** (done 19 Dec 2026): `docs/` and the platform answer notes 00–07 moved into `Delhivery/Titan v1/`. `08 - Voice Agent` stays directly in `Delhivery/`. ClearTax is unchanged, `resume.tex` stays put (the Job Hunt build script reads it there), and the audio prompt has its own file. **Titan v2** gets its own folder when its notes are written; never mix it into v1.
    - **`Languages/`** (done 19 Dec 2026: audio prompt into its own file, nothing else moved) and **`Job Hunt/`** (proposed: no change; `People/` and `Processes/` are empty because applying hasn't started).
-8. **Root**: what stays at the root (README, CONVENTIONS, plan.md?) and what moves into `Planning/`.
+8. **Root** (done 19 Dec 2026): three files only. `README.md` (vault map added above the sync setup), `CONVENTIONS.md`, and `plan.md` until the cleanup ends. **Phase 1.5 is complete.**
 
 ### Phase 2: Agent guidance foundation
 - Write a short root `CLAUDE.md` that acts as a router, not a copy of the conventions:

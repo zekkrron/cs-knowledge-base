@@ -1,5 +1,33 @@
 # cs-knowledge-base
 
+## What's in here
+
+**Interview rounds** (one folder per round)
+
+| Folder | What it's for |
+|---|---|
+| [[DSA/README\|DSA]] | Ratta Sheet, Concept Basis and every written answer |
+| [[LLD/README\|LLD]] | Design principles, patterns, concurrency, and problems with tested Java code |
+| [[HLD/README\|HLD]] | System design topics, mini designs, the problem to solution map, and problems |
+| [[Agentic/README\|Agentic]] | AI engineering topics, 16 practice designs and round drills |
+| [[AI Assisted Coding Rounds/README\|AI Assisted Coding Rounds]] | Coding interviews where you work with an AI assistant |
+| [[HR/README\|HR]] | Stories, direct answers and a question bank |
+
+**Support**
+
+| Folder or file | What it's for |
+|---|---|
+| [[Languages/README\|Languages]] | Java + Spring Boot, Python + FastAPI, Go + Gin |
+| [[Resume/README\|Resume]] | `resume.tex` and how to defend each bullet (Titan v1, Voice Agent, ClearTax) |
+| `Job Hunt/` | People, companies and applications. A separate private repo, so it isn't in this one |
+| `Planning/` | When to study: `Prep Timeline.html` and the [[LLD HLD and Agentic Tracker]] |
+| [[CONVENTIONS]] | How notes are written. Read it before adding or changing one |
+| [[plan]] | The vault cleanup plan, until the cleanup is finished |
+
+The rest of this page is about syncing the vault with Git.
+
+---
+
 Obsidian vault for CS notes, synced across devices with Git. No paid sync service.
 
 - **Remote:** `https://github.com/zekkrron/cs-knowledge-base.git`
