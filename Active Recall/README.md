@@ -33,6 +33,7 @@ updated: 2026-12-19
 
 `T R D J S T H R D T U E T R D J C T P R D T S J T R D T U H`
 
+- **Design problems go one at a time**, in the rotation Agentic → HLD → LLD. The next one starts only when every part of the current one is done.
 - **Once 8 design problems are finished**, slot 13 changes from T to P (7 theory, 2 problems).
 - **LLD typing** is off until Akash asks for it. It then adds 1–2 extra slots, each a small piece of a finished LLD problem. Normal LLD problem recall stays.
 - **When the Ratta Sheet is finished**, its slots become recall of solved Ratta questions. Until then they aren't recalled.

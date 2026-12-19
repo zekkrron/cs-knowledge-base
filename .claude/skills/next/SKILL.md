@@ -24,7 +24,7 @@ The last task is the one named in *Given* in Queue.
 
 - **Theory or problem recall:** update the note's line in Studied (next section, passes, due, weak) from solid, shaky or forgot. *Next* moves past the last section covered; after the final section, it returns to the first and *Passes* goes up by 1.
 - **Expansion:** add the note to Studied, or extend its sections. First due: 25 tasks from now.
-- **Design problem:** when its last subsections are done, tick it in `Planning/LLD HLD and Agentic Tracker.md`, add it to *Finished design problems* in Studied, and move *Current design problem* to the next unticked one in the Agentic → LLD → HLD rotation.
+- **Design problem:** when its last subsections are done, tick it in `Planning/LLD HLD and Agentic Tracker.md`, add it to *Finished design problems* in Studied, and move *Current design problem* to the next unticked one in the Agentic → HLD → LLD rotation.
 - **Ratta:** write each solution to `DSA/Answers/` using the file placement rules in `DSA/Answer Format.md`, link it from its row in `DSA/Ratta Sheet.md` and tick it. If the same question is listed twice, tick and link both rows. A tick always needs a written answer, so ask for his solution if he hasn't shared it. If he asks you to write it, use the answer format there.
 - **Structured:** write the answer the same way and add its number to *Structured DSA* in Studied.
 - **Unstructured:** write the answer the same way and add one row to `DSA/Practice Log.md`.

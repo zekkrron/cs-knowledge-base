@@ -10,7 +10,7 @@ updated: 2026-12-19
 - **Tasks done:** 0
 - **Given:** nothing yet
 - **Next slot to fill:** 21
-- **Current design problem:** [[01 - Customer Support Agent with Refunds]] (Agentic). Then LLD, then HLD.
+- **Current design problem:** [[01 - Customer Support Agent with Refunds]] (Agentic). Then HLD, then LLD.
 - **Job hunt plan:** none
 - **Away from laptop:** no
 

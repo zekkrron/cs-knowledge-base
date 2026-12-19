@@ -9,7 +9,7 @@ updated: 2026-12-19
 
 ## How it runs
 
-- **Rotate** between the three lists: one Agentic, one LLD, one HLD, in any order. Within a list, go top to bottom.
+- **Rotate** between the three lists: one Agentic, then one HLD, then one LLD, finishing each before starting the next. Within a list, go top to bottom.
 - **Pace:** about 4 problems a week, counting all three lists together. 44 problems at 4 a week is 11 weeks, so steady weeks finish in early March and leave about three weeks of slack before 31 March.
 - **When a problem is done** (studied, not just written), tick it. From then on it's part of what you revise. The [[Active Recall/README|Active Recall]] queue feeds the current problem in small parts.
 - The full timeline is in `Planning/Prep Timeline.html`.
