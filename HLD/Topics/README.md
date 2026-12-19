@@ -43,7 +43,7 @@ Gaps in the numbers are expected, and a freed number is not reused: 12 and 25 mo
 | **Data at scale** | [[20 - Data Processing and Analytics]] | OLTP vs OLAP, warehouses, batch and stream processing |
 | **Problem → solution map** | [[25 - Problem to Solution Map]] | Every recurring design problem across the notes, mapped to its standard solutions, trade-offs and when to pick each |
 | **Mini designs** | [[12 - Mini Designs]] | Reusable sub-systems (MD-01 … MD-22) that problems are assembled from, plus a problem → MD map |
-| **Backlog** | [[15 - Out of Scope]] | Named topics that don't have a note yet |
+| **Out of scope** | [[15 - Out of Scope]] | Topics we decided not to study for now, each with a one-liner if asked |
 
 ---
 

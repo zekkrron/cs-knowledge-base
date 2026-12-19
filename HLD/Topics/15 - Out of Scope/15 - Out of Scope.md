@@ -1,18 +1,18 @@
 ---
 tags: [hld/topics, status/draft]
 created: 2026-09-18
-updated: 2026-09-29
+updated: 2026-12-19
 ---
 # Out of Scope
 
 > [!abstract] What this is
-> A backlog, not a scope rule. These topics exist and matter; they just have no note in this folder yet. When one gets written, move it to its home folder and delete it here.
+> A scope rule, not a backlog. These topics exist and matter, but we decided **not to study them** for now, so don't write notes for them. The list changes only when Akash decides to add or remove a topic; if one comes into scope, write its note in its home folder and move its row to the second table below.
 >
-> If an interviewer names one before then, say the one-line idea and return to the diagram.
+> If an interviewer names one, say the one-line idea and return to the diagram.
 
 ---
 
-## Still Without a Note
+## Not Being Studied
 
 These are either proof-level theory or internals of a specific tool. Each has a one-liner you can say if it comes up.
 

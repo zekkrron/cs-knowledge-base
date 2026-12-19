@@ -38,7 +38,7 @@ HLD/
 | [[10 - Distributed Building Blocks]] | Hash ring, IDs, quorum |
 | [[11 - Services and Observability]] | Monolith vs MS, telemetry |
 | [[14 - Coordination and Concurrency]] | Locks, leases, fencing, SKIP LOCKED |
-| [[15 - Out of Scope]] | Named, not taught this week |
+| [[15 - Out of Scope]] | Decided not to study for now; a one-liner each |
 | [[16 - Estimation and Decision Cheat Sheet]] | **Maths + the thresholds that pick the tech** |
 
 ## Mini Designs and the Map
