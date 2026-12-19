@@ -6,7 +6,7 @@ created: 2026-09-19
 
 > [!abstract] One platform, seven resume lines. The architecture is control plane vs data plane. The numbers are mixed: some you can derive from the repos, some the docs only **repeat from the resume**. Fill the ownership table before Temple or they will do it for you.
 
-Source docs: [[01-system-overview]] and the rest of `Resume/docs/`.
+Source docs: [[01-system-overview]] and the rest of `Resume/Delhivery/Titan v1/docs/`.
 
 ## What the platform is (30 seconds)
 

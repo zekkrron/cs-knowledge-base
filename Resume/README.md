@@ -4,15 +4,16 @@ created: 2026-09-19
 ---
 # Resume
 
-> [!abstract] Wording lives in `Resume/resume.tex`. Defence notes live in `Delhivery/` and `ClearTax/`. Raw writeups: `docs/` (Delhivery) and `ClearTax/docs/` (ClearTax). When `resume.tex` changes, the matching note must change the same day.
+> [!abstract] Wording lives in `Resume/resume.tex`. Defence notes live in `Delhivery/` and `ClearTax/`. Raw writeups: `Delhivery/Titan v1/docs/` (Delhivery) and `ClearTax/docs/` (ClearTax). When `resume.tex` changes, the matching note must change the same day.
 
 ## Source of truth
 
 | File | Role |
 |---|---|
 | `resume.tex` | Current resume (LaTeX, maintained in this vault). Bullet ids are `% resume:…` comments |
-| `Delhivery/` | How to **answer** Delhivery bullets |
-| `docs/` | Delhivery code-level writeups |
+| `Delhivery/Titan v1/` | How to **answer** the Titan bullets (the agentic platform as built so far). Titan v2 will get its own folder |
+| `Delhivery/Titan v1/docs/` | Titan v1 code-level writeups |
+| `Delhivery/08 - Voice Agent.md` | How to **answer** the voice agent bullet (not part of Titan) |
 | `ClearTax/` | How to **answer** ClearTax bullets |
 | `ClearTax/docs/` | ClearTax / Data-Harvester writeups (moved off vault root) |
 
@@ -60,7 +61,7 @@ created: 2026-09-19
 | `cleartax-oncall` | [[04 - On Call]] |
 | `cleartax-testing` | [[05 - Automated Testing]] |
 
-## Delhivery docs index
+## Delhivery docs index (Titan v1)
 
 | File | What |
 |---|---|
@@ -92,20 +93,7 @@ created: 2026-09-19
 
 ## Audio Overview Prompt
 
-Upload one defence note (`Delhivery/`, `ClearTax/`) or code-level doc (`docs/`) as the NotebookLM source, then Studio → Audio Overview → customise, paste this, generate. Use **Interactive mode → Join** to get grilled by voice.
-
-````text
-Help me defend this resume bullet in an interview, following the note's own order. Do not reorder or skip.
-
-1. Start with the resume line exactly as written, and what an interviewer will assume from it.
-2. Explain what the system is and what I actually owned, in plain words.
-3. Walk through the architecture and the main flows step by step, in the order the note gives them: which component calls which, and why.
-4. For every number on the bullet, say where it comes from and how to defend it if pushed. Point out any number or word the note flags as risky.
-5. Go through the follow-up questions the note lists, each as the interviewer would ask it, then the honest answer from the note.
-6. End by having the interviewer push on the two weakest points, and give the best answer the note supports.
-
-Use only the uploaded source. Never invent details that are not in it.
-````
+NotebookLM prompt for these notes: [[Resume/Audio Prompts|Audio Prompts]].
 
 ## Related Notes
 

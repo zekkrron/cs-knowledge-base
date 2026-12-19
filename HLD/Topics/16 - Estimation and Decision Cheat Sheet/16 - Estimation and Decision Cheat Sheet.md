@@ -59,7 +59,7 @@ Concurrency = QPS × latency_seconds       <-- Little's law, the one people forg
 200 QPS × 2 s (slow LLM / HTTP) = 400 in flight   → now you need a queue or a lot of pods
 ```
 
-The same formula gave `N` for the Delhivery execute workers; see [[Resume/Delhivery/02 - Catalog and Gateway]].
+The same formula gave `N` for the Delhivery execute workers; see [[Resume/Delhivery/Titan v1/02 - Catalog and Gateway]].
 
 ### How to say it
 

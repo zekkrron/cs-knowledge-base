@@ -274,7 +274,7 @@ flowchart LR
     RR --> R[Results]
 ```
 
-A real worked example of this, from my own work, is in [[Resume/Delhivery/05 - Ask AI Search]].
+A real worked example of this, from my own work, is in [[Resume/Delhivery/Titan v1/05 - Ask AI Search]].
 
 ---
 
@@ -375,4 +375,4 @@ The full observability picture is in [[11 - Services and Observability]].
 - [[11 - Services and Observability]]
 - [[12 - Mini Designs]]
 - [[20 - Data Processing and Analytics]]
-- [[Resume/Delhivery/05 - Ask AI Search]]
+- [[Resume/Delhivery/Titan v1/05 - Ask AI Search]]

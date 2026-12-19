@@ -1,5 +1,7 @@
 # System Architecture Documentation
 
+> **Titan v1 only.** "v2 agent" in these docs is the agent runtime version inside Titan v1, not Titan v2.
+
 This directory contains granular, interview-oriented documentation of the Agentic Platform
 built at Delhivery (Catalog Service, MCP Gateway, MCP servers, Multi-Agent Orchestration,
 Workflow Automation Platform, Pause/Resume architecture, and the Ask AI hybrid tool-search engine).

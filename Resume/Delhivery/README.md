@@ -6,6 +6,23 @@ created: 2026-09-19
 
 > [!abstract] How to answer the Delhivery bullets without inventing traffic. Start at [[00 - Ownership and How to Talk]]. ClearTax: [[ClearTax/README]].
 
+## Structure
+
+```
+Delhivery/
+  README.md            this map
+  08 - Voice Agent.md  self-hosted calling agent (Dograh), not part of Titan
+  Titan v1/            the agentic platform as built so far
+    00 to 07           how to answer each bullet
+    docs/              code-level writeups of the same platform
+```
+
+- **Titan v1** is everything these notes and the current resume say about the platform: Catalog, Gateway, MCP servers, agents, workflows, pause/resume, Ask AI.
+- **Titan v2** is being built now and has no notes yet. When they're written, they go in their own `Titan v2/` folder and never into `Titan v1/`. Give them different file names from the v1 notes, because links find a note by its name.
+- **Don't confuse the two meanings of "v2".** "v2 agent", `v2/chat` and `/v2/trigger` inside these notes are API and runtime versions **within Titan v1**, not Titan v2.
+
+## Notes by resume bullet
+
 | File | Resume ids | Deep docs |
 |---|---|---|
 | [[00 - Ownership and How to Talk]] | all | [[01-system-overview]] |

@@ -47,5 +47,5 @@ NotebookLM prompt for these notes: [[HR/Audio Prompts|Audio Prompts]].
 
 ## Related Notes
 
-- [[Resume/README]] — `resume.tex` + Delhivery `docs/`; STAR facts go there first
+- [[Resume/README]] — `resume.tex` + `Delhivery/Titan v1/docs/`; STAR facts go there first
 - [[HLD/Topics/README]] — if they turn behavioural into "how would you scale that"
