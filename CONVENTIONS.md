@@ -294,7 +294,7 @@ Rules:
 
 ## HLD Problems and Mini Designs
 
-This section governs `HLD/Problems/` and `HLD/Topics/12 - Mini Designs/`. It overrides the HLD topic note template for those two folders.
+This section governs `HLD/Problems/` and `HLD/Mini Designs/`. It overrides the HLD topic note template for those two folders.
 
 ### Ideology
 
@@ -321,7 +321,7 @@ This section governs `HLD/Problems/` and `HLD/Topics/12 - Mini Designs/`. It ove
 
 ### Files
 
-- MDs: `HLD/Topics/12 - Mini Designs/MD-NN - <Name>.md`. `12 - Mini Designs.md` in the same folder is the index (catalog plus a problem → MD map).
+- MDs: `HLD/Mini Designs/MD-NN - <Name>.md`. `12 - Mini Designs.md` in the same folder is the index (catalog plus a problem → MD map).
 - Problems: `HLD/Problems/NN - <Name>.md`, numbered in creation order. Priority lives in [[Interview Question Priority]], not in the file name.
 - Tags: `hld/mini-designs` for MDs, `hld/problems` for problems, plus a `status/*` tag.
 

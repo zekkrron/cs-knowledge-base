@@ -6,7 +6,7 @@ updated: 2026-09-29
 # HLD Topics
 
 > [!abstract] What this is
-> The concept layer of HLD: one **folder** per topic, so a topic can grow deeper files underneath it (Databases and Kafka already have). Full system walks live in [[HLD/Problems/README]].
+> The concept layer of HLD: one **folder** per topic, so a topic can grow deeper files underneath it (Databases and Kafka already have). Full system walks live in [[HLD/Problems/README]]. Mini designs and the map sit beside this folder, in `HLD/Mini Designs/` and `HLD/Problem to Solution Map/`; they stay in the tables below because they are part of the reading order.
 >
 > Folders are numbered in the order they were written, not the order to read them. Use the groups below.
 

@@ -63,7 +63,21 @@ Goal: agree on a target layout for every folder before writing agent guidance, s
 **Then folder by folder, in this order:**
 1. **`Planning/`**: what lives here. Candidates: the timeline, `plan.md`, `LLD and HLD Tracker.md` (now at the root), later the drill log and `Frontier.md`. File formats and naming for dated plans.
 2. **`LLD/`**: three layers (theory: Foundations with SOLID, Patterns, Concurrency; problems: Problems + Code; generated: bundles). Where `Problem Catalog.md` and `LLD Idioms.md` sit; whether SOLID gets numbering.
-3. **`HLD/`**: 25 numbered topic folders (84 files); `13 - Question Bank` versus `Problems/Interview Question Priority.md`; `15 - Out of Scope`; bundles.
+3. **`HLD/`** (moves done 19 Dec 2026). Layout:
+   ```
+   HLD/
+   ├── README.md                  short map
+   ├── Audio Prompts.md           moved out of README
+   ├── Topics/                    concepts; folder numbers stay fixed
+   ├── Mini Designs/              moved up from Topics/12 - Mini Designs/
+   ├── Problem to Solution Map/   moved up from Topics/25 - Problem to Solution Map/
+   ├── Problems/                  unchanged; numbers are creation order, not priority
+   └── bundles/                   generated, ignored by Git, unchanged
+   ```
+   - **Checked:** all 89 notes present, 86 byte-identical, 3 READMEs edited on purpose, no newly broken links.
+   - **Still open (both notes left where they are):**
+     - `13 - Question Bank`: check it item by item against the map, then keep, retire or archive it.
+     - `15 - Out of Scope`: keep the name or rename it to `Backlog`.
 4. **`Agentic/`**: Topics, Problems, a one-file `Drills/`; the map and syllabus at the folder root.
 5. **`DSA/`** (in discussion; nothing moved yet). Draft layout:
    ```
