@@ -157,12 +157,6 @@ classDiagram
 > [!info] Unit testing angle
 > Another issue with the previous setup: unit tests and their mock data usually have many dependencies on the concrete composition being used. Changing the repository class itself would severely impact the unit tests. Depending on an abstraction (and injecting it) lets you swap in mocks cleanly — another reason the original setup was bad.
 
----
-
-## Extracted To
-
-*(will be updated as the design evolves)*
-
 ## Related Notes
 
 - [[01 - Single Responsibility Principle]]

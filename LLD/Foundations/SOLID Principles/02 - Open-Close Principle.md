@@ -159,12 +159,6 @@ public class NotificationSender {
 
 Now `NotificationSender` is **closed for modification** — it never changes. To add WhatsApp, just write `WhatsAppNotification implements Notification`. The sender doesn't know or care. Runtime polymorphism does the dispatch.
 
----
-
-## Extracted To
-
-*(will be updated as the design evolves)*
-
 ## Related Notes
 
 - [[01 - Single Responsibility Principle]]

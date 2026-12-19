@@ -141,7 +141,7 @@ Rule of thumb: cheap to build → eager (`static final`/enum) for simplicity; ex
 
 ### Pattern Synergy
 
-- **Singleton + [[Facade]].** A Facade is often a Singleton — you only need one object representing the complex subsystem to the rest of the app.
+- **Singleton + Facade.** A Facade is often a Singleton — you only need one object representing the complex subsystem to the rest of the app.
 - **Singleton + [[Factory Pattern|Factory]] / [[Abstract Factory]].** Concrete factories are frequently Singletons — you need only one `AwsResourceFactory` in memory to stamp out instances.
 - **Singleton + [[Strategy]] / State (only if stateless).** If a Strategy or State object holds **no internal mutable state** — it's a pure algorithm depending only on its arguments — one shared instance can serve everyone, so make it a Singleton to save memory:
 

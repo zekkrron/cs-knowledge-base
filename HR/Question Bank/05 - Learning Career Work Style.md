@@ -52,6 +52,6 @@ created: 2026-09-18
 
 ## Related Notes
 
-- [[HR]]
+- [[HR/README|HR]]
 - [[01 - Narrative and Motivation]]
 - [[06 - Logistics and Close]]

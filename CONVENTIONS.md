@@ -41,11 +41,6 @@ LLD/
   bundles/          Generated NotebookLM bundles, ignored by Git.
 ```
 
-Named in older rules but not present today; to be kept or dropped in Phase 2 of `plan.md`:
-`Course/` (record layer, one folder per module `NN - <Title>/` with ordered files such as
-`01 - Problem Statement.md`), `Tech/Java/`, `Tech/Spring Boot/`, `Pattern Selection.md`,
-`Interview Approach.md`.
-
 ---
 
 ## DSA Folder Structure
@@ -75,50 +70,28 @@ Only the heading structure and bold labels are imposed on top of it.
 
 ---
 
-## Two Layers
+## One Concept, One Note
 
-- **Record** (`Course/`) — the course as taught. Written once. Owns: outline, instructor's framing, full problem walkthrough, Akash's questions.
-- **Concept notes** (everything else — `Patterns/`, `Principles/`, `Foundations/`, etc.) — one canonical note per concept.
+**Write-once, link-everywhere:** a concept (a pattern, a principle, an OOP mechanism) is explained **once** in its own canonical note. Every other place that touches it just **links** to that note with `[[wikilinks]]` — it does NOT re-explain, re-summarise, or merge distilled copies of it.
 
-**Write-once, link-everywhere:** a concept (a pattern, a principle, an OOP mechanism) is explained **once** in its own canonical note. Every other place that touches it just **links** to that note with `[[wikilinks]]` — it does NOT re-explain, re-summarise, or merge distilled copies of it. This keeps a single source of truth without the burden of re-distilling knowledge across modules.
+- Search first. If a canonical note already exists, link to it. Create one only when the concept has none.
+- Only edit a concept note when the concept *itself* needs correcting or extending, not to fold in every place that uses it.
 
-Do not try to "accumulate" a concept by pulling paragraphs from many modules into one merged writeup. Just create the canonical note the first time the concept appears, and link to it thereafter.
+**Where new material goes:**
 
-**Naming:** Each module is a **folder** `NN - <Original OneNote Page Title>/`. NN = module position. One OneNote page = one module = one folder. Inside the folder, files are numbered `01 - <Topic>.md`, `02 - <Topic>.md`, etc. Split whenever a section grows large enough to deserve its own file — there is no fixed count. The first file is always `01 - Problem Statement.md` when the module starts with a problem.
-
----
-
-## Agent Extraction Procedure
-
-The user says "convert module 12." The agent does everything below. Never ask the user where something belongs.
-
-**Step 1** — Render the source (OneNote PDFs have no text layer, see [OneNote Conversion](#onenote-conversion)).
-
-**Step 2** — Write the record notes inside `Course/NN - <Title>/`. Start with `01 - Problem Statement.md` if the module opens with a problem, then create additional numbered files (`02 - ...`, `03 - ...`) as sections grow. A module folder can hold as many files as needed — split on natural topic boundaries, not on length alone.
-
-**Step 3** — Run the extraction checklist across the whole module:
-
-| Look for | Destination |
+| What it is | Destination |
 |---|---|
-| Design pattern taught or applied | `Patterns/{Creational,Structural,Behavioural}/<Name>.md` |
-| Principle invoked or violated | `Principles/<Name>.md` |
-| OOP mechanism, relationship type, UML | `Foundations/<Name>.md` |
-| Naive solution + why it failed | *Motivation* section of the pattern note |
-| Concurrency concern | `Concurrency/<Name>.md` |
-| Java or Spring Boot idiom | `Tech/Java/` or `Tech/Spring Boot/` |
-| Interview-relevant remark | `Interview Approach.md` |
+| Design pattern | `LLD/Patterns/{Creational,Structural,Behavioural,Non GoF}/<Name>.md` |
+| SOLID principle | `LLD/Foundations/SOLID Principles/` |
+| OOP mechanism, relationship type, UML, craft topic | `LLD/Foundations/` |
+| Naive solution + why it failed | *Motivation* in that pattern's note |
+| Concurrency concern | `LLD/Concurrency/` |
+| Small recurring code shape | `LLD/LLD Idioms.md` |
+| Java, Spring Boot, Python or Go | `Languages/` |
+| System design theory | `HLD/Topics/`, or `HLD/Mini Designs/` for a reusable block |
+| AI engineering | `Agentic/Topics/` |
 
-Anything that matches nothing stays in the module note. That residue is correct.
-
-**Step 4** — For each hit: search first. If a canonical concept note already exists, **link to it** — do not rewrite or merge new distilled content into it. Create the canonical note only if it does not exist yet.
-
-**Step 5** — Cross-link both directions. Module note lists what it links to under `## Extracted To`. Each concept note lists the modules that reference it under `## Sources`.
-
-**Step 6** — Update `README.md` of every folder touched. Report what was created, updated, skipped.
-
-**Link, don't merge:** the canonical concept note is the single source of truth. Other notes link to it rather than duplicating or re-distilling its content. Only edit a concept note when the concept *itself* needs correcting or extending — not to fold in every module that happens to use it.
-
-**Code:** link the course repo (`github.com/singhsanket143/Design-Patterns`). Inline only the 5–20 line teaching excerpt. Never transcribe boilerplate off screen photographs.
+After adding a note, update the `README.md` of its folder.
 
 ---
 
@@ -185,10 +158,9 @@ Orphan-but-important pointers that don't fit a clean section — kept as standal
 `[!note]` callouts.
 
 ## Principles Served
-[[wikilinks]] to Principles/ notes.
+[[wikilinks]] to SOLID Principles/ notes.
 
 ## Sources
-- [[NN - Module Title]] (introduced)
 ```
 
 ### Principle note
@@ -213,33 +185,6 @@ One clear statement in plain language.
 
 ## Sources
 ```
-
-### Module (record) note
-
-Each file inside a module folder follows this template. The `# Title` should reflect
-the file topic, not just repeat the folder name (e.g., `# Problem Statement`, `# Naive Solution`, `# The Refactor`).
-
-```
----
-tags: [source/lld-course, status/done]
-created: YYYY-MM-DD
----
-# <File Topic>
-
-> [!abstract] What this file covers.
-
-**Course repo:** <link>
-
-## Content
-(narrative, walkthrough, observations — whatever belongs here)
-
-## Extracted To
-- [[Pattern Name]] — why
-- [[Principle Name]] — why
-```
-
-Cross-links from accumulators back to a module should point to the specific file:
-`[[03 - Simple Rule Engine/01 - Problem Statement]]`.
 
 ### HLD topic note
 
@@ -450,13 +395,13 @@ The complete procedure for LLD / machine-coding problems (ideology, V0 and exten
 ## Formatting
 
 **Frontmatter:** every note gets `tags` and `created`.
-Tags: `lld/patterns/behavioural`, `lld/principles`, `source/lld-course`, `status/draft`, `status/mastered`.
+Tags: `lld/patterns/behavioural`, `lld/principles`, `status/draft`, `status/mastered`.
 
 **Callouts:** `[!abstract]` open · `[!tip]` key insight · `[!warning]` gotcha · `[!danger]` failure mode · `[!info]` context · `[!example]` worked example · `[!question]` unresolved
 
 **Diagrams:** Mermaid first. `classDiagram` for LLD, `stateDiagram-v2` for state machines, `flowchart TD` default. Node labels 2–4 words. Excalidraw only when structure genuinely cannot be text.
 
-**Prose — complete notes, not revision sheets:**
+**Prose — complete notes, not revision sheets.** HLD, Agentic and Languages topic notes follow the HLD topic note rules above instead.
 - Every sentence is a **bullet**. Nested bullets are the hierarchy. Long bullets are fine.
 - **Never** a heading followed by a paragraph. Never shrink a note to 20% and call it “structured.”
 - Tables, callouts, and diagrams sit *on top of* that outline — they do not replace it.

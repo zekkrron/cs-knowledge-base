@@ -192,7 +192,7 @@ CloudProviderFactory aws = new PrototypeCloudFactory(
 
 Contrast with the subclass version (`AwsFactory`, `GcpFactory`): there each family is a *class*; here each family is just a *set of prototype objects* passed into one reusable factory. Same trade-off as in [[Factory Pattern]] → *Factory Method vs Prototype* — you swap subclass boilerplate for prototype setup.
 
-#### Abstract Factory as an alternative to [[Facade]]
+#### Abstract Factory as an alternative to Facade
 
 A **Facade** is a simplified front to a whole complex subsystem — it hides *everything* about the subsystem: how objects are created **and** how they're used/coordinated. If the *only* thing you want to hide from the client is **how the subsystem objects get created** (not how they're used), an Abstract Factory is the lighter alternative — it hides just the instantiation behind `createX()` methods.
 
@@ -213,7 +213,7 @@ VideoDecoder d2 = kit.createDecoder();   // no idea it's an H264Decoder
 
 If you *also* needed a single `play()` that orchestrates decoder + mixer together, that coordinating wrapper would be a Facade. Use Abstract Factory when only **creation** needs hiding; reach for Facade when the whole **interaction** needs simplifying.
 
-#### Abstract Factory + [[Bridge]]
+#### Abstract Factory + Bridge
 
 **Bridge** splits an *abstraction* from its *implementation* so they vary independently (the abstraction holds a reference to an implementor). Sometimes a given abstraction only works with **specific** implementations — not every combination is valid. Abstract Factory can encapsulate those valid pairings so the client can't build an incompatible combo.
 

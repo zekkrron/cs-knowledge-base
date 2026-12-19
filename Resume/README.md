@@ -97,7 +97,7 @@ NotebookLM prompt for these notes: [[Resume/Audio Prompts|Audio Prompts]].
 
 ## Related Notes
 
-- [[HR]]
+- [[HR/README|HR]]
 - [[HLD/Topics/README]]
 - [[ClearTax/README]]
 - [[Delhivery/README]]

@@ -317,7 +317,7 @@ public class Application {
 - **One command, many triggers:** a button, a shortcut and a menu item all create the same `CopyCommand`; the copy logic exists once.
 - **Senders don't know receivers:** buttons just call `execute()`; the command knows which editor and which method.
 - **Undo for free from a stack:** because every state-changing operation is an object that saved a backup, undo is "pop and call `undo()`". **Redo** is a second stack: undone commands are pushed onto it and re-executed on redo (and it's cleared when a new command runs).
-- **Backup = a simple snapshot:** here the backup is the whole text; for complex state the command would store a **[[Memento]]** instead (see synergy below). The trade-off is memory: storing full snapshots per command is expensive for large documents, so real editors store diffs or reverse operations.
+- **Backup = a simple snapshot:** here the backup is the whole text; for complex state the command would store a **Memento** instead (see synergy below). The trade-off is memory: storing full snapshots per command is expensive for large documents, so real editors store diffs or reverse operations.
 
 ### Pattern Synergy
 
@@ -401,7 +401,7 @@ public void execute() {
 
 #### Command + Memento
 
-If the `undo()` logic requires **restoring an object to a previous complex state** (rather than just calling a reverse API like `refund`), the Command will use the **[[Memento]]** pattern to save the state of the Receiver before executing.
+If the `undo()` logic requires **restoring an object to a previous complex state** (rather than just calling a reverse API like `refund`), the Command will use the **Memento** pattern to save the state of the Receiver before executing.
 
 #### Command + Chain of Responsibility
 

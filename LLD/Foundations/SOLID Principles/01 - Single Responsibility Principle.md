@@ -172,10 +172,9 @@ Each function gets its own class:
 
 Now each class has exactly one reason to change. Report format changes? Only `PerformanceReportGenerator` is touched. Tax logic changes? Only `SalaryCalculator`. The `Employee` class itself stays untouched unless the data model changes.
 
----
-
-## Extracted To
-
-*(will be updated as the design evolves)*
-
 ## Related Notes
+
+- [[02 - Open-Close Principle]]
+- [[03 - Liskov Substitution Principle]]
+- [[04 - Interface Segregation Principle]]
+- [[05 - Dependency Inversion Principle]]

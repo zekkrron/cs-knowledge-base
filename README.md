@@ -23,7 +23,7 @@
 | `Job Hunt/` | People, companies and applications. A separate private repo, so it isn't in this one |
 | `Planning/` | When to study: `Prep Timeline.html` and the [[LLD HLD and Agentic Tracker]] |
 | [[CONVENTIONS]] | How notes are written. Read it before adding or changing one |
-| [[plan]] | The vault cleanup plan, until the cleanup is finished |
+| [[CLAUDE]] | Rules Claude Code reads at the start of every session |
 
 The rest of this page is about syncing the vault with Git.
 

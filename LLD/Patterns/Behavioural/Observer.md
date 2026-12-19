@@ -175,7 +175,7 @@ tracker.ship("ORD-999");
 
 #### Observer + Mediator
 
-While Observer is great for **1-to-Many broadcasting**, it gets chaotic if **everyone is observing everyone**: every component holds references to many others, and the web of subscriptions becomes impossible to follow. A **[[Mediator]]** is often used to **centralize complex communication networks**, acting as a **single Subject that everyone subscribes to** (an **Event Bus**).
+While Observer is great for **1-to-Many broadcasting**, it gets chaotic if **everyone is observing everyone**: every component holds references to many others, and the web of subscriptions becomes impossible to follow. A **Mediator** is often used to **centralize complex communication networks**, acting as a **single Subject that everyone subscribes to** (an **Event Bus**).
 
 Refactoring.guru draws the line between the two like this:
 

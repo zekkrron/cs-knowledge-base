@@ -281,7 +281,7 @@ build()                -> return root
 
 So "Intro" is a direct child of root, while the paragraph/image/table nest inside Chapter 1. Calling `beginSection` again before `endSection` pushes another level — nested sections just work, and each `endSection` unwinds exactly one level (the `begin`/`end` pairs must balance like braces). This stack-of-containers approach is the general recipe for building *any* Composite tree from a flat fluent chain.
 
-#### Builder + [[Facade]]
+#### Builder + Facade
 
 A **Facade** (a simple front over a complex subsystem) is often *initialized* by a Builder, especially when the subsystem needs a large, validated set of parameters to boot safely:
 
@@ -299,9 +299,9 @@ payments.charge(order);   // the Facade then exposes ONE simple call
 
 The Builder handles the messy, error-prone boot configuration; the Facade exposes the simple runtime interface.
 
-#### Builder + [[Bridge]]
+#### Builder + Bridge
 
-RG: *"You can combine Builder with Bridge: the director class plays the role of the abstraction, while different builders act as implementations."* [[Bridge]] splits an *abstraction* from its *implementation* so both vary independently, connected by composition. Map that onto Builder:
+RG: *"You can combine Builder with Bridge: the director class plays the role of the abstraction, while different builders act as implementations."* Bridge splits an *abstraction* from its *implementation* so both vary independently, connected by composition. Map that onto Builder:
 - **Director = the abstraction** — holds the high-level construction recipe, and holds a reference to a builder.
 - **Builders = the implementations** — do the concrete step work (wood vs stone).
 

@@ -401,8 +401,9 @@ Original compile 2026-08-04 from recent candidate reports and curated question b
 
 ## Related Notes
 
-- [[Pattern Selection]]
-- [[Interview Approach]]
+- [[LLD/Problems/README|LLD Problems]]
+- [[LLD Idioms]]
+- [[LLD HLD and Agentic Tracker]]
 
 ---
 ---

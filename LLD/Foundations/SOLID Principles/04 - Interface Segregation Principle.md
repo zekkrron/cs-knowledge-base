@@ -133,13 +133,7 @@ So we're enforcing features on cards for no reason. The problem occurs precisely
 ## Still To Solve (covered later with the remaining principles)
 
 - What if a **mandatory** behaviour becomes unsupported in the future? (e.g., tap-and-pay in Visa)
-- If the implementation of a behaviour is the same across two or three cards, is code duplication happening — and how do we solve that?
-
----
-
-## Extracted To
-
-*(will be updated as the design evolves)*
+- If the implementation of a behaviour is the same across two or three cards, is code duplication happening — and how do we solve that? Picked up in [[05 - Dependency Inversion Principle#The Code Duplication Problem → Toward Strategy]].
 
 ## Related Notes
 

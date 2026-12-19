@@ -86,7 +86,7 @@ A problem note leans on mini designs in separate files, so for NotebookLM it is 
 **Recipe** (the agent follows this when Akash says "make the NotebookLM bundle for <problem>"):
 
 1. File: `HLD/bundles/<NN> - <Problem>.md`, overwriting any old one.
-2. Header: problem name, date built, and one line: "Main source: the problem note. The mini designs after it are reference material for the problem's [[MD-..]] links."
+2. Header: problem name, date built, and one line: "Main source: the problem note. The mini designs after it are reference material for the problem's MD links."
 3. The problem note, `HLD/Problems/<NN> - <Problem>.md`, copied whole.
 4. Each mini design the problem links, from `HLD/Mini Designs/`, in the order the problem first uses them (the abstract's MD chain gives this order). Each under a heading `## Reference: MD-NN <Name> (used in <where the problem first uses it, e.g. V1 cache>)`, then the MD copied whole.
 5. Not included: HLD topic notes (Caching, Databases...). Add one only if the problem leans on it heavily and Akash asks.
@@ -123,7 +123,7 @@ Conversational and precise. Keep every number exactly as written. Use only the u
 
 ## Related Notes
 
-- [[HLD]]
+- [[HLD/README|HLD]]
 - [[16 - Estimation and Decision Cheat Sheet]]
 - [[Topics/README]]
 - [[05 - Databases]]

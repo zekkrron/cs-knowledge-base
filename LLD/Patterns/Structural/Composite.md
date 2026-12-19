@@ -198,7 +198,7 @@ Constructing a massive tree object by object using `directory.add(file)` is tedi
 
 #### Composite + Visitor
 
-If you need to perform an operation across the entire tree (like exporting all node names to XML), but you don't want to clutter the `FileSystemNode` interface with an `export()` method, you use a **[[Visitor]]** to traverse the Composite structure.
+If you need to perform an operation across the entire tree (like exporting all node names to XML), but you don't want to clutter the `FileSystemNode` interface with an `export()` method, you use a **Visitor** to traverse the Composite structure.
 
 #### Composite vs Decorator
 

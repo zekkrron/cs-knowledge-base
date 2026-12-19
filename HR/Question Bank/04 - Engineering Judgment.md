@@ -50,6 +50,6 @@ created: 2026-09-18
 
 ## Related Notes
 
-- [[HR]]
+- [[HR/README|HR]]
 - Resume project files (when they exist)
 - [[HLD/Topics/README]]

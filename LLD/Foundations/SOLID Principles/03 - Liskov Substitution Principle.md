@@ -36,12 +36,6 @@ Unlike the fat interface case, the subclass contains all base class functions, b
 
 **Solution 2:** Composition — make `Square` keep a private `Rectangle` object and delegate the methods that don't cause problems to that rectangle.
 
----
-
-## Extracted To
-
-*(will be updated as the design evolves)*
-
 ## Related Notes
 
 - [[01 - Single Responsibility Principle]]

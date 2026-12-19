@@ -186,7 +186,7 @@ No missing axis. Design tags on LeetCode are a junk drawer; the axes above are w
 
 **Step 4C — inward**
 
-(i) [[Linked List]] Design-boundary hedge, [[Sorted Containers]] #4/2034/2349, [[Stack and Queue]] #19 "Design basis", [[Heap]] Twitter, [[Binary Search]] Time Map / Snapshot exclusions, [[Sorting]] #18 "move to Design", [[Arrays]] Underground/Twitter exclusion. All now have a native or a ↗.
+(i) [[Linked List]] Design-boundary hedge, [[Sorted Containers & Order Statistics|Sorted Containers]] #4/2034/2349, [[Stack and Queue]] #19 "Design basis", [[Heap]] Twitter, [[Binary Search]] Time Map / Snapshot exclusions, [[Sorting & Custom Comparators|Sorting]] #18 "move to Design", [[Arrays]] Underground/Twitter exclusion. All now have a native or a ↗.
 (ii) LRU, LFU, Min Stack, Trie, Calendar, Median, Time Map, Snapshot, Twitter, RandomizedSet, TinyURL, Browser, Circular deque/queue — each is native here or ↗ a file that develops it.
 (iii) Those hedges closed.
 
@@ -194,7 +194,7 @@ No missing axis. Design tags on LeetCode are a junk drawer; the axes above are w
 
 - **Whether #2 (Underground) is too thin.** Two maps keyed differently. Kept because "split state along the query grain" is the move people miss when they stuff everything into one map.
 - **Rate limiter / token bucket / leaky bucket.** System-design round, not this DSA Design tag. Named so they are not silently dropped; out of this file's scope.
-- **Concurrency (thread-safe LRU, lock striping).** LLD / [[Concurrency]], not here.
+- **Concurrency (thread-safe LRU, lock striping).** LLD / [[LLD/Concurrency/README|Concurrency]], not here.
 
 **Completeness confidence: ~88%.** D1–D4 I would call complete for Indian SDE design-tag rounds. Remaining miss risk is a LeetCode Design problem whose *idea* is a composition I collapsed (Food Rating → #3 is the template). The ↗ table is doing a lot of work, which is correct: most "design X" questions are a class wrapper around an idea another file already owns.
 

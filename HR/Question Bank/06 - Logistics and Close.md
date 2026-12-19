@@ -38,5 +38,5 @@ Prep a short list later. Direction, not scripts: team shape, on-call, how they r
 
 ## Related Notes
 
-- [[HR]]
+- [[HR/README|HR]]
 - [[01 - Narrative and Motivation]]

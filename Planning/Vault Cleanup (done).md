@@ -1,6 +1,6 @@
 # Vault Cleanup Plan
 
-Draft for discussion. We agree on this plan first, then complete one phase at a time. Each phase is its own commit, and no phase starts until the previous one is done and you've said go.
+> [!success] Finished on 19 Dec 2026. Nothing here is pending; it's kept as a record of what was decided. Anything new is a one-off fix, not a phase.
 
 ## Guiding rule: one top-level folder per interview round
 
@@ -151,26 +151,17 @@ Goal: agree on a target layout for every folder before writing agent guidance, s
 - Skills in `.claude/skills/`: `/next`, `/coach`, `/problem-note`.
 - Studied list filled in on 19 Dec 2026 (68 theory notes, 2 design problems), so every task type is on. LLD typing is added when Akash asks.
 
-### Phase 2: Agent guidance foundation
-- Write a short root `CLAUDE.md` that acts as a router, not a copy of the conventions:
-  - which README and which `CONVENTIONS.md` section to read for each round folder
-  - hard rules: never commit or push unless asked; Job Hunt privacy; how to move or rename notes and rewrite links; the "wire the links" Definition of Done
-- Decide what happens to `.cursor/rules/obsidian-notes.mdc`: point it at `CLAUDE.md` or delete it.
-- Optionally split `CONVENTIONS.md` by round if it's too long to load whole (to discuss).
+### Phase 2: Agent guidance (done 19 Dec 2026)
+- `CLAUDE.md` written: hard rules, where things are, and how to move notes. Claude Code reads it at the start of every session.
+- `.cursor/rules/obsidian-notes.mdc` now only points to `CLAUDE.md` and `CONVENTIONS.md`.
+- `CONVENTIONS.md` stays one file. The course-record workflow and folders that don't exist (`Course/`, `Tech/`, `Principles/`, `Pattern Selection.md`, `Interview Approach.md`) were removed; the table of where new material goes was kept and corrected.
 
-### Phase 3: Lint pass (report only)
-- A script lists broken wikilinks, orphan notes, missing or inconsistent frontmatter and tags, and empty or stub notes.
-- The output is a findings file. Nothing is fixed in this phase.
+### Phases 3 and 4: Links and unfinished notes (done 19 Dec 2026)
+- All 29 broken links fixed. Links to heading names checked too; none were broken.
+- Five patterns are mentioned but have no note: Facade, Bridge, Mediator, Memento, Visitor. Their dead links became plain text.
+- Empty "Extracted To" placeholders removed from the five SOLID notes.
+- Left on purpose: blank HR answers (Akash fills them), the Narad resume bullet's note (comes up in the queue), Tier C of the Problem Catalog (a backlog), and Ratta Sheet duplicates (Akash doesn't mind them).
 
-### Phase 4: Fix lint findings
-- Work folder by folder, one commit per folder.
-
-### Phase 5: Skills, in the order they'll be needed
-1. `/problem-note` (built 19 Dec 2026): curates an LLD, HLD or Agentic problem note to the Definition of Done.
-2. `/bundle`: builds the NotebookLM bundle for a problem.
-3. `/lint`: reruns the Phase 3 checks.
-4. `/next` and `/coach` (built 19 Dec 2026). `/next` replaces the planned `/drill` and `/ratta`.
-
-## Open questions
-- Does `CONVENTIONS.md` keep a course-record workflow for future courses, or drop it?
-- Should `CONVENTIONS.md` stay one file?
+### Phase 5: Skills (done 19 Dec 2026)
+- Built: `/next`, `/coach`, `/problem-note`.
+- Dropped: `/drill` and `/ratta` (replaced by `/next`), `/lint` (not needed), `/bundle` (the recipes are in the LLD and HLD Problems READMEs; just ask).
