@@ -75,7 +75,7 @@ A problem note is finished only when every box below is true. Writing the note i
 - [ ] *The list* above: add a row (number, link, deep dive on the board).
 - [ ] [[HLD/README]] *Problems* table: add a row.
 - [ ] [[Interview Question Priority]]: the entry links the note.
-- [ ] [[LLD HLD and Agentic Tracker]]: plain text becomes a link and the box is ticked.
+- [ ] [[LLD HLD and Agentic Tracker]]: plain text becomes a link. The box is ticked later, once the problem has been studied.
 
 ---
 

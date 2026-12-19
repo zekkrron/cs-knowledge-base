@@ -17,6 +17,7 @@
 
 | Folder or file | What it's for |
 |---|---|
+| [[Active Recall/README\|Active Recall]] | What to study next: the queue, what's been studied, and what needs work. Say `/next` in Claude Code |
 | [[Languages/README\|Languages]] | Java + Spring Boot, Python + FastAPI, Go + Gin |
 | [[Resume/README\|Resume]] | `resume.tex` and how to defend each bullet (Titan v1, Voice Agent, ClearTax) |
 | `Job Hunt/` | People, companies and applications. A separate private repo, so it isn't in this one |

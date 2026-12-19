@@ -61,7 +61,7 @@ Goal: agree on a target layout for every folder before writing agent guidance, s
 **First: a shared skeleton for round folders.** Most rounds already look alike: README, theory notes, problems, drills, generated output. Agree on common names and order (for example `Topics/`, `Problems/`, `Drills/`, `bundles/` ignored), so every round reads the same and the skills can rely on it.
 
 **Then folder by folder, in this order:**
-1. **`Planning/`** (done 19 Dec 2026): holds when to study and how far along it is; the round folders hold what to study. `LLD and HLD Tracker.md` moved in from the root and became `LLD HLD and Agentic Tracker.md` (46 problems, 44 open, three lists; the old week-by-week dates were dropped). `Prep Timeline.html` redrawn for the new plan. The drill log and `Frontier.md` join later if built. `plan.md` moves here once the cleanup ends.
+1. **`Planning/`** (done 19 Dec 2026): holds when to study and how far along it is; the round folders hold what to study. `LLD and HLD Tracker.md` moved in from the root and became `LLD HLD and Agentic Tracker.md` (46 problems, 44 open, three lists; the old week-by-week dates were dropped). `Prep Timeline.html` redrawn for the new plan. The drill log and `Frontier.md` ideas were replaced by `Active Recall/`. `plan.md` moves here once the cleanup ends.
 2. **`LLD/`** (done 19 Dec 2026). Three layers: theory (Foundations with SOLID, Patterns, Concurrency), problems (Problems + Code), generated (bundles).
    - `Problem Catalog.md` moved into `Problems/`; audio prompt split out of the README into `Audio Prompts.md`.
    - `LLD Idioms.md` stays at the folder root (used across all problems). Theory folders stay separate, with no `Topics/` wrapper. SOLID notes keep their 01–05 numbers.
@@ -104,8 +104,8 @@ Goal: agree on a target layout for every folder before writing agent guidance, s
      - The doc has 360 entries in 17 sections. The Design section is only a heading.
      - 34 are ticked. A tick means *solved*, not written down.
      - The vault has 21 written answers.
-     - 15 ticked questions have their answers in Gemini chats and will be added later as a solved-but-unwritten backlog.
-     - **One status only: a tick.** From now on, solving happens through Claude, which writes the answer as part of solving, so solved and written can't drift apart. Until the 15 Gemini answers are added, a ticked row without an answer link is the only sign of that backlog.
+     - 15 ticked questions had no written answer. **Decided 19 Dec:** they were unticked and will be solved again, so the Gemini answers are no longer needed.
+     - **One status only: a tick.** From now on, solving happens through Claude, which writes the answer as part of solving, so solved and written can't drift apart. Every ticked row now has a written answer.
    - **Cleanup during migration:**
      - Duplicates: Pow(x, n), Assign Cookies, Sort Colors, Merge Intervals, Reverse LL, Floor/Ceil in BST, cycle detection in directed graphs.
      - Entries that aren't questions belong in Concept Basis: complexity studies, subsequence theory, "requirements for a unique BT".
@@ -137,7 +137,6 @@ Goal: agree on a target layout for every folder before writing agent guidance, s
      - `Ratta Sheet.md` was built from the doc export: all 360 entries and 34 ticks checked, 20 answer links, plus House Robber III under "Answers not on the list".
      - `CONVENTIONS.md` and the Cursor rule were updated.
      - Not yet done:
-       - adding the 15 Gemini answers
        - cleaning up duplicates and tags (needs Akash's OK first)
        - 9 existing broken links inside Concept Basis (left for Phase 3)
 6. **`AI Assisted Coding Rounds/`** (settled 19 Dec 2026, no change) and **`HR/`** (done 19 Dec 2026): audio prompt split out; the 7 question notes (139 questions) moved unchanged into `Question Bank/`; `Stories.md` (10 slots) and `Direct Answers.md` (10 answers + fact sheet) added as empty templates for Akash to fill.
@@ -145,6 +144,12 @@ Goal: agree on a target layout for every folder before writing agent guidance, s
    - **`Resume/`** (done 19 Dec 2026): `docs/` and the platform answer notes 00–07 moved into `Delhivery/Titan v1/`. `08 - Voice Agent` stays directly in `Delhivery/`. ClearTax is unchanged, `resume.tex` stays put (the Job Hunt build script reads it there), and the audio prompt has its own file. **Titan v2** gets its own folder when its notes are written; never mix it into v1.
    - **`Languages/`** (done 19 Dec 2026: audio prompt into its own file, nothing else moved) and **`Job Hunt/`** (proposed: no change; `People/` and `Processes/` are empty because applying hasn't started).
 8. **Root** (done 19 Dec 2026): three files only. `README.md` (vault map added above the sync setup), `CONVENTIONS.md`, and `plan.md` until the cleanup ends. **Phase 1.5 is complete.**
+
+### Active Recall (built 19 Dec 2026)
+- New top-level folder `Active Recall/`: `README.md` (rules), `Queue.md`, `Studied.md`, `Profile.md`. Planning holds the goals; Active Recall decides the next task.
+- Frequency-based mix of 25 slots, no dates or daily schedule, and files that stay a fixed size.
+- Skills in `.claude/skills/`: `/next`, `/coach`, `/problem-note`.
+- Waiting on: Akash's studied list, which turns on theory recall and expansion. LLD typing is added when Akash asks.
 
 ### Phase 2: Agent guidance foundation
 - Write a short root `CLAUDE.md` that acts as a router, not a copy of the conventions:
@@ -161,10 +166,10 @@ Goal: agree on a target layout for every folder before writing agent guidance, s
 - Work folder by folder, one commit per folder.
 
 ### Phase 5: Skills, in the order they'll be needed
-1. `/problem-note`: writes an HLD or LLD problem note to the Definition of Done. This comes first because problem notes are next.
+1. `/problem-note` (built 19 Dec 2026): curates an LLD, HLD or Agentic problem note to the Definition of Done.
 2. `/bundle`: builds the NotebookLM bundle for a problem.
 3. `/lint`: reruns the Phase 3 checks.
-4. `/drill`, `/ratta`, `/coach`, plus moving the Ratta Sheet into the vault. These wait for the January setup weekend.
+4. `/next` and `/coach` (built 19 Dec 2026). `/next` replaces the planned `/drill` and `/ratta`.
 
 ## Open questions
 - Does `CONVENTIONS.md` keep a course-record workflow for future courses, or drop it?

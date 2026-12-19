@@ -11,7 +11,7 @@ updated: 2026-12-19
 
 - **Rotate** between the three lists: one Agentic, one LLD, one HLD, in any order. Within a list, go top to bottom.
 - **Pace:** about 4 problems a week, counting all three lists together. 44 problems at 4 a week is 11 weeks, so steady weeks finish in early March and leave about three weeks of slack before 31 March.
-- **When a problem is done**, tick it. From then on it's part of what you revise.
+- **When a problem is done** (studied, not just written), tick it. From then on it's part of what you revise. The [[Active Recall/README|Active Recall]] queue feeds the current problem in small parts.
 - The full timeline is in `Planning/Prep Timeline.html`.
 
 **Priority sources:** LLD from the ranked list in [[Problem Catalog]] (October 2026); HLD from [[Interview Question Priority]] (Tiers 1 and 2), except Seat Booking (#9) and URL Shortener (#1) are swapped. A linked name means a note already exists; plain text means the note still has to be written. Agentic problems are in note order, and all 16 notes exist.

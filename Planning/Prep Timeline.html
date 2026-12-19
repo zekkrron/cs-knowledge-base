@@ -74,7 +74,7 @@ h1{font:700 clamp(32px,5vw,46px)/1.05 Kalam,cursive;margin:0 0 6px;letter-spacin
 <body>
 <header class="band">
 <h1>Prep timeline</h1>
-<p class="sub">Redrawn on 19 Dec 2026. Study now runs through Claude Code: 44 design problems in rotation by 31 March, 3–5 Ratta questions a day, steady revision of everything already studied, and the job hunt from day one.</p>
+<p class="sub">Redrawn on 19 Dec 2026. Study now runs through Claude Code: 44 design problems in rotation by 31 March, the Ratta Sheet, every other kind of DSA, active recall of everything already studied, and the job hunt from day one. The Active Recall queue decides what comes next.</p>
 <p class="hint">Scroll the chart sideways; lane names stay pinned.</p>
 </header>
 <div class="scroll"><div class="gantt" id="g"></div></div>
@@ -85,6 +85,8 @@ h1{font:700 clamp(32px,5vw,46px)/1.05 Kalam,cursive;margin:0 0 6px;letter-spacin
 <li><strong>Agentic problems joined the rotation.</strong> 46 design problems in total (15 LLD, 15 HLD, 16 Agentic), 2 done, 44 to go.</li>
 <li><strong>The design deadline moved</strong> from 31 Jan to 31 March, and every problem gets done. The old “top 8–10” cut line is gone.</li>
 <li><strong>Revision starts now</strong>, not in February. Each finished problem joins it.</li>
+<li><strong>All DSA practice starts on 20 Dec</strong>, not 31 Jan: structured, unstructured and CP, alongside the Ratta Sheet.</li>
+<li><strong>The Active Recall queue replaces the setup weekend and the frontier slot.</strong> It mixes tasks by how often each type should come up, never by day, so a day off leaves no backlog.</li>
 <li><strong>Job hunting starts now</strong>, not on 1 Feb. The first few days go into refining the setup, then applications begin.</li>
 <li><strong>LLD typing can start any time</strong>, once a few LLD problems are done and there is something to type.</li>
 <li><strong>The Ratta Sheet is in the vault</strong> already, so solving and writing the answer happen together.</li>
@@ -94,14 +96,13 @@ h1{font:700 clamp(32px,5vw,46px)/1.05 Kalam,cursive;margin:0 0 6px;letter-spacin
 <h2>The numbers</h2>
 <ul>
 <li><strong>Design:</strong> 44 problems at 4 a week is 11 weeks, so about 6 March. That leaves around three weeks of slack for bad weeks.</li>
-<li><strong>Ratta:</strong> 326 left. At 5 a day it ends around 23 February, at 3 a day around 7 April. After that, revise it at a faster pace.</li>
+<li><strong>Ratta:</strong> 341 left, after unticking 15 that had no written answer. At 5 a day it ends around 26 February, at 3 a day around 12 April. After that, revise it at a faster pace.</li>
 </ul>
 </div>
 <div>
 <h2>Kept from the last version</h2>
 <ul>
-<li>The January setup weekend, the other DSA practice from 31 Jan, and every date after March.</li>
-<li><strong>Core builds a backlog, frontier never does.</strong> Skipping a week of core means catching up; skipping frontier costs nothing.</li>
+<li>Every date after March.</li>
 <li><strong>Push before leaving home</strong>, so the phone and the cloud see what the laptop sees. Merge cloud branches before working on the laptop again.</li>
 </ul>
 </div>
@@ -117,20 +118,18 @@ const lines=M.slice(0,5).map(([,x])=>x);
 const deco=(hot)=>(hot?`<div class="hot" style="left:0;width:${P(X('2027-01-31'))}"></div>`:'')+lines.map(x=>`<div class="vl" style="left:${P(x)}"></div>`).join('')+`<div class="today" style="left:${P(X(TODAY))}"></div>`;
 const bar=(a,b,t,c='')=>`<div class="bar ${c}" style="left:${P(X(a))};width:calc(${P(X(b)-X(a))} - 4px)">${c==='stripe'||c==='week'?`<span>${t}</span>`:t}</div>`;
 const note=(a,t,w)=>{const x=X(a);const right=x>.7;return `<div class="note" style="${right?`right:${P(1-X(w||'2027-09-11'))}`:`left:${P(x)}`};top:52px;max-width:${w?`calc(${P(X(w)-x)} - 10px)`:'360px'};min-width:${w?'0':'200px'}">${t}</div>`};
-const ms=[['2026-12-19','19 Dec ’26','Study with Claude Code',''],['2027-01-31','31 Jan ’27','Rest of DSA joins in',''],['2027-03-31','31 Mar','All 46 problems done','~6 Mar at 4 a week'],['2027-05-13','~13 May','Offer in hand, resign','est. Apr–Jun'],['2027-07-13','~13 Jul','Final company locked','60-day notice'],['2027-09-11','∞','App income = freedom','']];
-const ph=[['2026-12-19','2027-01-31','Study + hunt','43 days · you are here','Design rotation, Ratta daily, revision. Refine the job hunt for a few days, then start applying.',1],['2027-01-31','2027-03-31','Full swing','59 days','Same rotation until all 44 are done, with structured and unstructured DSA added. Keep applying.'],['2027-03-31','2027-05-13','Sharpen & hunt','43 days (est.)','No new design problems. Revise, practise under time, interview.'],['2027-05-13','2027-07-13','Notice-period hunt','61 days (est.)','Offer in hand, pressure off. Keep everything warm and interview for something better.'],['2027-07-13','2027-09-11','Builder mode','open-ended','Dailies stop. The app is the main work; one small revision slot keeps you ready.']];
+const ms=[['2026-12-19','19 Dec ’26','Study with Claude Code',''],['2027-01-31','31 Jan ’27','Life opens up',''],['2027-03-31','31 Mar','All 46 problems done','~6 Mar at 4 a week'],['2027-05-13','~13 May','Offer in hand, resign','est. Apr–Jun'],['2027-07-13','~13 Jul','Final company locked','60-day notice'],['2027-09-11','∞','App income = freedom','']];
+const ph=[['2026-12-19','2027-01-31','Study + hunt','43 days · you are here','Design rotation, all DSA, active recall. Refine the job hunt for a few days, then start applying.',1],['2027-01-31','2027-03-31','Full swing','59 days','Same queue until all 44 design problems are done. Keep applying.'],['2027-03-31','2027-05-13','Sharpen & hunt','43 days (est.)','No new design problems. Revise, practise under time, interview.'],['2027-05-13','2027-07-13','Notice-period hunt','61 days (est.)','Offer in hand, pressure off. Keep everything warm and interview for something better.'],['2027-07-13','2027-09-11','Builder mode','open-ended','Dailies stop. The app is the main work; one small revision slot keeps you ready.']];
 const lanes=[
 {h:118,b:'Life outside study',html:`<div class="box down" style="left:4px;width:calc(${P(X('2027-01-31'))} - 10px)"><h3>Heads down</h3><p>Study first. Keep social plans light until 31 Jan.</p></div><div class="box up" style="left:calc(${P(X('2027-01-31'))} + 4px);right:4px"><h3>Open up</h3><p>Still studying your best, but not burning the whole year. Meet people, go out more, take a 3–4 day trip.</p></div>`},
 {g:'Main study track · with Claude Code'},
 {b:'Design problems',s:'LLD, HLD, Agentic in rotation',html:bar('2026-12-19','2027-03-31','44 problems · 4 a week')+note('2026-12-19','One Agentic, one LLD, one HLD, in any order. <strong>Left:</strong> 14 LLD, 14 HLD, 16 Agentic. Tick each one in the tracker; it then joins revision.','2027-03-31')},
-{b:'DSA Ratta Sheet',s:'3–5 questions a day',html:bar('2026-12-19','2027-04-07','326 new questions','stripe')+bar('2027-04-07','2027-07-13','revise, faster pace','ghost')+note('2026-12-19','Solve with Claude, which writes the answer in your format and ticks the sheet. Ends between 23 Feb (5 a day) and 7 Apr (3 a day).','2027-03-31')},
-{b:'Revise + expand theory',s:'everything already studied',html:bar('2026-12-19','2027-07-13','ongoing · grows with every finished problem')+note('2026-12-19','Revise the theory and problems already done, and slowly cover the parts of the vault not studied yet. Works on the phone by voice or typing.','2027-05-13')},
+{b:'DSA Ratta Sheet',s:'3–5 questions a day',html:bar('2026-12-19','2027-04-12','341 new questions','stripe')+bar('2027-04-12','2027-07-13','revise, faster pace','ghost')+note('2026-12-19','Solve with Claude, which writes the answer in your format and ticks the sheet. Ends between 26 Feb (5 a day) and 12 Apr (3 a day).','2027-03-31')},
+{b:'Active recall + expansion',s:'everything already studied',html:bar('2026-12-19','2027-07-13','ongoing · grows with every finished problem')+note('2026-12-19','The most frequent task in the queue: recall theory and finished problems, then reply solid, shaky or forgot. About 1 task in 25 covers notes not studied yet.','2027-05-13')},
 {g:'Alongside'},
-{b:'LLD typing',s:'Java by hand',html:bar('2026-12-19','2027-01-10','any time','ghost')+bar('2027-01-10','2027-07-13','2 timed V0 rebuilds a week (start est.)')+note('2026-12-19','Starts once a few LLD problems are done, no fixed date. Type V0 from scratch in 50 or 90 minutes, run that problem’s JUnit tests on it, then compare with the reference. Idioms typed from memory until they come out without thinking.','2027-07-13')},
-{b:'Setup weekend',s:'about an hour',html:bar('2027-01-23','2027-01-31','')+note('2027-01-31','/drill, /ratta and /coach skills with one log file · Frontier.md · one test cloud session','2027-05-13').replace('left:','left:calc(6px + ').replace('%;top:52px','%);top:16px')},
-{b:'DSA beyond Ratta',s:'structured, unstructured, CP',html:bar('2027-01-31','2027-07-13','163 days (est.)')+note('2027-01-31','<strong>Structured:</strong> Concept Basis by topic. <strong>Unstructured:</strong> random 1700–2200, approach first with the coach. <strong>CP:</strong> Codeforces, kept minimal.','2027-07-13')},
+{b:'LLD typing',s:'Java by hand',html:bar('2026-12-19','2027-07-13','starts when you add it to the queue','ghost')+note('2026-12-19','1–2 tasks in every 25, each a small piece of a finished LLD problem typed by hand, never the whole problem. No fixed date.','2027-07-13')},
+{b:'DSA beyond Ratta',s:'structured, unstructured, CP',html:bar('2026-12-20','2027-07-13','from 20 Dec')+note('2026-12-20','<strong>Structured:</strong> main-list questions from Concept Basis. <strong>Unstructured:</strong> random problems rated 1700–2200, coach only when asked. <strong>CP:</strong> CP31 sheet, the least frequent.','2027-07-13')},
 {b:'HLD drawing',s:'a few days',html:bar('2027-03-01','2027-03-10','')+note('2027-03-10','Before the first design rounds (date est.). Knowing what to draw is the hard part, and that’s covered.','2027-07-13').replace('left:','left:calc(6px + ').replace('%;top:52px','%);top:16px')},
-{b:'Frontier slot',s:'optional · new territory',html:bar('2027-01-31','2027-07-13','1 in ~10 questions, only when core is not behind','dash')+note('2027-01-31','Taught first, then asked. Skipping it never builds a backlog. Gaps found in core drills go first (locks, testing), Spring AI later.','2027-07-13')},
 {g:'Ongoing · miss max 1 day'},
 {b:'Job hunting',s:'refine, then apply daily',html:bar('2026-12-19','2026-12-27','','ghost')+bar('2026-12-27','2027-07-13','apply · daily · ~30 min','stripe')+note('2026-12-19','<strong>First few days (est.):</strong> refine the approach and finish the setup, no applications yet. <strong>Then:</strong> referrals from warm contacts first, applications and follow-ups. ~20 LinkedIn invites a week (NSUT first). Log which channel gets interviews and drop the rest.','2027-07-13')},
 {b:'Resume perfection',s:'tweak a little, by phone',html:bar('2026-12-19','2027-07-13','regular · until job locked','stripe')},
