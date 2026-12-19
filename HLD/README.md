@@ -61,4 +61,4 @@ New problems are added only after the research in [[HLD/Problems/README]] → *R
 
 ## Audio Overview Prompts
 
-NotebookLM prompts for topic notes, mini designs and problems: [[Audio Prompts]].
+NotebookLM prompts for topic notes, mini designs and problems: [[HLD/Audio Prompts|Audio Prompts]].

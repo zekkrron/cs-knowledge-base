@@ -62,7 +62,10 @@ Goal: agree on a target layout for every folder before writing agent guidance, s
 
 **Then folder by folder, in this order:**
 1. **`Planning/`**: what lives here. Candidates: the timeline, `plan.md`, `LLD and HLD Tracker.md` (now at the root), later the drill log and `Frontier.md`. File formats and naming for dated plans.
-2. **`LLD/`**: three layers (theory: Foundations with SOLID, Patterns, Concurrency; problems: Problems + Code; generated: bundles). Where `Problem Catalog.md` and `LLD Idioms.md` sit; whether SOLID gets numbering.
+2. **`LLD/`** (done 19 Dec 2026). Three layers: theory (Foundations with SOLID, Patterns, Concurrency), problems (Problems + Code), generated (bundles).
+   - `Problem Catalog.md` moved into `Problems/`; audio prompt split out of the README into `Audio Prompts.md`.
+   - `LLD Idioms.md` stays at the folder root (used across all problems). Theory folders stay separate, with no `Topics/` wrapper. SOLID notes keep their 01–05 numbers.
+   - `CONVENTIONS.md` folder map corrected. It still names folders that don't exist (`Course/`, `Tech/`…); decide on them in Phase 2.
 3. **`HLD/`** (moves done 19 Dec 2026). Layout:
    ```
    HLD/

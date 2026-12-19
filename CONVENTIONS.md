@@ -23,28 +23,28 @@ Authoritative spec for this vault. Agent reads this before writing anything.
 
 ```
 LLD/
-  Course/           Record layer. One folder per module: NN - <Title>/
-                    Each folder contains ordered MD files: 01 - Problem Statement.md,
-                    02 - <Topic>.md, etc. A module can span as many files as needed.
+  README.md         Map of the folder.
+  Audio Prompts.md  NotebookLM Audio Overview prompt for theory notes.
+  LLD Idioms.md     Small recurring code shapes, updated with every new problem.
+  Foundations/      OOP mechanics, UML notation, relationship types, and the craft topics
+    SOLID Principles/   One note per principle
   Patterns/
     Creational/
     Structural/
     Behavioural/
-  Principles/       One note per principle (e.g. Single Responsibility.md)
-  Foundations/      OOP mechanics, UML notation, relationship types
+    Non GoF/
   Concurrency/      Threads, locks, races, deadlock
-  Tech/
-    Java/
-    Spring Boot/
   Problems/         Researched LLD / machine-coding problem notes (format: "LLD Problems"
-                    below). Code lives in Code/, notes link to it.
+                    below) and Problem Catalog.md. Code lives in Code/, notes link to it.
   Code/             Maven project: plain-Java solutions, two self-contained packages per
                     problem (v0, full), JUnit tests. Source of truth for all LLD code.
-  Problem Catalog.md
-  Pattern Selection.md
-  Interview Approach.md
-  README.md
+  bundles/          Generated NotebookLM bundles, ignored by Git.
 ```
+
+Named in older rules but not present today; to be kept or dropped in Phase 2 of `plan.md`:
+`Course/` (record layer, one folder per module `NN - <Title>/` with ordered files such as
+`01 - Problem Statement.md`), `Tech/Java/`, `Tech/Spring Boot/`, `Pattern Selection.md`,
+`Interview Approach.md`.
 
 ---
 

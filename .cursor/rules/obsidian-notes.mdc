@@ -42,7 +42,7 @@ belongs** — the destinations are fully specified below.
 | Look for | Destination |
 |---|---|
 | Design pattern taught or applied | `LLD/Patterns/{Creational,Structural,Behavioural}/<Name>.md` |
-| Principle invoked or violated | `LLD/Principles/<Name>.md` (one note per principle) |
+| Principle invoked or violated | `LLD/Foundations/SOLID Principles/<Name>.md` (one note per principle) |
 | OOP mechanism, relationship type, UML notation | `LLD/Foundations/<Name>.md` |
 | Naive solution and why it failed | *Motivation* section of the pattern note |
 | Concurrency concern | `LLD/Concurrency/<Name>.md` |
