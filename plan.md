@@ -80,7 +80,7 @@ Goal: agree on a target layout for every folder before writing agent guidance, s
    - **Checked:** all 89 notes present, 86 byte-identical, 3 READMEs edited on purpose, no newly broken links.
    - **Question Bank removed (19 Dec 2026):** sections A and C–F were already in the map. Section B (designs asked in light rounds) was not, so it moved word for word into `Problems/Interview Question Priority.md`. Number 13 stays empty and isn't reused.
    - **`15 - Out of Scope` stays as it is:** it lists what we decided not to study, not a backlog.
-4. **`Agentic/`**: Topics, Problems, a one-file `Drills/`; the map and syllabus at the folder root.
+4. **`Agentic/`** (done 19 Dec 2026): audio prompt split into `Audio Prompts.md`. `Topics/`, `Problems/`, `Drills/` (kept, though one file), the map and the syllabus stay where they are.
 5. **`DSA/`** (in discussion; nothing moved yet). Draft layout:
    ```
    DSA/
@@ -140,7 +140,7 @@ Goal: agree on a target layout for every folder before writing agent guidance, s
        - adding the 15 Gemini answers
        - cleaning up duplicates and tags (needs Akash's OK first)
        - 9 existing broken links inside Concept Basis (left for Phase 3)
-6. **`AI Assisted Coding Rounds/`** and **`HR/`**: both flat today; confirm that's enough.
+6. **`AI Assisted Coding Rounds/`** (settled 19 Dec 2026, no change) and **`HR/`** (audio prompt split out; question set under review, Akash feels there are too many).
 7. **Support folders**: `Languages/`, `Resume/` (does `docs/`, the work-system docs, belong here?), `Job Hunt/` (empty `People/` and `Processes/`).
 8. **Root**: what stays at the root (README, CONVENTIONS, plan.md?) and what moves into `Planning/`.
 
