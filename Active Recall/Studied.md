@@ -10,7 +10,7 @@ updated: 2026-12-19
 - **Studied:** `all`, or the sections covered so far.
 - **Passes:** full recall rounds completed. **Next:** the section the next recall starts from.
 - **Due:** the task number (see *Tasks done* in [[Active Recall/Queue|Queue]]) from which the note can return.
-- **Weak:** subsections marked shaky or forgot, each with its own due number, e.g. `Safe Publication @45`.
+- **Weak:** subsections marked shaky or forgot, e.g. `Safe Publication @45` (shaky: due at task 45) or `Safe Publication @refill` (forgot: goes in at the next refill).
 
 ## Theory
 

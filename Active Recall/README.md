@@ -69,11 +69,11 @@ The clock counts **tasks done, not days**, so time off never builds a backlog.
 |---|---|---|
 | **solid** | Confident by the end, whether before or after rereading | The rest of the note, then the review gap below |
 | **shaky** | Partly there | 40 tasks |
-| **forgot** | Mostly gone | 10 tasks |
+| **forgot** | Mostly gone | The next refill: they take the first recall slot (T or P) added at the end of the list |
 
 - **Review gap:** 25 tasks between parts of the same note. After a full pass of a note: 100 tasks, then 200, then 400 at most.
 - DSA, reading, resume, HR and job hunt tasks only need **done**; shaky or forgot is welcome.
-- **Picking recall:** weak subsections that are due, then the most overdue notes, avoiding the subject used last.
+- **Picking recall:** forgotten subsections, then shaky ones that are due, then the most overdue notes, avoiding the subject used last.
 
 ## When a task can't be done now
 

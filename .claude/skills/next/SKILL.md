@@ -22,7 +22,7 @@ The last task is the one named in *Given* in Queue.
 
 **Finished:** delete its line from Queue and add 1 to *Tasks done*. Then:
 
-- **Theory or problem recall:** update the note's line in Studied (next section, passes, due, weak) from solid, shaky or forgot. *Next* moves past the last section covered; after the final section, it returns to the first and *Passes* goes up by 1.
+- **Theory or problem recall:** update the note's line in Studied (next section, passes, due, weak) from solid, shaky or forgot. Mark forgotten sections `@refill` under *Weak*; nothing already in *Next tasks* moves or gets replaced for them. *Next* moves past the last section covered; after the final section, it returns to the first and *Passes* goes up by 1.
 - **Expansion:** add the note to Studied, or extend its sections. First due: 25 tasks from now.
 - **Design problem:** when its last subsections are done, tick it in `Planning/LLD HLD and Agentic Tracker.md`, add it to *Finished design problems* in Studied, and move *Current design problem* to the next unticked one in the Agentic → HLD → LLD rotation.
 - **Ratta:** write each solution to `DSA/Answers/` using the file placement rules in `DSA/Answer Format.md`, link it from its row in `DSA/Ratta Sheet.md` and tick it. If the same question is listed twice, tick and link both rows. A tick always needs a written answer, so ask for his solution if he hasn't shared it. If he asks you to write it, use the answer format there.
@@ -39,7 +39,7 @@ When fewer than 15 tasks are left, add tasks up to 20 by following the slot orde
 
 - Check that every note, section heading, Ratta row and Concept Basis number exists before adding it. Never invent one.
 - Never add a task that is already in Queue or Deferred.
-- **Recall** comes only from sections listed in Studied. Use a map question when its *Depth* links lead to studied sections; otherwise go straight to the subsections.
+- **Recall** comes only from sections listed in Studied. Sections marked `@refill` go into the first recall slots being added, theory or problem. Use a map question when its *Depth* links lead to studied sections; otherwise go straight to the subsections.
 - **Design:** one problem at a time, its sections in order, skipping Evidence, Sources and Related Notes. If the problem has no note, the task is "Curate <problem>" (the `/problem-note` skill), and no other Design task is added until it's written.
 - **Ratta:** only unticked rows that are actual questions, from sections not used in the last few tasks.
 - **Structured:** only numbered main-list entries, never *Excluded as variations*.
