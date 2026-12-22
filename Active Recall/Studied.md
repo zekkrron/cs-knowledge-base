@@ -1,7 +1,7 @@
 ---
 tags: [active-recall]
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 # Studied
 
@@ -18,7 +18,7 @@ Any studied note that isn't a design problem, from any folder, with its folder i
 
 | Note | Folder | Studied | Passes | Next | Due | Weak |
 |---|---|---|---|---|---|---|
-| [[00 - LLM Fundamentals for Engineers]] | Agentic | all | 0 | Tokens | 0 | |
+| [[00 - LLM Fundamentals for Engineers]] | Agentic | all | 0 | The Chat API Is Stateless | 26 | Tokens @41, The Context Window @41, How Generation Works @41 |
 | [[01 - Workflows vs Agents]] | Agentic | all | 0 | Definitions | 24 | |
 | [[02 - Execution Loops and Control Topologies]] | Agentic | all | 0 | ReAct: Reason + Act, One Step at a Time | 40 | |
 | [[03 - Tool Engineering and Action Spaces]] | Agentic | all | 0 | Schema Engineering | 60 | |

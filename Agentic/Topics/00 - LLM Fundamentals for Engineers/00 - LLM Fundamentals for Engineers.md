@@ -36,6 +36,8 @@ print(len(enc.encode("Refund order ORD-1234 for ₹499")))   # count before you 
 ### The token tax on Indian languages
 
 - Tokenizers are trained mostly on English, so the **same content** in an Indian language splits into more tokens. That makes it **costlier, slower and shorter-lived in the context window**, at the same per-token price.
+- **Why: BPE merges by frequency.** BPE builds its vocabulary by repeatedly merging the most frequent adjacent pair of pieces into one new token. English dominates the training text, so most of the fixed vocabulary goes to long English pieces (whole words, common sub-words). A rarer language gets few merges, so its words stay split into short pieces: more tokens for the same meaning.
+- **The byte floor.** Byte-level BPE starts from UTF-8 bytes, not characters. An English letter is 1 byte; a Devanagari, Tamil or Odia character is 3. Where no merge covers a character, it costs up to one token per byte, so a single letter can take 2–3 tokens.
 - Measured ratios (same content, vs English):
     + GPT-4o's tokenizer (`o200k_base`): from about **1.6× for Hindi** to about **5× for Odia**, and 13.7× for Santali in Ol Chiki script (2026 study across Indian languages).
     + The older GPT-4 tokenizer (`cl100k_base`): an average of about **8×** across Indian languages, up to 13× for Malayalam, which leaves an Indian-language user as little as **12%** of the effective context window an English user gets.
