@@ -60,6 +60,48 @@ Rules:
 Question:
 ````
 
+### Vivek Gupta style for Sliding Window and Binary Search
+
+Answers to Sliding Window, Two Pointers and Binary Search questions use the templates from Vivek Gupta's course ([[DSA/maang.in/README|maang.in]]) for the Optimal solution, so every answer in these topics reads the same way. Add this to the Gemini prompt's rules for those questions.
+
+- **Sliding Window and Two Pointers:** the `tail` / `head` template, as in *Minimum Window Substring* in `Answers/Sliding Window/Sliding Window 1.md`. The window is `[tail, head]`, starting with `head = -1`. For every start, eat as many elements as possible while the window stays valid, update the answer, then move the start one step forward.
+
+```cpp
+int tail = 0, head = -1;
+while (tail < n) {                              // for every start
+    while (head + 1 < n && /* can eat a[head + 1] */) {
+        head++;
+        // insert ds(head)
+    }
+    // update the answer for the current start
+    if (tail > head) {                          // empty window: move both
+        tail++;
+        head = tail - 1;
+    } else {
+        // erase ds(tail)
+        tail++;
+    }
+}
+```
+
+- **Binary Search:** a separate predicate `check(mid)` that is monotone over the search space (false … false true … true), with `lo <= hi`, `ans` saved when `check(mid)` is true, and `mid ± 1` on both sides. This is the loop from his lecture code. It finds the **first true**; to find the **last true** (predicate true … true false … false), save `ans` and move `lo = mid + 1` instead.
+
+```cpp
+lli lo = /* smallest possible answer */, hi = /* largest possible answer */;
+lli ans = hi;                  // default when nothing smaller passes
+while (lo <= hi) {
+    lli mid = (lo + hi) / 2;
+    if (check(mid)) {          // mid works: save it, look for a smaller one
+        ans = mid;
+        hi = mid - 1;
+    } else {
+        lo = mid + 1;
+    }
+}
+```
+
+- **Binary Search on doubles:** a fixed 100 iterations instead of `lo <= hi`, moving `lo = mid` or `hi = mid`, as in *Minimize Max distance to Gas Station* in `Answers/Binary Search/Binary Search 1.md`.
+
 ### Vault Formatting Rules (for the agent, not for Gemini)
 
 When adding a pasted answer to an answer file in `Answers/`:

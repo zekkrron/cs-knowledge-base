@@ -126,7 +126,7 @@ created: 2026-12-14
 - [ ] Binary Search to find x in a sorted array (Striver A2Z, Binary Search, 1D Array)
 - [ ] Implement Lower Bound (Striver A2Z, Binary Search, 1D Array)
 - [ ] Implement Upper Bound (Striver A2Z, Binary Search, 1D Array)
-- [ ] Floor and Ceil in sorted array (Striver A2Z, Binary Search, 1D Array)
+- [x] Floor and Ceil in sorted array (Striver A2Z, Binary Search, 1D Array) · [[Binary Search 1#Floor and Ceil in sorted array (Striver A2Z, Binary Search, 1D Array)|answer]]
 - [ ] First and last occurrence of a given number in sorted arr (Striver A2Z, Binary Search, 1D Array)
 - [ ] Count occurrences of an element in a sorted array (Striver A2Z, Binary Search, 1D Array)
 - [ ] Search a rotated sorted array I (Striver A2Z, Binary Search, 1D Array)
@@ -267,7 +267,7 @@ created: 2026-12-14
 ## Sliding Window 2 Pointer
 *Answers: `Answers/Sliding Window/` or `Answers/Two Pointers/`, by each question's tag.*
 
-- [ ] Longest Substring Without Repeating Characters (Striver A2Z, Sliding, Medium)
+- [x] Longest Substring Without Repeating Characters (Striver A2Z, Sliding, Medium) · [[Sliding Window 1#Longest Substring Without Repeating Characters (Striver A2Z, Sliding, Medium)|answer]]
 - [ ] Max Consecutive Ones III (Striver A2Z, Sliding, Medium)
 - [ ] Fruit Into Baskets (Striver A2Z, Sliding, Medium)
 - [ ] Longest Repeating Character Replacement (Striver A2Z, Sliding, Medium)

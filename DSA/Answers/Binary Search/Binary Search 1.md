@@ -173,3 +173,117 @@ public:
     }
 };
 ```
+
+## Floor and Ceil in sorted array (Striver A2Z, Binary Search, 1D Array)
+
+**Problem Statement:** Given a sorted array `arr` and a value `x`, return the **floor** (the largest element `<= x`) and the **ceil** (the smallest element `>= x`). Return `-1` for either one if it doesn't exist. For `arr = [3, 4, 4, 7, 8, 10]`, `x = 5`: floor is 4, ceil is 7.
+
+### Brute (Linear scan)
+
+**Intuition:** Walk the array once. Every element `<= x` is a floor candidate, and since the array is sorted, the last one seen is the largest. The first element `>= x` is the ceil.
+
+**Complexity:** **Time:** O(n) — one pass | **Space:** O(1)
+
+**Code:**
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    pair<int, int> getFloorAndCeil(vector<int>& arr, int x) {
+        int fl = -1, ce = -1;
+        for (int v : arr) {
+            if (v <= x) fl = v;                  // keeps the last (largest) element <= x
+            if (v >= x && ce == -1) ce = v;      // first element >= x
+        }
+        return {fl, ce};
+    }
+};
+```
+
+### Better
+
+Same as Optimal / not applicable. Once the array is sorted, binary search is the natural next step, and nothing sits usefully between a linear scan and it.
+
+### Optimal (Two binary searches, Vivek Gupta template)
+
+**Intuition:** Sorted means both conditions are monotone over the indices:
+- `arr[i] >= x` goes false … false true … true, so the **ceil** is the **first true**.
+- `arr[i] <= x` goes true … true false … false, so the **floor** is the **last true**.
+
+Run the template once for each, saving `ans` whenever `check(mid)` is true.
+
+**Explanation:**
+1. **Ceil** (first true of `arr[mid] >= x`): `lo = 0`, `hi = n - 1`, `ans = -1`. While `lo <= hi`:
+    1. If `arr[mid] >= x`, then `mid` works: save `ans = mid` and look left for a smaller one (`hi = mid - 1`).
+    2. Otherwise move right (`lo = mid + 1`).
+2. **Floor** (last true of `arr[mid] <= x`): same loop, but if `arr[mid] <= x`, save `ans = mid` and look right for a larger one (`lo = mid + 1`). Otherwise `hi = mid - 1`.
+3. `ans` stays `-1` if no index ever passes, which means there's no floor or no ceil. Otherwise return `arr[ans]`.
+
+Dry run on `arr = [3, 4, 4, 7, 8, 10]`, `x = 5`:
+
+Floor, `check: arr[mid] <= 5`
+
+| lo | hi | mid | arr[mid] | check | ans | move |
+|---|---|---|---|---|---|---|
+| 0 | 5 | 2 | 4 | true | 2 | lo = 3 |
+| 3 | 5 | 4 | 8 | false | 2 | hi = 3 |
+| 3 | 3 | 3 | 7 | false | 2 | hi = 2 |
+
+Loop ends (`lo > hi`). Floor = `arr[2]` = 4.
+
+Ceil, `check: arr[mid] >= 5`
+
+| lo | hi | mid | arr[mid] | check | ans | move |
+|---|---|---|---|---|---|---|
+| 0 | 5 | 2 | 4 | false | -1 | lo = 3 |
+| 3 | 5 | 4 | 8 | true | 4 | hi = 3 |
+| 3 | 3 | 3 | 7 | true | 3 | hi = 2 |
+
+Loop ends. Ceil = `arr[3]` = 7.
+
+**Complexity:** **Time:** O(log n) — two binary searches | **Space:** O(1)
+
+**Code:**
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    pair<int, int> getFloorAndCeil(vector<int>& arr, int x) {
+        int n = arr.size();
+
+        // ceil: first index where arr[mid] >= x (first true)
+        int lo = 0, hi = n - 1, ans = -1;
+        while (lo <= hi) {
+            int mid = (lo + hi) / 2;
+            if (arr[mid] >= x) {     // check(mid)
+                ans = mid;
+                hi = mid - 1;        // look for a smaller index
+            } else {
+                lo = mid + 1;
+            }
+        }
+        int ce = (ans == -1) ? -1 : arr[ans];
+
+        // floor: last index where arr[mid] <= x (last true)
+        lo = 0, hi = n - 1, ans = -1;
+        while (lo <= hi) {
+            int mid = (lo + hi) / 2;
+            if (arr[mid] <= x) {     // check(mid)
+                ans = mid;
+                lo = mid + 1;        // look for a larger index
+            } else {
+                hi = mid - 1;
+            }
+        }
+        int fl = (ans == -1) ? -1 : arr[ans];
+
+        return {fl, ce};
+    }
+};
+```
+
+The exact function signature depends on where you practise it (GFG or Striver's site), so adjust the name and return type to match.

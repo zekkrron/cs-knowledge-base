@@ -25,7 +25,7 @@ The last task is the one named in *Given* in Queue.
 - **Theory or problem recall:** update the note's line in Studied (next section, passes, due, weak) from solid, shaky or forgot. Mark forgotten sections `@refill` under *Weak*; nothing already in *Next tasks* moves or gets replaced for them. *Next* moves past the last section covered; after the final section, it returns to the first and *Passes* goes up by 1.
 - **Expansion:** add the note to Studied, or extend its sections. First due: 25 tasks from now.
 - **Design problem:** when its last subsections are done, tick it in `Planning/LLD HLD and Agentic Tracker.md`, add it to *Finished design problems* in Studied, and move *Current design problem* to the next unticked one in the Agentic → HLD → LLD rotation.
-- **Ratta:** write each solution to `DSA/Answers/` using the file placement rules in `DSA/Answer Format.md`, link it from its row in `DSA/Ratta Sheet.md` and tick it. If the same question is listed twice, tick and link both rows. A tick always needs a written answer, so ask for his solution if he hasn't shared it. If he asks you to write it, use the answer format there.
+- **Ratta:** the answers are already written while the task is open (see section 3). Once he says done, link each answer from its row in `DSA/Ratta Sheet.md` and tick it. If the same question is listed twice, tick and link both rows. A tick always needs a written answer.
 - **Structured:** write the answer the same way and add its number to *Structured DSA* in Studied.
 - **Unstructured:** write the answer the same way and add one row to `DSA/Practice Log.md`.
 - **Resume or HR:** update its line under *Resume and HR* in Studied.
@@ -63,7 +63,8 @@ Keep it short enough for a phone: the type, what to do, and links to the exact n
 
 - **Theory or problem recall:** 1–3 questions to answer from memory first, then the sections to check. Don't show the answers or quiz him; he recalls on his own and replies solid, shaky or forgot.
 - **Reading (design, expansion):** the sections, and one line on what to look for.
-- **DSA:** the question name with its LeetCode link when you're sure of it. No hints unless he asks.
+- **Ratta:** you write the solutions; he reads them. One question at a time: write it here in chat, in the format of `DSA/Answer Format.md` (Vivek Gupta's templates for Sliding Window, Two Pointers and Binary Search, as that file says), and reword it as he asks until he understands it. Then save the final version to `DSA/Answers/` using the file placement there, and go to the next question. The task is done when he says so.
+- **Other DSA:** the question name with its LeetCode link when you're sure of it. No hints unless he asks.
 - **Resume, improve:** show the bullet from `Resume/resume.tex`, then your specific suggestions. Read `Resume/README.md` and `Resume/After Interviews - Resume Fixes.md` first. Never invent or inflate a fact or number. Edit `resume.tex` only with wording he approves, and update the matching note the same day.
 - **Resume, answer:** name the bullet and its note, with 2–3 likely interviewer questions to answer from memory. If there's no note, help him write one from what he tells you.
 - **HR essential:** help him write that answer in `HR/Direct Answers.md`, using only what he says is true.

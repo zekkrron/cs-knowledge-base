@@ -109,3 +109,108 @@ public:
     }
 };
 ```
+
+## Longest Substring Without Repeating Characters (Striver A2Z, Sliding, Medium)
+
+**Problem Statement:** Given a string `s`, return the length of the longest substring (contiguous) that has no repeated characters. For `s = "abcabcbb"` the answer is 3 (`"abc"`).
+
+### Brute (Every start, extend until a repeat)
+
+**Intuition:** Try every start index `i`. From there, keep extending the end `j` while the characters seen so far are all different, tracking them in a seen array. The first repeat ends every substring that starts at `i`, so stop and move to the next start.
+
+**Complexity:** **Time:** O(n²) — every start can extend up to `n` characters | **Space:** O(k) — at most `k` distinct characters (256 for ASCII)
+
+**Code:**
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int lengthOfLongestSubstring(string s) {
+        int n = s.size(), best = 0;
+        for (int i = 0; i < n; i++) {
+            vector<bool> seen(256, false);
+            for (int j = i; j < n; j++) {
+                if (seen[(unsigned char)s[j]]) break;   // first repeat: no longer substring from i
+                seen[(unsigned char)s[j]] = true;
+                best = max(best, j - i + 1);
+            }
+        }
+        return best;
+    }
+};
+```
+
+### Better
+
+Same as Optimal / not applicable. The brute restarts from scratch at every start; the sliding window keeps the work already done, and nothing sits usefully between the two.
+
+### Optimal (Sliding Window, tail/head template)
+
+**Intuition:** If `[tail, head]` has no repeats, so does every smaller window inside it. So the window never needs to restart: for each start `tail`, eat characters into the window as long as the next one isn't already inside, record the length, then drop `s[tail]` and move the start forward. `head` never moves back, so each character is eaten once and erased once.
+
+**Explanation:**
+1. `freq[c]` counts how many times `c` is in the window `[tail, head]`. Start with `tail = 0`, `head = -1` (empty window).
+2. **Eat (inner while):** while `head + 1 < n` and `freq[s[head + 1]] == 0`, move `head` forward and add `s[head]` to `freq`. The loop stops just before the first character that would repeat, so the window is valid and `head - tail + 1` is its length.
+3. **Update the answer** for this start: `best = max(best, head - tail + 1)`.
+4. **Move the start forward:** if the window is empty (`tail > head`), move both: `tail++`, `head = tail - 1`. Otherwise erase `s[tail]` from `freq` and `tail++`.
+5. Return `best`.
+
+Dry run on `"abcabcbb"` (window after eating):
+
+| tail | head | window | why eating stopped | best |
+|---|---|---|---|---|
+| 0 | 2 | abc | next `a` is inside | 3 |
+| 1 | 3 | bca | next `b` is inside | 3 |
+| 2 | 4 | cab | next `c` is inside | 3 |
+| 3 | 5 | abc | next `b` is inside | 3 |
+| 4 | 5 | bc | next `b` is inside | 3 |
+| 5 | 6 | cb | next `b` is inside | 3 |
+| 6 | 6 | b | next `b` is inside | 3 |
+| 7 | 7 | b | end of string | 3 |
+
+Answer: 3. Here an empty window can always eat one character, so the `tail > head` branch never runs; it stays because it is part of the template.
+
+**Complexity:** **Time:** O(2n) = O(n) — `head` and `tail` each move at most `n` times | **Space:** O(k) — the frequency array (256 for ASCII)
+
+**Code:**
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int lengthOfLongestSubstring(string s) {
+        int n = s.size();
+        vector<int> freq(256, 0);
+        int tail = 0, head = -1, best = 0;
+
+        // for every start
+        while (tail < n) {
+
+            // eat as many elements as possible while the window stays valid (no repeats)
+            while (head + 1 < n && freq[(unsigned char)s[head + 1]] == 0) {
+                head++;
+                // insert ds(head)
+                freq[(unsigned char)s[head]]++;
+            }
+
+            // update the answer for current start
+            best = max(best, head - tail + 1);
+
+            // move start one step forward
+            if (tail > head) {
+                tail++;
+                head = tail - 1;
+            } else {
+                // erase from ds(tail)
+                freq[(unsigned char)s[tail]]--;
+                tail++;
+            }
+        }
+
+        return best;
+    }
+};
+```
