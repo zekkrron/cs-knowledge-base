@@ -163,23 +163,9 @@ NotebookLM can't read `.java` files, so a problem is uploaded as **one Markdown 
 5. The tests under `LLD/Code/src/test/java/lld/<problem>/`, same format.
 6. Check the size: one NotebookLM source holds up to 500,000 words, far more than one problem needs.
 
-**Using it:** new notebook → Add source → upload the bundle. Studio → Audio Overview → customise, paste the prompt below, generate. Then choose **Interactive mode → Join** to interrupt and ask questions by voice.
+**Using it:** new notebook → Add source → upload the bundle. Studio → Audio Overview → customise, paste the problem prompt from [[LLD/Audio Prompts|Audio Prompts]], generate. Then choose **Interactive mode → Join** to interrupt and ask questions by voice.
 
-**Audio Overview prompt** (copy everything inside the box):
-
-````text
-Explain this low-level design problem step by step, in this exact order, as if teaching someone preparing for an SDE interview:
-
-1. The problem: what we are designing and what makes it hard.
-2. The functional requirements, then the non-functional requirements, then what is out of scope.
-3. The V0 design: the entities, which class owns which rule, and the class diagram, in plain words.
-4. The V0 code: go through the files in order (model, then the strategy and pricing folders, then the service, then exceptions, then the demo). For each important class say what it does, then walk through its key methods line by line in plain words. Finish with a trace of one scenario through the code.
-5. The extensions, one at a time (E1, E2, E3, E4). For each: the follow-up as an interviewer would ask it, why interviewers ask it, which classes are added and which are edited, and the code that changes.
-6. Only after all extensions: the final full code, how all the pieces fit together, and how it differs from V0.
-7. End with the most likely interview follow-up questions and short answers.
-
-Use only the uploaded source. Keep it conversational, but do not skip steps or jump ahead to the final code early.
-````
+**Audio Overview prompt:** in [[LLD/Audio Prompts|Audio Prompts]], under *Problem bundles*.
 
 ## 6. How to study a problem
 

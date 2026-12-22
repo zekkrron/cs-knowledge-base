@@ -91,7 +91,7 @@ created: 2026-10-11
 
 ## Audio Overview Prompt
 
-NotebookLM prompt for these notes: [[Agentic/Audio Prompts|Audio Prompts]].
+NotebookLM prompts for topic notes and problem bundles: [[Agentic/Audio Prompts|Audio Prompts]]. The bundle recipe is in [[Agentic/Problems/README|Problems README]].
 
 ## Related Notes
 

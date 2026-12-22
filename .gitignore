@@ -15,6 +15,7 @@
 Resume/build/
 LLD/bundles/
 HLD/bundles/
+Agentic/bundles/
 
 # Obsidian's soft-delete folder
 .trash/

@@ -24,7 +24,7 @@ Authoritative spec for this vault. Agent reads this before writing anything.
 ```
 LLD/
   README.md         Map of the folder.
-  Audio Prompts.md  NotebookLM Audio Overview prompt for theory notes.
+  Audio Prompts.md  NotebookLM Audio Overview prompts for theory notes and problem bundles.
   LLD Idioms.md     Small recurring code shapes, updated with every new problem.
   Foundations/      OOP mechanics, UML notation, relationship types, and the craft topics
     SOLID Principles/   One note per principle

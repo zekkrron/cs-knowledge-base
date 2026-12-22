@@ -7,7 +7,7 @@ Low Level Design notes.
 ```
 LLD/
   README.md            this map
-  Audio Prompts.md     NotebookLM Audio Overview prompt for theory notes
+  Audio Prompts.md     NotebookLM Audio Overview prompts for theory notes and problem bundles
   LLD Idioms.md        small recurring code shapes, used across all problems
   Foundations/         craft topics, with SOLID Principles/ inside
   Patterns/            Creational/, Structural/, Behavioural/, Non GoF/
@@ -31,4 +31,4 @@ LLD/
 
 ## Audio Overview Prompts
 
-NotebookLM prompt for theory notes: [[LLD/Audio Prompts|Audio Prompts]]. Problems use a bundle and their own prompt, in [[LLD/Problems/README|Problems README]].
+NotebookLM prompts for theory notes and problem bundles: [[LLD/Audio Prompts|Audio Prompts]]. The bundle recipe is in [[LLD/Problems/README|Problems README]].

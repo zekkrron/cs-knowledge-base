@@ -8,7 +8,7 @@ updated: 2026-12-22
 > [!abstract] Deferred tasks that are due come first, then the top of *Next tasks*. Rules: [[Active Recall/README|Active Recall]].
 
 - **Tasks done:** 2
-- **Given:** nothing yet
+- **Given:** task 3, Design · [[01 - Customer Support Agent with Refunds]]: 1 Clarify Script, 2 Requirements, 3 Estimates That Drive V0
 - **Next slot to fill:** 21
 - **Current design problem:** [[01 - Customer Support Agent with Refunds]] (Agentic). Then HLD, then LLD.
 - **Job hunt plan:** none

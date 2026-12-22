@@ -101,6 +101,23 @@ Eval tiers for this problem, production metrics, alerts, cost drivers.
 ## Related Notes
 ```
 
+## NotebookLM Bundle (made only on request)
+
+A problem note links to topic notes and HLD mini designs instead of re-explaining them, so for NotebookLM it is uploaded as **one Markdown bundle**: the problem note plus the notes it links. The narration stays on the problem; the linked notes are context. Bundles live in `Agentic/bundles/` (gitignored) and are rebuilt whenever asked.
+
+**Recipe** (the agent follows this when Akash says "make the NotebookLM bundle for <problem>"):
+
+1. File: `Agentic/bundles/<NN> - <Problem>.md`, overwriting any old one.
+2. Header: problem name, date built, and one line: "Main source: the problem note. The topic notes and mini designs after it are reference material for the problem's links."
+3. The problem note, `Agentic/Problems/<NN> - <Problem>.md`, copied whole.
+4. Each Agentic topic note (`Agentic/Topics/`) and HLD mini design (`HLD/Mini Designs/`) linked from the problem's body, in the order the problem first links them. Each under a heading `## Reference: <Note name> (used in <where the problem first uses it, e.g. 5 V0>)`, then the note copied whole.
+5. Not included: links found only in Evidence, Sources or Related Notes; other problem notes; drills; HLD and LLD topic notes. Add one only if the problem leans on it heavily and Akash asks.
+6. Check the size: one NotebookLM source holds up to 500,000 words; a problem plus its references is a few tens of thousands.
+
+**Using it:** new notebook → Add source → upload the bundle. Studio → Audio Overview → customise, paste the problem prompt from [[Agentic/Audio Prompts|Audio Prompts]], generate. Then **Interactive mode → Join** to ask questions by voice.
+
+**Audio Overview prompt:** in [[Agentic/Audio Prompts|Audio Prompts]], under *Problem bundles*.
+
 ## Related Notes
 
 - [[Agentic/README]] · [[Agentic Problem to Solution Map]] · [[HLD/Problems/README]] · [[LLD HLD and Agentic Tracker]]
