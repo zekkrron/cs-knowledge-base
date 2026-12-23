@@ -1,7 +1,7 @@
 ---
 tags: [active-recall]
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 # Active Recall
 
@@ -14,28 +14,28 @@ updated: 2026-12-19
 | [[Active Recall/Profile\|Profile]] | Weak, improving and strong areas | 40 lines |
 | README | These rules | Rules only, no progress |
 
-## The mix: 30 slots
+## The mix: 34 slots
 
 | Code | Type | Slots | One task |
 |---|---|---|---|
-| T | Theory recall | 8 | 1–2 map questions, or 2–3 subsections of one note |
-| P | Problem recall | 1 | 2–3 subsections of a finished design problem |
+| T | Theory recall | 6 | 1–2 map questions, or 2–3 subsections of one note |
+| N | New theory | 3 | 4–5 subsections not studied yet |
+| D | New design problem | 5 | The next 2–3 subsections, or "curate this problem" if it has no note |
+| P | Design problem recall | 5 | 2–3 subsections of a finished design problem |
 | R | Ratta Sheet | 5 | 2 questions from different sections, or 1 if it's Hard |
-| D | Current design problem | 5 | The next 2–3 subsections, or "curate this problem" if it has no note |
 | J | Job hunt | 3 | The next step of the current plan (see below) |
 | S | Structured DSA | 2 | 1 question from a Concept Basis main list |
 | U | Unstructured DSA | 2 | 1 problem rated about 1700–2200, with no topic or hint shown |
 | H | Resume and HR | 2 | 1 resume bullet, or 1 HR essential |
-| E | Expansion | 1 | 4–5 subsections not studied yet |
 | C | CP | 1 | 1 problem Akash picks, mostly from the CP31 sheet |
 
-**Slot order**, repeated forever. Every third task is DSA:
+**Slot order**, repeated forever. No type comes twice in a row, and about every third task is DSA:
 
-`T R D J S T H R D T U E T R D J C T P R D T S J T R D T U H`
+`T R D P J S N T D R P H U T D J R P N C T D P R J S T D H R P T N U`
 
 - **Design problems go one at a time**, in the rotation Agentic → HLD → LLD. The next one starts only when every part of the current one is done.
-- **Once 8 design problems are finished**, slot 13 changes from T to P (7 theory, 2 problems).
-- **LLD typing** is off until Akash asks for it. It then adds 1–2 extra slots, each a small piece of a finished LLD problem. Normal LLD problem recall stays.
+- **Design problem recall has no review gap.** P slots cycle through the sections of finished design problems, least recently reviewed first, however few there are. Repeating the same problems is fine until more are finished.
+- **LLD typing** is off until Akash asks for it. It then adds 1–2 extra slots, each a small piece of a finished LLD problem. Normal design problem recall stays.
 - **When the Ratta Sheet is finished**, its slots become recall of solved Ratta questions. Until then they aren't recalled.
 - A slot that can't be filled is skipped, not owed. Only Akash changes the mix.
 
@@ -71,7 +71,7 @@ The clock counts **tasks done, not days**, so time off never builds a backlog.
 | **shaky** | Partly there | 40 tasks |
 | **forgot** | Mostly gone | The next refill: they take the first recall slot (T or P) added at the end of the list |
 
-- **Review gap:** 25 tasks between parts of the same note. After a full pass of a note: 100 tasks, then 200, then 400 at most.
+- **Review gap** (theory recall only): 25 tasks between parts of the same note. After a full pass of a note: 100 tasks, then 200, then 400 at most.
 - DSA, reading, resume, HR and job hunt tasks only need **done**; shaky or forgot is welcome.
 - **Picking recall:** forgotten subsections, then shaky ones that are due, then the most overdue notes, avoiding the subject used last.
 

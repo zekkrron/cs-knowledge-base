@@ -22,9 +22,9 @@ The last task is the one named in *Given* in Queue.
 
 **Finished:** delete its line from Queue and add 1 to *Tasks done*. Then:
 
-- **Theory or problem recall:** update the note's line in Studied (next section, passes, due, weak) from solid, shaky or forgot. Mark forgotten sections `@refill` under *Weak*; nothing already in *Next tasks* moves or gets replaced for them. *Next* moves past the last section covered; after the final section, it returns to the first and *Passes* goes up by 1.
-- **Expansion:** add the note to Studied, or extend its sections. First due: 25 tasks from now.
-- **Design problem:** when its last subsections are done, tick it in `Planning/LLD HLD and Agentic Tracker.md`, add it to *Finished design problems* in Studied, and move *Current design problem* to the next unticked one in the Agentic → HLD → LLD rotation.
+- **Theory recall or design problem recall:** update the note's line in Studied (next section, passes, due, weak) from solid, shaky or forgot. Mark forgotten sections `@refill` under *Weak*; nothing already in *Next tasks* moves or gets replaced for them. *Next* moves past the last section covered; after the final section, it returns to the first and *Passes* goes up by 1.
+- **New theory:** add the note to Studied, or extend its sections. First due: 25 tasks from now.
+- **New design problem:** when its last subsections are done, tick it in `Planning/LLD HLD and Agentic Tracker.md`, add it to *Finished design problems* in Studied, and move *New design problem* to the next unticked one in the Agentic → HLD → LLD rotation.
 - **Ratta:** the answers are already written while the task is open (see section 3). Once he says done, link each answer from its row in `DSA/Ratta Sheet.md` and tick it. If the same question is listed twice, tick and link both rows. A tick always needs a written answer.
 - **Structured:** write the answer the same way and add its number to *Structured DSA* in Studied.
 - **Unstructured:** write the answer the same way and add one row to `DSA/Practice Log.md`.
@@ -40,11 +40,12 @@ When fewer than 15 tasks are left, add tasks up to 20 by following the slot orde
 - Check that every note, section heading, Ratta row and Concept Basis number exists before adding it. Never invent one.
 - Never add a task that is already in Queue or Deferred.
 - **Recall** comes only from sections listed in Studied. Sections marked `@refill` go into the first recall slots being added, theory or problem. Use a map question when its *Depth* links lead to studied sections; otherwise go straight to the subsections.
-- **Design:** one problem at a time, its sections in order, skipping Evidence, Sources and Related Notes. If the problem has no note, the task is "Curate <problem>" (the `/problem-note` skill), and no other Design task is added until it's written.
+- **Design problem recall:** sections of notes under *Finished design problems* in Studied, least recently reviewed first. No review gap: keep cycling through the same problems when there are few.
+- **New design problem:** one problem at a time, its sections in order, skipping Evidence, Sources and Related Notes. If the problem has no note, the task is "Curate <problem>" (the `/problem-note` skill), and no other New design problem task is added until it's written.
 - **Ratta:** only unticked rows that are actual questions, from sections not used in the last few tasks.
 - **Structured:** only numbered main-list entries, never *Excluded as variations*, and none already solved in Studied. Pick one at random from every valid entry in every topic: any topic, and any number within it, never in list order.
 - **Unstructured:** not in the Ratta Sheet, Concept Basis, Answers or Practice Log. Show only the name and link, never the topic.
-- **Expansion:** sections not in Studied. Weak areas in Profile come first.
+- **New theory:** sections not in Studied. Weak areas in Profile come first.
 - **Resume and HR:** follow the order in the README, using the table in Studied.
 - **Job hunt:** always the same line, "next step of the current plan". Decide what it is when giving it.
 - Mark tasks that need his laptop with `(laptop)`, such as LLD typing.
@@ -63,8 +64,8 @@ If everything left is blocked, say so and list what's waiting.
 
 Keep it short enough for a phone: the type, what to do, and links to the exact notes and sections. One task only.
 
-- **Theory or problem recall:** 1–3 questions to answer from memory first, then the sections to check. Don't show the answers or quiz him; he recalls on his own and replies solid, shaky or forgot.
-- **Reading (design, expansion):** the sections, and one line on what to look for.
+- **Theory recall or design problem recall:** 1–3 questions to answer from memory first, then the sections to check. Don't show the answers or quiz him; he recalls on his own and replies solid, shaky or forgot.
+- **Reading (new design problem, new theory):** the sections, and one line on what to look for.
 - **Ratta:** you write the solutions; he reads them. One question at a time: write it here in chat, in the format of `DSA/Answer Format.md` (Vivek Gupta's templates for Sliding Window, Two Pointers and Binary Search, as that file says), and reword it as he asks until he understands it. Then save the final version to `DSA/Answers/` using the file placement there, and go to the next question. The task is done when he says so.
 - **Other DSA:** the question name with its LeetCode link when you're sure of it. No hints unless he asks.
 - **Resume, improve:** show the bullet from `Resume/resume.tex`, then your specific suggestions. Read `Resume/README.md` and `Resume/After Interviews - Resume Fixes.md` first. Never invent or inflate a fact or number. Edit `resume.tex` only with wording he approves, and update the matching note the same day.

@@ -32,7 +32,7 @@ Any studied note that isn't a design problem, from any folder, with its folder i
 | [[11 - Evals Observability and Silent Drift]] | Agentic | all | 0 | Observability: Tracing AI Systems | 220 | |
 | [[12 - LLM Cost and Latency Economics]] | Agentic | all | 0 | The Cost Model | 236 | |
 | [[13 - GPU Serving and Disaggregated KV Cache]] | Agentic | all | 0 | The KV Cache | 260 | |
-| [[01 - How the Round Works]] | HLD | all | 0 | What Each Level Is Expected to Show | 4 | |
+| [[01 - How the Round Works]] | HLD | all | 0 | How to Draw | 31 | |
 | [[02 - Fundamentals]] | HLD | all | 0 | Latency, Throughput, Bandwidth, Scalability | 28 | |
 | [[03 - Networking and APIs]] | HLD | all | 0 | What Happens When You Type a URL | 44 | |
 | [[04 - Load Balancing CDN and Gateway]] | HLD | all | 0 | Load Balancer | 64 | |
