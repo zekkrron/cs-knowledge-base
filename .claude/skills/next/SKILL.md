@@ -42,7 +42,7 @@ When fewer than 15 tasks are left, add tasks up to 20 by following the slot orde
 - **Recall** comes only from sections listed in Studied. Sections marked `@refill` go into the first recall slots being added, theory or problem. Use a map question when its *Depth* links lead to studied sections; otherwise go straight to the subsections.
 - **Design:** one problem at a time, its sections in order, skipping Evidence, Sources and Related Notes. If the problem has no note, the task is "Curate <problem>" (the `/problem-note` skill), and no other Design task is added until it's written.
 - **Ratta:** only unticked rows that are actual questions, from sections not used in the last few tasks.
-- **Structured:** only numbered main-list entries, never *Excluded as variations*.
+- **Structured:** only numbered main-list entries, never *Excluded as variations*, and none already solved in Studied. Pick one at random from every valid entry in every topic: any topic, and any number within it, never in list order.
 - **Unstructured:** not in the Ratta Sheet, Concept Basis, Answers or Practice Log. Show only the name and link, never the topic.
 - **Expansion:** sections not in Studied. Weak areas in Profile come first.
 - **Resume and HR:** follow the order in the README, using the table in Studied.
@@ -50,6 +50,8 @@ When fewer than 15 tasks are left, add tasks up to 20 by following the slot orde
 - Mark tasks that need his laptop with `(laptop)`, such as LLD typing.
 
 ## 3. Give one task
+
+Give a task only when he runs `/next`, says "next" or asks what to do. When he only reports a task as done (or solid, shaky and so on), record it, set *Given* to `nothing yet`, and stop: don't offer or preview the next task. He runs `/next` to get it.
 
 Choose in this order, then write it in *Given*:
 

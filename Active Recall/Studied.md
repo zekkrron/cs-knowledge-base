@@ -100,6 +100,7 @@ Concept Basis main-list numbers already solved, one line per topic.
 
 | Topic | Solved |
 |---|---|
+| [[Binary Search]] | 1 |
 
 ## Resume and HR
 

@@ -287,3 +287,77 @@ public:
 ```
 
 The exact function signature depends on where you practise it (GFG or Striver's site), so adjust the name and return type to match.
+
+## First Bad Version (LeetCode 278, Concept Basis Binary Search #1, Easy)
+
+**Problem Statement:** Versions `1` to `n` are released in order, and every version after a bad one is also bad. Given an API `isBadVersion(version)`, return the first bad version, calling the API as few times as possible.
+
+### Brute (Linear Scan)
+
+**Intuition:** Ask about each version from `1` upwards. The first one that comes back bad is the answer.
+
+**Complexity:** **Time:** O(`n`) — one API call per version in the worst case | **Space:** O(`1`) — one loop variable
+
+**Code:**
+```cpp
+// The API isBadVersion is defined for you.
+// bool isBadVersion(int version);
+
+class Solution {
+public:
+    int firstBadVersion(int n) {
+        for (int v = 1; v < n; v++) {
+            if (isBadVersion(v)) return v;
+        }
+        return n;               // the problem guarantees a bad version exists
+    }
+};
+```
+
+### Better
+
+Same as Optimal / not applicable: there's nothing between a linear scan and halving the range.
+
+### Optimal (Binary Search on the Predicate)
+
+**Intuition:** `isBadVersion` is already a monotone predicate over `1..n`: false … false true … true. There's no array and no target. The answer is the first true, so this is the Vivek Gupta boundary loop with `check(mid) = isBadVersion(mid)`.
+
+**Explanation:**
+1. Search space `lo = 1`, `hi = n`.
+2. While `lo <= hi`, take `mid = lo + (hi - lo) / 2`. Writing it this way avoids overflow when `n` is near `INT_MAX`, where `(lo + hi) / 2` would overflow.
+3. If `mid` is bad, it might be the first bad version: save `ans = mid` and look left with `hi = mid - 1`.
+4. If it's good, the first bad version is to the right: `lo = mid + 1`.
+5. When the loop ends, `ans` holds the first true.
+
+Dry run with `n = 5` and first bad version `4`:
+- `lo = 1, hi = 5`, so `mid = 3`. It's good, so `lo = 4`.
+- `lo = 4, hi = 5`, so `mid = 4`. It's bad, so `ans = 4` and `hi = 3`.
+- Now `lo > hi`, so the loop stops and returns `4`.
+
+**Complexity:** **Time:** O(`log n`) — the range halves every call | **Space:** O(`1`) — three integers
+
+**Code:**
+```cpp
+// The API isBadVersion is defined for you.
+// bool isBadVersion(int version);
+
+class Solution {
+public:
+    int firstBadVersion(int n) {
+        int lo = 1, hi = n;
+        int ans = -1;
+
+        while (lo <= hi) {
+            int mid = lo + (hi - lo) / 2;   // no overflow near INT_MAX
+            if (isBadVersion(mid)) {        // mid is bad: save it, look left
+                ans = mid;
+                hi = mid - 1;
+            } else {                        // mid is good: answer is to the right
+                lo = mid + 1;
+            }
+        }
+
+        return ans;
+    }
+};
+```
