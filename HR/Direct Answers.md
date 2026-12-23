@@ -8,7 +8,19 @@ created: 2026-12-19
 
 ## 1. Tell me about yourself
 
-- **Answer:**
+- **Answer:** (about 60–75 seconds)
+
+    I'm a backend and AI engineer at Delhivery, on the agentic team. The main thing I own is Titan, our internal agentic platform: one place where teams build and run AI agents and workflows on top of Delhivery's internal APIs. It turns existing APIs into tools a model can call, runs those tools, agents and workflows through one gateway, and has a drag-and-drop workflow builder that now runs 40+ business workflows.
+
+    Before that, I was a software engineering intern at ClearTax for about seven months, on the global e-invoicing team. I built Java and Spring Boot services there, including a configurable data retrieval microservice and the reconciliation feature for Malaysia, and I was on call.
+
+    So I've moved from solid backend work into building AI systems that run in production, and that overlap is where I want to keep working. *(Then the last line for the role.)*
+
+- **Last line, by role:**
+    - **Backend:** "…backend roles where AI is part of the product."
+    - **Agentic or AI/ML:** "…building agents and LLM systems that run in production, not demos."
+    - **FDE:** "…working directly with customers to get AI systems deployed and actually working."
+- **Notes:** "Backend and AI engineer" describes the work. If asked for the exact title, give the official one so it matches the background check. Say just "Titan" here, with no version.
 
 > [!question]- Asked as
 > - Tell me about yourself.

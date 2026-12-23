@@ -1,7 +1,7 @@
 ---
 tags: [active-recall]
 created: 2026-12-19
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # Studied
 
@@ -122,7 +122,7 @@ Concept Basis main-list numbers already solved, one line per topic.
 
 | HR essential | Where | Done |
 |---|---|---|
-| Tell me about yourself | [[Direct Answers]] 1 | |
+| Tell me about yourself | [[Direct Answers]] 1 | done |
 | Why are you leaving? | [[Direct Answers]] 2 | |
 | Why this role and this company? | [[Direct Answers]] 3 | |
 | Notice period and salary facts | [[Direct Answers]], Fact Sheet | |
