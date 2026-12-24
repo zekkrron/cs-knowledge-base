@@ -1,7 +1,7 @@
 ---
 tags: [active-recall]
 created: 2026-12-19
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # Studied
 
@@ -72,7 +72,7 @@ Any studied note that isn't a design problem, from any folder, with its folder i
 | [[03 - Liskov Substitution Principle]] | LLD/SOLID | all | 0 | Definition | 136 | |
 | [[04 - Interface Segregation Principle]] | LLD/SOLID | all | 0 | When the Need Arises | 192 | |
 | [[05 - Dependency Inversion Principle]] | LLD/SOLID | all | 0 | Definitions First | 248 | |
-| [[Chain of Responsibility]] | LLD/Patterns | all | 0 | Part 1 — Core Framework | 8 | |
+| [[Chain of Responsibility]] | LLD/Patterns | all | 1 | Part 1 — Core Framework | 110 | |
 | [[Command]] | LLD/Patterns | all | 0 | Part 1 — Core Framework | 32 | |
 | [[Observer]] | LLD/Patterns | all | 0 | Part 1 — Core Framework | 48 | |
 | [[State]] | LLD/Patterns | all | 0 | Part 1 — Core Framework | 68 | |

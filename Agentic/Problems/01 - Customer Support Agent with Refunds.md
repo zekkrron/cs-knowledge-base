@@ -1,7 +1,7 @@
 ---
 tags: [agentic/problems, status/draft]
 created: 2026-10-11
-updated: 2026-11-26
+updated: 2026-12-24
 ---
 # Customer Support Agent with Refunds
 
@@ -104,6 +104,7 @@ approvals(id, refund_key, status, approver, expires_at)
     4. **Respond** streamed, through output checks.
 - **Refund sub-flow**: `get_order` → policy check in code → compute amount in code → **confirm with the customer** ("Refund ₹499 for the blue shirt to your UPI?") → `request_refund` with key `conversation_id:order_id:refund` → under ₹2,000 pays out, above goes to the approval queue.
 - **Grounded policy answers**: hybrid search over versioned policy chunks, rerank to top 5, answer only from excerpts with chunk-id citations, abstain and offer a human when nothing supports an answer ([[07 - Agentic RAG and Grounding Loops]]). **The refund code reads the same policy version** the answer cites, so words and actions can't disagree.
+- **RAG explains the policy, code enforces it.** They are separate paths: RAG answers "can I return this after 10 days?" and never approves a refund; the check inside `request_refund` runs on real order data and returns a definite yes or no. In V0 that check is a few `if` conditions plus a policy table (category, return window, limit). Move to a rule engine only when rules are many, change often, or are edited by non-engineers. Publish the policy text and the rules together under one version.
 - One model behind the AI gateway; conversation state in Postgres.
 
 ```mermaid
