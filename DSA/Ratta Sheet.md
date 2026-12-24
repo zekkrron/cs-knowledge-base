@@ -156,7 +156,7 @@ created: 2026-12-14
 ## Linked List
 *Answers: `Answers/Linked List/`*
 
-- [ ] Middle of a LinkedList \[TortoiseHare Method\] (Striver A2Z, Linked List, Medium LL)
+- [x] Middle of a LinkedList \[TortoiseHare Method\] (Striver A2Z, Linked List, Medium LL) · [[Linked List 1#Middle of a LinkedList - TortoiseHare Method (Striver A2Z, Linked List, Medium LL)|answer]]
 - [ ] Reverse a LinkedList \[Iterative\] (Striver A2Z, Linked List, Medium LL)
 - [ ] Reverse a LL (Striver A2Z, Linked List, Medium LL)
 - [ ] Detect a loop in LL (Striver A2Z, Linked List, Medium LL)
@@ -387,7 +387,7 @@ created: 2026-12-14
 ## Graph
 *Answers: `Answers/Graphs/`*
 
-- [ ] Rotten Oranges (Striver A2Z, Graph, BFS/DFS)
+- [x] Rotten Oranges (Striver A2Z, Graph, BFS/DFS) · [[Graphs 1#Rotten Oranges (Striver A2Z, Graph, BFS/DFS)|answer]]
 - [ ] Cycle Detection in Undirected Graph (BFS) (Striver A2Z, Graph, BFS/DFS)
 - [ ] Cycle Detection in Undirected Graph (DFS) (Striver A2Z, Graph, BFS/DFS)
 - [ ] Distance of nearest cell having one (Striver A2Z, Graph, BFS/DFS)

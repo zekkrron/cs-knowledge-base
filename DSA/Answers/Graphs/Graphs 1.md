@@ -610,3 +610,114 @@ public:
     }
 };
 ```
+
+## Rotten Oranges (Striver A2Z, Graph, BFS/DFS)
+
+**Problem Statement:** You're given an `m x n` grid where `0` is empty, `1` is a fresh orange and `2` is a rotten orange. Every minute, each rotten orange rots the fresh oranges directly up, down, left and right of it. Return the minimum number of minutes until no fresh orange is left, or `-1` if that can never happen.
+
+### Brute (Minute-by-Minute Simulation)
+
+**Intuition:** Do exactly what the problem describes. Each minute, scan the whole grid, find every fresh orange next to a rotten one and mark it to rot. Apply all the marks together, so an orange that rots this minute doesn't spread rot in the same minute. Stop when a minute changes nothing.
+
+**Complexity:** **Time:** O(`(m·n)²`): up to `m·n` minutes, each scanning the whole grid | **Space:** O(`m·n`): the list of oranges to rot this minute
+
+**Code:**
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int orangesRotting(vector<vector<int>>& grid) {
+        int m = grid.size(), n = grid[0].size(), minutes = 0;
+        int dr[] = {-1, 1, 0, 0}, dc[] = {0, 0, -1, 1};
+        while (true) {
+            vector<pair<int,int>> toRot;
+            for (int r = 0; r < m; r++)
+                for (int c = 0; c < n; c++) {
+                    if (grid[r][c] != 1) continue;
+                    for (int d = 0; d < 4; d++) {
+                        int nr = r + dr[d], nc = c + dc[d];
+                        if (nr >= 0 && nr < m && nc >= 0 && nc < n && grid[nr][nc] == 2) {
+                            toRot.push_back({r, c});
+                            break;
+                        }
+                    }
+                }
+            if (toRot.empty()) break;
+            for (auto [r, c] : toRot) grid[r][c] = 2;
+            minutes++;
+        }
+        for (auto& row : grid)
+            for (int x : row) if (x == 1) return -1;
+        return minutes;
+    }
+};
+```
+
+### Better
+
+Same as Optimal / not applicable: the only improvement is to stop rescanning the grid, and that improvement is the Optimal approach.
+
+### Optimal (Multi-Source BFS)
+
+**Intuition:** Rot spreads outward one step per minute, which is exactly what BFS levels do. All the rotten oranges start spreading at the same moment, so put **all of them in the queue at the start**. This is multi-source BFS. Each BFS level is one minute, and the answer is the number of levels it takes to reach the last fresh orange.
+
+**Explanation:**
+1. Scan the grid once. Push every rotten orange into the queue and count the fresh ones in `fresh`.
+2. If `fresh == 0`, return `0`.
+3. While the queue isn't empty and `fresh > 0`, process one whole level: take everything currently in the queue (`sz = q.size()`). For each orange, rot its fresh neighbours, set them to `2` and push them, then decrement `fresh`. After the level, `minutes++`.
+4. At the end, return `minutes` if `fresh == 0`, otherwise `-1`, because some fresh orange was walled off.
+5. Two traps:
+   - Set a neighbour to `2` **when you push it**, not when you pop it, so it isn't pushed twice.
+   - Loop on `fresh > 0` so you don't count an extra empty minute after the last orange rots.
+
+Dry run with `[[2,1,1],[1,1,0],[0,1,1]]`: `fresh = 6`, and the queue starts as `{(0,0)}`.
+- Minute 1: `(0,1)` and `(1,0)` rot, so `fresh = 4`.
+- Minute 2: `(0,2)` and `(1,1)` rot, so `fresh = 2`.
+- Minute 3: `(2,1)` rots, so `fresh = 1`.
+- Minute 4: `(2,2)` rots, so `fresh = 0`.
+- Return `4`.
+
+**Complexity:** **Time:** O(`m·n`): each cell is pushed and popped at most once | **Space:** O(`m·n`): the queue in the worst case
+
+**Code:**
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int orangesRotting(vector<vector<int>>& grid) {
+        int m = grid.size(), n = grid[0].size();
+        queue<pair<int,int>> q;
+        int fresh = 0;
+
+        for (int r = 0; r < m; r++)
+            for (int c = 0; c < n; c++) {
+                if (grid[r][c] == 2) q.push({r, c});   // every rotten orange is a source
+                else if (grid[r][c] == 1) fresh++;
+            }
+
+        int minutes = 0;
+        int dr[] = {-1, 1, 0, 0}, dc[] = {0, 0, -1, 1};
+
+        while (!q.empty() && fresh > 0) {
+            int sz = q.size();                          // one level = one minute
+            for (int i = 0; i < sz; i++) {
+                auto [r, c] = q.front(); q.pop();
+                for (int d = 0; d < 4; d++) {
+                    int nr = r + dr[d], nc = c + dc[d];
+                    if (nr < 0 || nr >= m || nc < 0 || nc >= n || grid[nr][nc] != 1) continue;
+                    grid[nr][nc] = 2;                   // mark on push, not on pop
+                    fresh--;
+                    q.push({nr, nc});
+                }
+            }
+            minutes++;
+        }
+
+        return fresh == 0 ? minutes : -1;               // leftover fresh = unreachable
+    }
+};
+```
