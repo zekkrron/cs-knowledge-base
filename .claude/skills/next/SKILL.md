@@ -44,7 +44,7 @@ When fewer than 15 tasks are left, add tasks up to 20 by following the slot orde
 - **New design problem:** one problem at a time, its sections in order, skipping Evidence, Sources and Related Notes. If the problem has no note, the task is "Curate <problem>" (the `/problem-note` skill), and no other New design problem task is added until it's written.
 - **Ratta:** only unticked rows that are actual questions, from sections not used in the last few tasks.
 - **Structured:** only numbered main-list entries, never *Excluded as variations*, and none already solved in Studied. Pick one at random from every valid entry in every topic: any topic, and any number within it, never in list order.
-- **Unstructured:** not in the Ratta Sheet, Concept Basis, Answers or Practice Log. Show only the name and link, never the topic.
+- **Unstructured:** a random LeetCode problem rated 1700 to 2200 in zerotrac's list; never pick or rate one from memory. Draw with `curl -s https://raw.githubusercontent.com/zerotrac/leetcode_problem_rating/main/ratings.txt | awk -F'\t' '$1>=1700 && $1<=2200 {print $2, $3, $5, $1}' OFS='\t' | shuf -n 5` and take the first one with no answer in `DSA/Answers/` (check the name and LC number). Being in the Ratta Sheet or Concept Basis doesn't matter. If the list can't be reached, say so. Show only the name and link (`leetcode.com/problems/<slug>/`), never the topic or rating.
 - **New theory:** sections not in Studied. Weak areas in Profile come first.
 - **Resume and HR:** follow the order in the README, using the table in Studied.
 - **Job hunt:** always the same line, "next step of the current plan". Decide what it is when giving it.

@@ -1,7 +1,7 @@
 ---
 tags: [active-recall]
 created: 2026-12-19
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # Active Recall
 
@@ -25,7 +25,7 @@ updated: 2026-12-23
 | R | Ratta Sheet | 5 | 2 questions from different sections, or 1 if it's Hard |
 | J | Job hunt | 3 | The next step of the current plan (see below) |
 | S | Structured DSA | 2 | 1 question from a Concept Basis main list |
-| U | Unstructured DSA | 2 | 1 problem rated about 1700–2200, with no topic or hint shown |
+| U | Unstructured DSA | 2 | 1 random LeetCode problem rated 1700–2200 (zerotrac list) with no answer saved yet; no topic or hint shown |
 | H | Resume and HR | 2 | 1 resume bullet, or 1 HR essential |
 | C | CP | 1 | 1 problem Akash picks, mostly from the CP31 sheet |
 
