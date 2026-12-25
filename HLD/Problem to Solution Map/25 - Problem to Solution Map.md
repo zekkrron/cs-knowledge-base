@@ -20,6 +20,7 @@ Each file groups problems by the **kind of trouble** they are, not by tool, beca
 - **Signal**: how it shows up in a prompt or in production.
 - **Evidence**: how often it is actually asked, with dated sources. `strong` = several independent interview reports; `medium` = one report or consistent guide material; `judgement` = no report found, kept because the design needs it.
 - **Answer** (collapsed): the options table (each standard move, what it costs, when to pick it), the **Default** to say first, and **Depth** links that open the exact section of the topic note that explains it.
+- **Recalled** (added by the [[Active Recall/README|Active Recall]] queue): the last task that covered it. No such line means it hasn't been recalled yet.
 
 Within each group, entries are ordered `strong` → `medium` → `judgement`, so the top of every group is the highest return per minute. When a problem genuinely belongs to two areas (a hot row is both a scaling and a concurrency problem), it lives in one file and the other points to it.
 

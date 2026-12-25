@@ -93,6 +93,8 @@ Only the heading structure and bold labels are imposed on top of it.
 
 After adding a note, update the `README.md` of its folder.
 
+**HLD and Agentic theory also needs its map questions.** In the same go, add the realistic problems the note answers to the right file in [[25 - Problem to Solution Map]] or to the [[Agentic Problem to Solution Map]], in that map's format. First look for an existing question that only needs a new *Depth* link. Don't force one question per section.
+
 ---
 
 ## Note Templates

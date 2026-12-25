@@ -1,7 +1,7 @@
 ---
 tags: [hld/topics, hld/map, status/draft]
 created: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 # Security
 
@@ -27,7 +27,7 @@ updated: 2026-11-27
 > | Internal services | **mTLS** (usually via a mesh) | Certificate issuance and rotation | Internal traffic in scope |
 >
 > - **Placement:** authenticate once at the gateway; authorize in the service that owns the data.
-> - **Depth:** [[18 - Security#Sessions vs JWT]], [[18 - Security#OAuth2 and OIDC]], [[18 - Security#Machine identity]], [[03 - Networking and APIs#Authentication and Authorization]]
+> - **Depth:** [[18 - Security#Sessions vs JWT]], [[18 - Security#OAuth2 and OIDC]], [[18 - Security#Machine identity]], [[03 - OAuth Flows and Delegation#Client Credentials: No User Involved]], [[03 - Networking and APIs#Authentication and Authorization]]
 
 ### Revoking access with stateless JWTs
 
@@ -41,7 +41,7 @@ updated: 2026-11-27
 > | **Denylist** | Instant, but reintroduces a lookup |
 >
 > - **Default:** short access tokens plus rotated, revocable refresh tokens; add a denylist only when a ban must apply instantly. If every service needs instant revocation, a server-side session (or opaque token) is the simpler answer.
-> - **Depth:** [[18 - Security#Sessions vs JWT]]
+> - **Depth:** [[18 - Security#Sessions vs JWT]], [[05 - JWT Verification and Revocation#Getting Revocation Back]]
 
 ### Explain OAuth 2.0 vs OIDC and the token types
 
@@ -56,7 +56,7 @@ updated: 2026-11-27
 >
 > - **OAuth 2.0** is delegated authorization: a user lets an app call an API for them without sharing the password. **OIDC** is a thin layer on top that adds login, by returning an ID token.
 > - **Default:** "OAuth says what the app may do, OIDC says who the user is. Auth code + PKCE for public clients; short access tokens, rotated refresh tokens."
-> - **Depth:** [[18 - Security#OAuth2 and OIDC]], [[18 - Security#Authorization code + PKCE]]
+> - **Depth:** [[18 - Security#OAuth2 and OIDC]], [[18 - Security#Authorization code + PKCE]], [[04 - OIDC and Federated Login#The Three Tokens]]
 
 ### JWT validation mistakes
 
@@ -64,7 +64,7 @@ updated: 2026-11-27
 
 > [!example]- Answer
 > - **Rules:** pin the algorithm server-side (no `alg: none`), validate `iss`, `aud` and `exp`, put no secrets in the payload (signed, not encrypted), and avoid `localStorage` if XSS is possible (`HttpOnly` cookies move the risk to CSRF).
-> - **Depth:** [[18 - Security#Sessions vs JWT]]
+> - **Depth:** [[18 - Security#Sessions vs JWT]], [[05 - JWT Verification and Revocation#The Verification Checklist]]
 
 ### Secure login for SPAs and mobile apps
 
@@ -72,14 +72,125 @@ updated: 2026-11-27
 
 > [!example]- Answer
 > - **Fix:** authorization code flow + **PKCE** (an intercepted code is useless without the verifier). Send the ID token to the client, the access token to the API, never the ID token to an API.
-> - **Depth:** [[18 - Security#Authorization code + PKCE]], [[18 - Security#OAuth2 and OIDC]]
+> - **Depth:** [[18 - Security#Authorization code + PKCE]], [[18 - Security#OAuth2 and OIDC]], [[03 - OAuth Flows and Delegation#Authorization Code + PKCE]]
+
+### The user table leaks: what do attackers get?
+
+- **Signal:** "How do you store passwords?"
+- **Evidence:** medium · PracHub, *Design signup and login service* (Bridge, Jun 2026)
+
+> [!example]- Answer
+> | Option | Costs you | Pick when |
+> |---|---|---|
+> | ~~Plain text, encrypted, or a fast hash (SHA-256)~~ | One leak or stolen key reveals passwords | Never |
+> | **Argon2id** (slow, memory-hard, salted) | CPU and memory on every login | Default for anything new |
+> | **bcrypt** | Reads only the first 72 bytes | Existing systems |
+> | **PBKDF2** | Weaker against GPUs, so many iterations | FIPS compliance |
+>
+> - **Old hashes:** you can't convert them. Check against the old hash at the next login, then save a new one.
+> - **Default:** Argon2id with a salt per user, plus rate limits on login, because a slow hash doesn't stop guessing online.
+> - **Depth:** [[02 - Login Sessions and Browser Security#Storing Passwords]], [[02 - Login Sessions and Browser Security#The login endpoint itself]]
+
+### The token-signing key must change
+
+- **Signal:** routine rotation, or the private key has leaked.
+- **Evidence:** medium · PracHub, *Design an IAM system for services and users* (Coupang, undated)
+
+> [!example]- Answer
+> | Situation | Move | Users notice |
+> |---|---|---|
+> | **Routine rotation** | Publish the new public key in the JWKS, sign with it, keep the old one until its last token expires, then remove it | Nothing |
+> | **Key leaked** | Remove it at once | Everyone needs new tokens |
+>
+> - **API side:** cache the keys, pick by `kid`, refetch on an unknown `kid`, and limit how often that can happen.
+> - **Depth:** [[05 - JWT Verification and Revocation#JWKS and Key Rotation]]
+
+### The identity provider is down
+
+- **Evidence:** medium · PracHub, *Design resilient auth with flaky third-party tokens* (Snowflake, undated)
+
+> [!example]- Answer
+> - **What still works:** APIs verify existing access tokens with cached public keys. New logins and refreshes fail, so users drop off as their tokens expire.
+>
+> | Move | Costs you | Pick when |
+> |---|---|---|
+> | **Cache keys, and reuse service tokens until near expiry** | Little | Always |
+> | **Timeouts, retries with backoff and jitter, circuit breaker** | Tuning | Any call to the provider |
+> | **Longer access tokens** | Slower revocation | You must survive longer outages |
+> | **Run the provider across zones** | More to operate | You host it yourself |
+>
+> - **Never** skip verification because the provider is down.
+> - **Depth:** [[06 - Keycloak and Auth Architecture#Running the Identity Provider]], [[05 - JWT Verification and Revocation#JWKS and Key Rotation]]
 
 ### Credential stuffing on login
 
 - **Evidence:** judgement · no interview report found
 
 > [!example]- Answer
-> - **Fixes:** rate limit per account and per IP, bot detection, MFA, breached-password checks. **Depth:** [[18 - Security#Abuse and Edge Protection]]
+> - **Fixes:** rate limit per account and per IP, bot detection, MFA, breached-password checks. **Depth:** [[18 - Security#Abuse and Edge Protection]], [[02 - Login Sessions and Browser Security#Second Factors and Passkeys]]
+
+### A script injected into the page could steal the user's token
+
+- **Signal:** "Where does your React app keep the token?"
+- **Evidence:** judgement · no interview report found
+
+> [!example]- Answer
+> | Option | Costs you | Pick when |
+> |---|---|---|
+> | **BFF:** tokens stay on the server, the browser gets an `HttpOnly` session cookie | A backend with a session store; CSRF defence | Business apps, money, personal data |
+> | **Token-mediating backend:** only the short-lived access token reaches the browser | That token can still be stolen | The browser must call APIs directly |
+> | **Browser-only client** | Tokens can be stolen | Low-risk apps with no backend |
+>
+> - **Limit:** with a BFF, XSS can still send requests while the page is open. It just can't take the tokens away, so you still have to prevent XSS.
+> - **Depth:** [[06 - Keycloak and Auth Architecture#Backend for Frontend (BFF)]], [[02 - Login Sessions and Browser Security#Where a Browser App Keeps Its Tokens]]
+
+### "Sign in with Google" matches an existing password account
+
+- **Signal:** same email, two ways to log in. Merge them?
+- **Evidence:** judgement · no interview report found
+
+> [!example]- Answer
+> - **Risk:** merging on email alone allows an account takeover, through an unverified email at the provider or an attacker who signed up with the victim's email first.
+>
+> | Situation | Move |
+> |---|---|
+> | Email not verified by the provider | Never link on it |
+> | Verified, and the account exists | Log in to the existing account first, then link |
+> | The existing account never verified its email | Don't trust its password; make the user prove they own the email |
+>
+> - **Default:** identify users by `(iss, sub)` in a separate identities table, never by email.
+> - **Depth:** [[04 - OIDC and Federated Login#Sign In with Google: Mapping to Your Database]]
+
+### Every enterprise customer wants its own company login
+
+- **Signal:** B2B SaaS; one customer uses Okta, another Entra ID, a third SAML.
+- **Evidence:** judgement · no interview report found
+
+> [!example]- Answer
+> | Option | Costs you | Pick when |
+> |---|---|---|
+> | **Each app integrates each customer's provider** | Work grows with every app and customer | Never beyond one or two |
+> | **One provider of yours that brokers to theirs** | A critical service to run or buy | Default: services see one issuer and one token format |
+> | **A realm per customer** | Services must trust many issuers | A few large customers that need isolation |
+>
+> - **Also:** choose the provider from the email domain or organization, and check that the login belongs to that tenant.
+> - **Depth:** [[06 - Keycloak and Auth Architecture#Outside users: brokering vs federation]], [[06 - Keycloak and Auth Architecture#One realm per customer, or one for all?]]
+
+### Moving a million users to a new login system without downtime
+
+- **Signal:** no forced password reset, and a way back if it goes wrong.
+- **Evidence:** judgement · no interview report found
+
+> [!example]- Answer
+> - **Fix:** accept both the old session and the new token for a while. Map `(iss, sub)` to the existing user id so no other table changes, then move clients one at a time.
+>
+> | Passwords | Pick when |
+> |---|---|
+> | **Import the hashes** | The new system supports the format and they're strong |
+> | **Move at login:** check the old store once, then save a new hash | Unsupported or weak hashes |
+> | **Reset by email** | The old hashes can't be trusted |
+>
+> - **Depth:** [[06 - Keycloak and Auth Architecture#Migrating Old Login to an IdP]]
 
 ---
 
@@ -105,7 +216,36 @@ updated: 2026-11-27
 
 > [!example]- Answer
 > - **Fix:** coarse checks at the gateway (token, route, scope) **plus** an ownership/permission check on every by-id read and write in the owning service. A policy engine (OPA) keeps rules consistent across many services.
-> - **Depth:** [[18 - Security#Where checks live]]
+> - **Depth:** [[18 - Security#Where checks live]], [[06 - Keycloak and Auth Architecture#Who Verifies the Token?]], [[06 - Keycloak and Auth Architecture#Where Permissions Are Decided]]
+
+### One service must call another on a user's behalf
+
+- **Signal:** `orders-api` calls `payments-api` for Asha. Which token does it send?
+- **Evidence:** judgement · no interview report found
+
+> [!example]- Answer
+> | Option | Costs you | Pick when |
+> |---|---|---|
+> | **Forward the user's token** | Its audience must be loosened, so one leak opens many services | A small group of services that trust each other |
+> | **The service's own token** | The user is lost (confused deputy) | Work not tied to a user |
+> | **Token exchange** | One more call, which you can cache | Crossing a trust boundary: payments, other teams, AI agents |
+>
+> - **Depth:** [[03 - OAuth Flows and Delegation#Token Exchange: Calling a Service for a User]]
+
+### A role was removed, but the user can still do it
+
+- **Signal:** the role sits inside a token that hasn't expired.
+- **Evidence:** judgement · no interview report found
+
+> [!example]- Answer
+> | Where the fact is read | Delay | Pick when |
+> |---|---|---|
+> | **Token claim** | Up to the token's lifetime | Coarse roles, where minutes are fine |
+> | **Service DB or policy engine, cached briefly** | Seconds | Most product permissions |
+> | **Live check** | None | Money, admin and security actions |
+>
+> - **Default:** identity and coarse roles in a short-lived token; detailed permissions from the service's own data.
+> - **Depth:** [[06 - Keycloak and Auth Architecture#Keeping Permissions Fresh]]
 
 ---
 
@@ -123,7 +263,7 @@ updated: 2026-11-27
 > | **Encryption at rest** | Doesn't stop anyone with valid DB credentials | Stolen disks and backups |
 >
 > - **HTTPS** is HTTP over TLS: TLS encrypts the connection, and the server's certificate proves you reached the right host. A cold connection pays one round trip for TCP and one for TLS 1.3 before the request; keep-alive and pooling avoid paying it per request.
-> - **Depth:** [[18 - Security#In transit and at rest]], [[03 - Networking and APIs#What Happens When You Type a URL]], [[03 - Networking and APIs#Handshake Cost and Connection Reuse]]
+> - **Depth:** [[18 - Security#In transit and at rest]], [[01 - Crypto TLS and SSH#mTLS: Both Sides Show a Certificate]], [[03 - Networking and APIs#What Happens When You Type a URL]], [[03 - Networking and APIs#Handshake Cost and Connection Reuse]]
 
 ### Encrypting lots of data with centrally controlled keys
 
@@ -154,6 +294,17 @@ updated: 2026-11-27
 
 > [!example]- Answer
 > - **Fix:** parameterised queries, allow-list validation at the boundary, context-aware output encoding. **Depth:** [[18 - Security#Input validation and injection]]
+
+### How does the browser know it reached the real server?
+
+- **Signal:** someone on the same Wi-Fi intercepts the connection.
+- **Evidence:** judgement · no interview report found
+
+> [!example]- Answer
+> - **Certificate:** it ties the domain to a public key and is signed by an authority the browser already trusts. The browser checks the chain, the name and the dates.
+> - **Handshake:** the server signs it with the matching private key, so a copied certificate is useless. Both sides agree on fresh keys, and those encrypt the traffic.
+> - **What it doesn't prove:** that the site is honest. A phishing site can have a valid certificate for its own domain.
+> - **Depth:** [[01 - Crypto TLS and SSH#Certificates: Why You Trust a Public Key]], [[01 - Crypto TLS and SSH#TLS and HTTPS]]
 
 ---
 
@@ -200,7 +351,7 @@ updated: 2026-11-27
 > | **SPA on another origin** | CORS allow-list of trusted origins; never `*` with credentials or a reflected origin. CORS protects browsers, not your API |
 > | **CSRF with cookie sessions** | `SameSite=Lax/Strict`, CSRF tokens, check `Origin` on state-changing requests; or bearer tokens in a header (moves risk to XSS) |
 >
-> - **Depth:** [[18 - Security#CORS]], [[18 - Security#CSRF]]
+> - **Depth:** [[18 - Security#CORS]], [[18 - Security#CSRF]], [[02 - Login Sessions and Browser Security#Layering CSRF defences]]
 
 ### DDoS and volumetric floods
 
@@ -268,6 +419,8 @@ updated: 2026-11-27
 - PracHub, *Design key management service* (Jul 2026). https://prachub.com/interview-questions/design-key-management-service
 - PracHub, *Design search autocomplete* (May 2026). https://prachub.com/interview-questions/design-search-autocomplete
 - PracHub, *Design a feature flag service* (Oct 2026). https://prachub.com/interview-questions/design-a-feature-flag-service-with-percentage-rollouts-and-allow-block-lists
+- PracHub, *Design an IAM system for services and users* (Coupang, undated). https://prachub.com/interview-questions/design-an-iam-system-for-services-and-users
+- PracHub, *Design resilient auth with flaky third-party tokens* (Snowflake, undated). https://prachub.com/interview-questions/design-resilient-auth-with-flaky-third-party-tokens
 
 ## Related Notes
 

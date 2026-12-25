@@ -40,6 +40,7 @@ Any studied note that isn't a design problem, from any folder, with its folder i
 | [[07 - Async Messaging]] | HLD | all | 0 | Queue vs Log vs Pub/Sub | 104 | |
 | [[01 - Core Architecture and Cluster Consensus]] | HLD | all | 0 | The Pieces | 124 | |
 | [[02 - Low-Level Storage and Performance IO]] | HLD | all | 0 | Append-Only Logs | 144 | |
+| [[03 - Replication Durability and Consistency]] | HLD | all | 0 | Replica Sets and In-Sync Replicas (ISR) | 37 | |
 | [[08 - Reliability]] | HLD | all | 0 | Timeouts | 164 | |
 | [[09 - Storage Search and Geo]] | HLD | all | 0 | Block vs File vs Object Storage | 180 | |
 | [[10 - Distributed Building Blocks]] | HLD | all | 0 | Placing Keys on Nodes | 204 | |
@@ -86,6 +87,26 @@ Any studied note that isn't a design problem, from any folder, with its folder i
 | [[Adapter]] | LLD/Patterns | all | 0 | Part 1 — Core Framework | 228 | |
 | [[Composite]] | LLD/Patterns | all | 0 | Part 1 — Core Framework | 244 | |
 | [[Decorator]] | LLD/Patterns | all | 0 | Part 1 — Core Framework | 268 | |
+
+## Map questions
+
+Tracked separately from the notes above. Each question's own `Recalled` line in its map says when it was last done; a question without that line is still open.
+
+| Map | Folder | Questions | Done | Weak |
+|---|---|---|---|---|
+| [[01 - Choosing Stores and Modelling Data]] | HLD | 25 | 0 | |
+| [[02 - Query Performance and Indexing]] | HLD | 29 | 0 | |
+| [[03 - Scaling Reads Writes and Data]] | HLD | 27 | 0 | |
+| [[04 - Concurrency and Correctness]] | HLD | 22 | 0 | |
+| [[05 - Replication Consistency and Recovery]] | HLD | 27 | 0 | |
+| [[06 - Async Messaging and Workflows]] | HLD | 37 | 0 | |
+| [[07 - Caching and the Edge]] | HLD | 19 | 0 | |
+| [[08 - Overload and Failure Handling]] | HLD | 21 | 0 | |
+| [[09 - APIs Networking and Realtime]] | HLD | 27 | 0 | |
+| [[10 - Search Geo and Analytics]] | HLD | 38 | 0 | |
+| [[11 - Security]] | HLD | 30 | 0 | |
+| [[12 - Services Deployment and Operations]] | HLD | 24 | 0 | |
+| [[Agentic Problem to Solution Map]] | Agentic | 89 | 0 | |
 
 ## Finished design problems
 

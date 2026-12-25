@@ -10,7 +10,7 @@ updated: 2026-12-24
 | File | Holds | Limit |
 |---|---|---|
 | [[Active Recall/Queue\|Queue]] | Deferred tasks and the next tasks, in order | 20 tasks and 5 deferred, one line each |
-| [[Active Recall/Studied\|Studied]] | Everything gone over at least once, plus resume and HR progress | One line per note |
+| [[Active Recall/Studied\|Studied]] | Everything gone over at least once, plus resume and HR progress | One line per note or map |
 | [[Active Recall/Profile\|Profile]] | Weak, improving and strong areas | 40 lines |
 | README | These rules | Rules only, no progress |
 
@@ -18,7 +18,7 @@ updated: 2026-12-24
 
 | Code | Type | Slots | One task |
 |---|---|---|---|
-| T | Theory recall | 6 | 1–2 map questions, or 2–3 subsections of one note |
+| T | Theory recall | 6 | 5 map questions, or 2–3 subsections of one note. The two take turns |
 | N | New theory | 3 | 4–5 subsections not studied yet |
 | D | New design problem | 5 | The next 2–3 subsections, or "curate this problem" if it has no note |
 | P | Design problem recall | 5 | 2–3 subsections of a finished design problem |
@@ -44,6 +44,16 @@ updated: 2026-12-24
 - **Problem** = a design problem note in `LLD/Problems/`, `HLD/Problems/` or `Agentic/Problems/`.
 - **Theory** = everything else that gets studied, from **any folder, including ones added later**. Today: topic notes, problem to solution maps, Mini Designs, LLD foundations, patterns, concurrency and Idioms. Languages, AI Assisted Coding Rounds and the rest join as soon as they're studied. A new subject needs no rule change, only a line in Studied.
 - DSA, resume, HR and job hunt tasks are neither; they have their own slots.
+
+## Map questions and file sections
+
+Theory recall has two kinds, and they're **completely separate**. Finishing a question never completes a file section, and finishing a section never completes a question. Studying something twice this way is fine.
+
+- **Questions** come from the problem to solution maps (HLD and Agentic). Take 5 per task, each from a different map where possible, `strong` evidence first.
+- **Skip a question that's mainly about theory not studied yet.** If it only touches some, give it anyway.
+- **Questions have no review gap.** Shaky and forgotten ones return as in the table below. When every question is done, start again from the one recalled longest ago.
+- **Everything else** (SOLID, patterns, Mini Designs and so on) has no map, so it's recalled only as file sections.
+- **A new HLD or Agentic note gets its map questions when it's written:** realistic ones only, never one per section.
 
 ## Resume and HR
 
@@ -73,7 +83,7 @@ The clock counts **tasks done, not days**, so time off never builds a backlog.
 
 - **Review gap** (theory recall only): 25 tasks between parts of the same note. After a full pass of a note: 100 tasks, then 200, then 400 at most.
 - DSA, reading, resume, HR and job hunt tasks only need **done**; shaky or forgot is welcome.
-- **Picking recall:** forgotten subsections, then shaky ones that are due, then the most overdue notes, avoiding the subject used last.
+- **Picking file recall:** forgotten subsections, then shaky ones that are due, then the most overdue notes, avoiding the subject used last.
 
 ## When a task can't be done now
 
