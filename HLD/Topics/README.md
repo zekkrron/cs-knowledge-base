@@ -38,7 +38,7 @@ Gaps in the numbers are expected, and a freed number is not reused: 12 and 25 mo
 | | [[17 - Consistency Time and Consensus]] | Consistency models, clocks, Raft, quorums, multi-region data |
 | **Running in production** | [[08 - Reliability]] | Timeouts, retries, circuit breakers, rate limiting, disaster recovery |
 | | [[11 - Services and Observability]] | Service boundaries, tracing, SLOs, alerting |
-| | [[18 - Security]] | AuthN, AuthZ, encryption and keys, tenant isolation, edge protection |
+| | [[18 - Security]] | AuthN, AuthZ, encryption and keys, tenant isolation, edge protection. Login, OAuth, OIDC and TLS in depth: [[HLD/Topics/18 - Security/README]] |
 | | [[19 - Deployment and Infrastructure]] | Compute, Kubernetes, autoscaling, rollouts, zero-downtime changes |
 | **Data at scale** | [[20 - Data Processing and Analytics]] | OLTP vs OLAP, warehouses, batch and stream processing |
 | **Problem → solution map** | [[25 - Problem to Solution Map]] | Every recurring design problem across the notes, mapped to its standard solutions, trade-offs and when to pick each |

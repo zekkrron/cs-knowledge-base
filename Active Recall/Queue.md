@@ -8,9 +8,10 @@ updated: 2026-12-25
 > [!abstract] Deferred tasks that are due come first, then the top of *Next tasks*. Rules: [[Active Recall/README|Active Recall]].
 
 - **Tasks done:** 11
-- **Given:** nothing yet
+- **Given:** task 12, New theory · 03 - Replication Durability and Consistency (Kafka): Replica Sets and In-Sync Replicas to Failure Modes
 - **Next slot to fill:** 7
 - **New design problem:** [[01 - Customer Support Agent with Refunds]] (Agentic). Then HLD, then LLD.
+- **New theory:** the `18 - Security` folder comes first, files 01 → 06 in order ([[HLD/Topics/18 - Security/README|index]]). Then as usual.
 - **Job hunt plan:** none
 - **Away from laptop:** no
 
