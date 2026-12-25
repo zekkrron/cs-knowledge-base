@@ -153,3 +153,154 @@ public:
     }
 };
 ```
+
+## Length of Longest Fibonacci Subsequence (LeetCode 873, Concept Basis Dynamic Programming 77, Medium)
+
+**Problem Statement:** Given a strictly increasing array `arr` of positive integers, return the length of the longest Fibonacci-like subsequence: at least 3 numbers, where every number from the third on is the sum of the two before it. Return `0` if there is none.
+
+### Brute (Try Every First Pair)
+
+**Intuition:** The first two numbers fix the whole sequence, because each next number must be the sum of the last two. So try every pair as the start and keep checking in a set whether the next sum exists.
+
+**Complexity:** **Time:** O(`n² log M`) — `n²` starting pairs, and each chain has at most about `log M` steps because the sums grow exponentially (`M` is the largest value) | **Space:** O(`n`) — the set
+
+**Code:**
+```cpp
+class Solution {
+public:
+    int lenLongestFibSubseq(vector<int>& arr) {
+        int n = arr.size();
+        // Store array elements in set for O(1) lookup
+        unordered_set<int> numSet(arr.begin(), arr.end());
+
+        int maxLen = 0;
+        // Try all possible first two numbers of sequence
+        for (int start = 0; start < n; ++start) {
+            for (int next = start + 1; next < n; ++next) {
+                // Start with first two numbers
+                int prev = arr[next];
+                int curr = arr[start] + arr[next];
+                int len = 2;
+
+                // Keep finding next Fibonacci number
+                while (numSet.find(curr) != numSet.end()) {
+                    // Update values for next iteration
+                    int temp = curr;
+                    curr += prev;
+                    prev = temp;
+                    maxLen = max(maxLen, ++len);
+                }
+            }
+        }
+
+        return maxLen;
+    }
+};
+```
+
+### Better (DP on the Last Two Elements + Hash Map)
+
+**Intuition:** Knowing only the last element isn't enough to continue a sequence; the last two are needed. So `dp[prev][curr]` is the length of the longest sequence ending with `arr[prev], arr[curr]`. The element before them must be `arr[curr] - arr[prev]`, and a hash map finds its index. It must also be smaller than `arr[prev]` to keep the order.
+
+**Complexity:** **Time:** O(`n²`) — one hash lookup per pair | **Space:** O(`n²`) — the `dp` table, plus O(`n`) for the map
+
+**Code:**
+```cpp
+class Solution {
+public:
+    int lenLongestFibSubseq(vector<int>& arr) {
+        int maxLen = 0;
+        // dp[prev][curr] stores length of Fibonacci sequence ending at indexes
+        // prev,curr
+        vector<vector<int>> dp(arr.size(), vector<int>(arr.size(), 0));
+
+        // Map each value to its index for O(1) lookup
+        unordered_map<int, int> valToIdx;
+
+        // Fill dp array
+        for (int curr = 0; curr < arr.size(); curr++) {
+            valToIdx[arr[curr]] = curr;
+
+            for (int prev = 0; prev < curr; prev++) {
+                // Find if there exists a previous number to form Fibonacci
+                // sequence
+                int diff = arr[curr] - arr[prev];
+                int prevIdx = (valToIdx.find(diff) != valToIdx.end())
+                                  ? valToIdx[diff]
+                                  : -1;
+
+                // Update dp if valid Fibonacci sequence possible
+                // diff < arr[prev] ensures strictly increasing sequence
+                if (diff < arr[prev] && prevIdx >= 0) {
+                    dp[prev][curr] = dp[prevIdx][prev] + 1;
+                } else {
+                    dp[prev][curr] = 2;
+                }
+
+                maxLen = max(maxLen, dp[prev][curr]);
+            }
+        }
+
+        // Return 0 if no sequence of length > 2 found
+        return maxLen > 2 ? maxLen : 0;
+    }
+};
+```
+
+### Optimal (DP on the Last Two Elements + Two Pointers)
+
+**Intuition:** Same state, but no hash map. For a fixed `curr`, we need every pair before it that sums to `arr[curr]`. The array is sorted, so that is the classic two-pointer pair sum. The time stays O(`n²`), but without hashing.
+
+**Explanation:**
+1. Fix `curr` as the last element, and set `start = 0`, `end = curr - 1`.
+2. If `arr[start] + arr[end]` is too big, move `end` left. If it's too small, move `start` right.
+3. If it equals `arr[curr]`, the sequence ending in `(start, end)` extends by one: `dp[end][curr] = dp[start][end] + 1`. Then move both pointers.
+4. Here `dp` counts only the elements **after the first two**, so every pair starts at `0`. Add `2` at the end, or return `0` if nothing was found.
+
+Dry run with `arr = [1, 2, 3, 5, 8]` (pairs written as values):
+- `curr` at `3`: `1 + 2` matches, so `dp[2, 3] = 0 + 1 = 1`.
+- `curr` at `5`: `2 + 3` matches, so `dp[3, 5] = dp[2, 3] + 1 = 2`.
+- `curr` at `8`: `3 + 5` matches, so `dp[5, 8] = dp[3, 5] + 1 = 3`.
+- `maxLen = 3`, so the answer is `3 + 2 = 5`.
+
+**Complexity:** **Time:** O(`n²`) — one two-pointer pass per `curr` | **Space:** O(`n²`) — the `dp` table
+
+**Code:**
+```cpp
+class Solution {
+public:
+    int lenLongestFibSubseq(vector<int>& arr) {
+        int n = arr.size();
+        // dp[prev][curr] stores length of Fibonacci sequence ending at indexes
+        // prev,curr
+        vector<vector<int>> dp(n, vector<int>(n, 0));
+        int maxLen = 0;
+
+        // Find all possible pairs that sum to arr[curr]
+        for (int curr = 2; curr < n; curr++) {
+            // Use two pointers to find pairs that sum to arr[curr]
+            int start = 0;
+            int end = curr - 1;
+
+            while (start < end) {
+                int pairSum = arr[start] + arr[end];
+
+                if (pairSum > arr[curr]) {
+                    end--;
+                } else if (pairSum < arr[curr]) {
+                    start++;
+                } else {
+                    // Found a valid pair, update dp
+                    dp[end][curr] = dp[start][end] + 1;
+                    maxLen = max(dp[end][curr], maxLen);
+                    end--;
+                    start++;
+                }
+            }
+        }
+
+        // Add 2 to include first two numbers, or return 0 if no sequence found
+        return maxLen == 0 ? 0 : maxLen + 2;
+    }
+};
+```

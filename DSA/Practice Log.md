@@ -8,3 +8,4 @@ created: 2026-12-14
 
 | Date | Problem | Rating | Solved alone? | Trigger you missed | Concept Basis link |
 |---|---|---|---|---|---|
+| 2026-12-25 | [[Dynamic Programming 1#Length of Longest Fibonacci Subsequence (LeetCode 873, Concept Basis Dynamic Programming 77, Medium)\|Length of Longest Fibonacci Subsequence]] (LC 873) | 1911 | Mostly; looked at the editorial for help | — | [[Dynamic Programming]] 77 |

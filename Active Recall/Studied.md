@@ -1,7 +1,7 @@
 ---
 tags: [active-recall]
 created: 2026-12-19
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 # Studied
 
@@ -101,6 +101,7 @@ Concept Basis main-list numbers already solved, one line per topic.
 | Topic | Solved |
 |---|---|
 | [[Binary Search]] | 1 |
+| [[Dynamic Programming]] | 77 |
 
 ## Resume and HR
 
