@@ -95,7 +95,7 @@ Tracked separately from the notes above. Each question's own `Recalled` line in 
 | Map | Folder | Questions | Done | Weak |
 |---|---|---|---|---|
 | [[01 - Choosing Stores and Modelling Data]] | HLD | 25 | 0 | |
-| [[02 - Query Performance and Indexing]] | HLD | 29 | 0 | |
+| [[02 - Query Performance and Indexing]] | HLD | 29 | 2 | |
 | [[03 - Scaling Reads Writes and Data]] | HLD | 27 | 0 | |
 | [[04 - Concurrency and Correctness]] | HLD | 22 | 0 | |
 | [[05 - Replication Consistency and Recovery]] | HLD | 27 | 0 | |

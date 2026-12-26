@@ -1,7 +1,7 @@
 ---
 tags: [hld/topics/databases, status/draft]
 created: 2026-09-23
-updated: 2026-09-29
+updated: 2026-12-26
 ---
 # Storage Engine and Disk I/O
 
@@ -12,7 +12,7 @@ updated: 2026-09-29
 
 ## Why It Exists
 
-Every higher-level question ("what does commit mean?", "why is this table 3× bigger than its data?", "why is the replica behind?") is answered at this layer. You won't implement any of it on a whiteboard, but knowing that commit means "the WAL is on disk" and that updates leave dead versions behind lets you reason about durability, replication, and bloat instead of guessing.
+Every higher-level question ("what does commit mean?", "why is this table 3× bigger than its data?", "why is the replica behind?") is answered at this layer. You won't implement any of it on a whiteboard, but knowing that commit means "its COMMIT record is on disk in the WAL" and that updates leave dead versions behind lets you reason about durability, replication, and bloat instead of guessing.
 
 ---
 
@@ -48,6 +48,93 @@ Over time a page collects dead slots and tiny holes, so it looks "full" but is m
 
 ---
 
+## The Life of a Write
+
+This section follows one write from the `UPDATE` to the disk, using Postgres. The rest of the note goes deeper into each part.
+
+The main thing to know first: **being in the WAL doesn't mean committed.** The WAL (write-ahead log) records every change as it happens. A transaction counts as committed only when its own **COMMIT record** is in the log on disk.
+
+```mermaid
+flowchart TD
+    U[UPDATE] --> P[Page changed in<br/>shared buffer · RAM]
+    U --> L[Log record added to<br/>WAL buffer · RAM]
+    L -->|"① copy"| LC[OS page cache · RAM]
+    LC -->|"② fsync"| W[(WAL file · DISK)]
+    W -->|"includes the COMMIT record"| C[Client is told: committed]
+    P -->|"③ copy"| PC[OS page cache · RAM]
+    PC -->|"④ fsync or kernel"| D[(Data file · DISK)]
+```
+
+The two sides move separately, but **one rule** ties them together: a page can't leave the shared buffer (③) until the log records for its changes are on disk (②).
+
+### Step 1: the write happens in RAM
+
+An `UPDATE` does two things, both only in RAM:
+
+- It changes the page in the **shared buffer**, the engine's own cache of pages. The page is now **dirty**: newer than its copy on disk.
+- It adds a **log record** to the WAL buffer, such as "T2: page 12, 10 → 9". The record's position in the log is its **LSN** (log sequence number), so a later change has a higher LSN. The page's header stores the LSN of its last change.
+
+This happens at every `UPDATE`, **not at commit**. `COMMIT` only adds one more record at the end.
+
+### Step 2: how the log reaches the disk (① and ②)
+
+All transactions share one log, and it is always saved in order. So saving it up to one record also saves everything before it, **whoever wrote it**.
+
+| What saves the log to disk | Can it save uncommitted changes? |
+|---|---|
+| **This transaction commits** | Yes, other transactions' earlier records go with it |
+| **Another transaction commits** | Yes, this is how your uncommitted records can get there |
+| **The WAL writer**, a background process that runs several times a second | Yes, it saves whatever is there |
+| **A dirty page is about to be written out** | Yes, the rule above forces that page's log records out first |
+
+If the WAL buffer fills up, some of it is copied to the OS page cache to make room (① only). That isn't on disk yet.
+
+### Step 3: when the client is told "committed"
+
+`COMMIT` adds the COMMIT record and `fsync`s the log up to it. When that `fsync` succeeds, the client gets its answer. **The changed pages may still be only in RAM**, and that's fine, because the log on disk is enough to rebuild them.
+
+- **With `synchronous_commit = off`,** the client is told before the `fsync`. It's faster, but a crash can lose the last fraction of a second of "committed" transactions.
+- **With synchronous replication,** the commit also waits for a replica: [[08 - Replication]].
+
+### Step 4: how the page reaches the disk (③ and ④)
+
+This usually happens later and has nothing to do with commit. None of these triggers checks whether the transaction has committed, so **uncommitted changes can reach the data file too**.
+
+**③ Shared buffer → OS page cache.** Whichever comes first:
+
+| Trigger | When |
+|---|---|
+| **Background writer** | Regularly, for pages likely to be evicted soon |
+| **Eviction** | A query needs the frame and the page in it is dirty |
+| **Checkpoint** | Writes every page that was dirty when it began. Starts every 5 minutes by default, or sooner if the WAL is about to pass `max_wal_size` (1 GB) |
+
+The page is *copied*, so it also stays in the shared buffer, now clean, unless it was evicted.
+
+**④ OS page cache → disk.** The OS page cache is still RAM, so the page isn't safe yet. Two things move it on:
+
+| | Who triggers it | When | Can Postgres rely on it? |
+|---|---|---|---|
+| **Kernel writeback** | The OS, on its own | Usually within seconds to a minute, or sooner if RAM is short | No. Postgres isn't told when it happened |
+| **`fsync`** | Postgres, at the end of a checkpoint | About every 5 minutes by default | Yes. It waits, then reports back: success or error |
+
+The main difference is that **`fsync` waits and reports back**: Postgres asks, waits, and gets success only once the data is on disk. The kernel's own writeback puts the page on disk too, but never tells Postgres. The checkpoint's `fsync` covers every data file written since the last checkpoint, whoever wrote it. Once it succeeds, the changes made before that checkpoint began no longer need the WAL.
+
+### The whole journey with two transactions
+
+T1 changes a balance on page 8, and T2 changes stock on page 12.
+
+| # | What happens | WAL on disk | Page 8 on disk | Page 12 on disk |
+|---|---|---|---|---|
+| 1 | T1 changes the balance 500 → 300 (LSN 110) | Nothing yet | 500 | 10 |
+| 2 | T2 changes the stock 10 → 9 (LSN 120) | Nothing yet | 500 | 10 |
+| 3 | T1 commits (LSN 130). The `fsync` saves the log up to 130, and T1's client is told "committed" | 110, **120**, 130 | 500 | 10 |
+| 4 | Page 12 is evicted, and the kernel writes it to disk | Same | 500 | **9** |
+| 5 | **The server crashes** | Same | 500 | 9 |
+
+Two things are now wrong on disk. T1 **is** committed, but its change is missing from page 8. T2 is **not** committed, but its change is on page 12. [[#ARIES (Crash Recovery)|Crash recovery]] fixes both.
+
+---
+
 ## Buffer Pool
 
 The buffer pool is an in-memory cache of **pages**. It's the engine's answer to "don't hit the disk for every query." Its size is a knob, and the two big engines tune it differently.
@@ -61,42 +148,46 @@ The buffer pool is an in-memory cache of **pages**. It's the engine's answer to 
 
 On a **hit** the page is already in the pool: pin it, read or write, unpin. On a **miss** the engine evicts a victim and reads the page from disk into that frame. A page with pin count > 0 **can't be evicted**, because someone is looking at it.
 
-A **dirty page** is a page in RAM that doesn't match the copy on disk. An `UPDATE` dirties the page in the shared buffer, and that dirty page is **not** written to disk right away. There are actually three layers to track here, not two: the engine's own **shared buffer** (in RAM), the kernel's **OS page cache** (also RAM, but outside the engine's control), and the **disk** itself. A write from shared buffer to the data file first lands in the OS page cache; it only becomes durable once something calls `fsync` to force the OS to flush that page cache out to disk.
-
-So two different mechanisms give durability at two different times, and conflating them is where confusion creeps in. The moment a transaction commits, Postgres appends the change to the **WAL** and `fsync`s the WAL file, specifically the WAL, not the dirty data page in shared buffer. That one sequential, durable write is what makes the commit safe: if the machine crashes right after, the dirty page sitting only in shared buffer is lost along with all of RAM, but the WAL on disk still has the record of what changed, and recovery can replay it. Separately, and much later, a **checkpoint** (or a background writer) takes the dirty pages out of shared buffer, writes them into the OS page cache, and calls `fsync` on the data files themselves so those pages reach disk too. Once that checkpoint's `fsync` succeeds, those specific pages no longer depend on the WAL to survive a crash; before that checkpoint happens, they absolutely do.
+A **dirty page** is a page in RAM that is newer than its copy on disk. A dirty page has to be written out before its frame can be reused. How it gets from the shared buffer to the OS page cache and then to disk, and what triggers each move, is in [[#Step 4: how the page reaches the disk (③ and ④)|The Life of a Write, step 4]].
 
 ### Eviction
 
 | Policy | How it works | Pick when / what you say |
 |---|---|---|
 | **LRU** | Evict the page unused for the longest | Simple, but not scan-resistant: a seq scan can evict the working set |
-| **Clock sweep** | Approximate LRU with a reference bit; a "hand" sweeps and clears bits | The Postgres / InnoDB flavour. Cheap, good enough |
-| **Midpoint / 2Q** | New pages enter a "young" region and are promoted only if reused | Stops a one-pass scan from wiping out the cache |
+| **Clock sweep** | Approximate LRU with a reference bit; a "hand" sweeps and clears bits | What Postgres uses. Cheap, good enough |
+| **Midpoint / 2Q** | New pages enter an "old" region and move to the "young" one only if reused | What InnoDB uses. Stops a one-pass scan from wiping out the cache |
+
+**Clock sweep, step by step.** Exact LRU has to reorder a shared list on every page read, which is slow when many queries run at once. Clock sweep avoids the list. Picture the frames in a circle, each with a small counter, and a hand pointing at one of them. Using a page only raises its counter (Postgres stops at 5). When a frame is needed, the hand moves around the circle: it skips pinned pages, lowers any counter above 0 by one and moves on, and evicts the first unpinned page whose counter is already 0. Pages used often keep getting their counter raised, so they survive; pages nobody touches reach 0 and go.
 
 > [!warning] Seq scan vs the pool
 > A 100 GB table scan can evict **every** hot page if eviction is naive LRU. Grown-up engines use **ring buffers** so a scan can't take the whole pool. The interview point: "the buffer pool is why we care about the working set fitting in RAM."
+>
+> **Ring buffer:** a small set of frames (a few hundred KB in Postgres) that a big scan reuses in a loop. When it reaches the last one, it goes back to the first and overwrites its own old pages, so the hot pages in the rest of the pool stay put.
 
 ---
 
 ## Write-Ahead Logging (WAL)
 
-The rule is **log first, data page later**. Before a dirty page is allowed to reach the data file, the WAL records that describe that change must already be **on stable storage** (the log has been `fsync`'d). Commit returns once the log is durable; the data page flushes whenever convenient.
+The rule is **log first, data page later**. Before a dirty page may be written out, the log records for its changes must already be **on disk** (the log has been `fsync`'d). Changes are logged as they happen, and commit is a separate, later step: it adds the COMMIT record, `fsync`s the log up to it, and only then returns. The data page is written whenever convenient.
 
 ```mermaid
 sequenceDiagram
     participant Txn
+    participant Pool as Shared buffer
     participant WAL
-    participant Pool as Buffer pool
     participant Disk as Data file
 
-    Txn->>Pool: dirty page in RAM
-    Txn->>WAL: append change + COMMIT
-    Note over WAL: fsync log
-    Txn-->>Txn: commit returns
-    Pool->>Disk: flush dirty page later
+    Txn->>Pool: UPDATE changes the page (RAM)
+    Txn->>WAL: add log record (RAM)
+    Note over Txn,WAL: repeats for every UPDATE
+    Txn->>WAL: COMMIT adds a COMMIT record
+    WAL->>WAL: fsync the log up to it
+    WAL-->>Txn: committed
+    Pool->>Disk: page written later
 ```
 
-This is faster than "`fsync` every page" because the WAL is **append-only and sequential**, while data pages are random (page 8, page 4001, page 12). One sequential `fsync` of the log commits many random page changes that flush **later**.
+This is faster than "`fsync` every page" because the WAL is **append-only and sequential**, while data pages are random. Say one transaction changes pages 8, 4001 and 12. Without a WAL, commit would have to write three full pages to three different places on disk and wait for all of them. With a WAL, the three changes are small records sitting next to each other at the end of the log, so **one `fsync` makes all of them durable** and commit returns. The pages themselves are written to the data files **later**.
 
 ### Force and steal
 
@@ -105,26 +196,61 @@ These are the textbook words for "when do data pages hit disk relative to commit
 | Policy | Meaning | What engines actually do |
 |---|---|---|
 | **Force** | On commit, flush **data pages** too | Slow. Almost nobody |
-| **No-force** | On commit, only the **WAL** is durable | Default. Dirty pages flush later |
+| **No-force** | On commit, only the **WAL** (up to the COMMIT record) is made durable | Default. Dirty pages flush later |
 | **No-steal** | A dirty page of an **uncommitted** txn may not be written to the data file | Simpler undo, less RAM flexibility |
 | **Steal** | The pool **may** evict (write) a dirty page of an uncommitted txn | Default. Undo must be able to roll that page back |
 
-Postgres and InnoDB are **steal + no-force**. Commit is a WAL `fsync`, and uncommitted dirty pages **can** reach disk. Therefore recovery must, in general, **undo** those stolen pages, and **redo** committed work whose data pages never flushed.
+Postgres and InnoDB are **steal + no-force**. Each one creates a job for recovery: because of **no-force**, a committed change can be missing from the data file, so it must be **redone**. Because of **steal**, an uncommitted change can be in the data file, so it must be **undone**.
 
-Postgres specifically skips the undo pass, because of **MVCC**. An `UPDATE` in Postgres never overwrites the old row version in place; it writes a brand new row version onto a page (old and new versions can coexist, each tagged with the transaction that created it) and leaves the old one alone. So a page can hold several versions of "the same row" at once, each one valid for a different window of transactions. If a transaction that wrote one of those versions never committed, there's nothing to roll back: that version simply stays invisible forever, because every reader checks the writer's transaction status and ignores rows written by a transaction that aborted or never committed. Recovery only has to **redo** forward from the WAL to make sure every committed version that didn't reach disk gets reconstructed; it never needs to physically undo an uncommitted one, since visibility rules already hide it. (InnoDB, by contrast, overwrites rows in place and keeps a separate undo log specifically to reconstruct the pre-update value, which is why it needs a real undo pass.)
+**Postgres skips undo**, because of **MVCC**: an `UPDATE` writes a new row version and leaves the old one in place, so several versions of a row can coexist, each valid for different transactions. If the writer never committed, its version is simply ignored, so recovery only has to **redo** from the WAL. InnoDB overwrites the row in place and keeps the old value in a separate undo log, so it does need the undo pass.
+
+**How Postgres tells the versions apart.** A row on disk doesn't say "committed". It carries two transaction ids: `xmin` (who created this version) and `xmax` (who deleted or replaced it, empty if nobody). Whether those transactions committed is recorded separately, in the **commit log** (`pg_xact`). A reader combines the two:
+
+| `xmin` | `xmax` | This version is |
+|---|---|---|
+| Aborted, or was running when the server crashed | Anything | Ignored: it never happened |
+| Committed | Empty, or its transaction didn't commit | The **latest** version |
+| Committed | Committed | An old version, already replaced or deleted |
+
+Transactions still running, and snapshots older than the latest commit, add a few more rules: [[04 - Isolation and Anomalies]].
 
 > [!tip] Interview line
-> "Committed means the WAL is on disk, not that the heap page is." Replicas, CDC, and point-in-time recovery all **tail this log**. Debezium is "someone else reading our WAL"; see [[06 - Ecosystem Resilience and Design Patterns]].
+> "Committed means the COMMIT record is on disk in the WAL, not that the data page is." Replicas, CDC, and point-in-time recovery all **tail this log**. Debezium is "someone else reading our WAL"; see [[06 - Ecosystem Resilience and Design Patterns]].
 
 ### Checkpoints
 
-Periodically the engine flushes a batch of dirty pages and writes a **checkpoint record** into the WAL. That way recovery doesn't replay from the beginning of time: it starts from the last checkpoint, redoes forward, and undoes whatever was uncommitted. Backups and PITR built on the same log are in [[12 - Schema Changes and Backups]].
+A checkpoint gives recovery a safe place to start, so it doesn't have to replay the log from the beginning of time. The engine writes out every page that was dirty when the checkpoint **began**, `fsync`s the data files, adds a **checkpoint record** to the WAL, and saves its location in a small file (`pg_control`). Everything logged before the checkpoint began is now surely in the data files. If the server crashes during a checkpoint, that one never finished, so recovery uses the previous one.
+
+A checkpoint does **not** mean the data files match it exactly. Pages changed after it began can reach the disk early, through eviction, the background writer and the kernel. Recovery handles this by checking each page's LSN. Backups and PITR built on the same log are in [[12 - Schema Changes and Backups]].
 
 ---
 
 ## ARIES (Crash Recovery)
 
-After a crash, RAM is gone and the data files are a mix of three things: old pages, stolen dirty pages from **uncommitted** transactions, and missing changes from **committed** transactions (because of no-force). The WAL on disk is the truth of what was intended. ARIES rebuilds a correct state from it in three passes.
+After a crash, everything in RAM is gone. What's left is the WAL on disk and data files where some pages are up to date and some aren't. **ARIES** is the standard way to turn that into a correct database: every committed change is there, and no uncommitted one counts.
+
+### What can be on disk after a crash
+
+Take one change to one page. These are all the cases:
+
+| Case | In the WAL on disk | Page on disk | What's wrong | Fixed by | Final value |
+|---|---|---|---|---|---|
+| 1 | Nothing | Old | Nothing. The change was only in RAM and never committed | Nothing | Old |
+| 2 | Change **and COMMIT** | Old | A **committed change is missing** | **Redo** | New |
+| 3 | Change **and COMMIT** | New | Nothing | Nothing | New |
+| 4 | Change, **no COMMIT** | New | An **uncommitted change is there** | **Undo** | Old |
+| 5 | Change, **no COMMIT** | Old | Nothing, but redo applies it anyway (see below) | Redo, then undo | Old |
+
+One case can't happen: a new page on disk with **no** log record. The log-first rule prevents it, so everything recovery has to fix is always in the log.
+
+| | Redo | Undo |
+|---|---|---|
+| **Fixes** | Changes missing from the data files | Uncommitted changes in the data files |
+| **Why they exist** | Commit doesn't wait for pages to be written (no-force) | Pages can be written before commit (steal) |
+| **Touches** | **Every** logged change a page is missing, committed or not | Only transactions with no COMMIT record |
+| **Direction** | Forward through the log | Backward |
+
+### The three passes
 
 ```mermaid
 flowchart LR
@@ -132,14 +258,31 @@ flowchart LR
     R --> U[Undo]
 ```
 
-| Pass | Walks | Does |
+Continuing [[#The whole journey with two transactions|the example with T1 and T2]]: T1 committed, T2 didn't, and the last finished checkpoint began at LSN 100.
+
+**1. Analysis: where to start, and who never committed.** It finds the last finished checkpoint and reads the log forward from LSN 100. It lists the transactions with no COMMIT record, called **losers**: here, T2. It also lists the pages that may be out of date (the dirty-page table), which tells redo where to start.
+
+**2. Redo: put back what's missing.** It goes forward through the log and compares each record's LSN with the LSN stored on that page on disk. If the page's LSN is **lower**, the page missed the change, so apply it. If it's **equal or higher**, the page already has it, so skip it.
+
+| Log record | Page's LSN on disk | Result |
 |---|---|---|
-| **Analysis** | WAL forward from the last checkpoint | Rebuilds the dirty-page table and the list of **loser** (uncommitted) txns, and works out where redo must start |
-| **Redo** | WAL forward | Replays **every** logged change whose page is stale (page LSN < log LSN). Recreates the state **at the moment of the crash**, including losers' dirty pages. This is "repeating history" |
-| **Undo** | WAL backward, losers only | Rolls back uncommitted txns, writing **compensation log records** (CLRs) so a crash *during* undo doesn't undo twice |
+| 110 · T1: page 8, 500 → 300 | 90 | Lower, so apply. Page 8 is now 300 |
+| 120 · T2: page 12, 10 → 9 | 120 | Equal, so skip. Page 12 is already 9 |
+
+The pages are now exactly as they were at the moment of the crash, including T2's uncommitted change. This is called "repeating history".
+
+**3. Undo: remove what never committed.** It goes backward through the changes of the losers only and reverses each one. T2 has no COMMIT, so page 12 goes from 9 back to 10. Each reversal is logged too, as a **compensation log record** (CLR), so a crash *during* undo doesn't undo the same change twice.
+
+**Result:** page 8 is 300 because T1 committed, and page 12 is 10 because T2 didn't.
 
 > [!info] Why redo *everything*, including losers
-> Steal already put some loser bytes on disk. Redoing everything brings the database to a known point, and undo then cleanly rolls the losers back. That's the ARIES trick compared with "only redo winners."
+> Some uncommitted changes are already on disk and some aren't. Redoing everything brings the database to one known state, and undo then cleanly reverses the losers. That's the ARIES trick compared with "only redo winners."
+
+### What Postgres does differently
+
+InnoDB works roughly as above. **Postgres stops after redo.** T2's change is a separate row version, so it can stay on the page: readers ignore it because T2 never committed, and vacuum removes it later. How they can tell is in [[#Force and steal]].
+
+Also, the first time a page changes after a checkpoint, Postgres logs the **whole page** (`full_page_writes`). Recovery restores that copy without comparing LSNs, which also repairs a page that was only half written when the power went.
 
 You won't implement ARIES on a whiteboard. You **will** say: WAL + steal/no-force + three passes. And if someone says "we lost committed data," the answer is that the WAL wasn't `fsync`'d, or the disk lied about it.
 
@@ -210,11 +353,17 @@ The failure mode is the same shape as in Postgres: a long-running transaction ke
 ## Interview Lines
 
 > [!tip] Say it like this
-> - "Committed means the WAL is on disk, not that the heap page is."
+> - "Committed means the COMMIT record is on disk in the WAL, not that the data page is."
+> - "The WAL holds uncommitted changes too. Only the COMMIT record makes them count."
 > - "WAL turns many random page writes into one sequential log `fsync`; the pages flush later."
 > - "Postgres and InnoDB are steal + no-force, so recovery has to redo committed work and undo uncommitted work. That's ARIES."
 > - "The buffer pool is why we care about the working set fitting in RAM."
 > - "MVCC leaves old versions behind. Vacuum or purge cleans them, and a long-running transaction blocks that cleanup for everyone."
+
+## Sources
+
+- PostgreSQL 19 documentation, *WAL Configuration*. https://www.postgresql.org/docs/current/wal-configuration.html
+- PostgreSQL 19 documentation, *Asynchronous Commit*. https://www.postgresql.org/docs/current/wal-async-commit.html
 
 ## Related Notes
 

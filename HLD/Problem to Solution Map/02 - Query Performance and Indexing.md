@@ -206,11 +206,12 @@ updated: 2026-11-27
 
 ### "Committed" data disappears after a crash
 
+- **Recalled:** task 13
 - **Evidence:** medium · PracHub, *Storage Engine Internals* (Jul 2026)
 
 > [!example]- Answer
-> - **Fix:** keep `fsync` on and use disks that honour flushes; a commit is only durable once its WAL record is on disk. **Depth:** [[01 - Storage Engine and Disk IO#Write-Ahead Logging (WAL)]], [[01 - Storage Engine and Disk IO#ARIES (Crash Recovery)]]
-> - **Why it normally survives:** commit means "log on stable storage", not "heap page on disk". Dirty pages (buffer-pool pages newer than disk) are lost in a power cut; ARIES **redo** replays committed work from the WAL, and **undo** rolls back uncommitted work that was stolen onto disk.
+> - **Fix:** keep `fsync` on and use disks that honour flushes; a commit is only durable once its WAL record is on disk. If a replica took over instead of a restart, it may simply have been behind ([[05 - Replication Consistency and Recovery#Async failover loses the last committed writes|async failover]]). **Depth:** [[01 - Storage Engine and Disk IO#The Life of a Write]], [[01 - Storage Engine and Disk IO#Write-Ahead Logging (WAL)]], [[01 - Storage Engine and Disk IO#ARIES (Crash Recovery)]]
+> - **Why it normally survives:** commit means "the log is on disk up to the COMMIT record", not "the data page is on disk". Dirty pages (buffer-pool pages newer than disk) are lost in a power cut; ARIES **redo** applies every logged change the pages are missing, and **undo** rolls back uncommitted work that was stolen onto disk.
 > - **Why WAL instead of `fsync`-ing every dirty page:** WAL writes are sequential and data pages are random, so one log `fsync` covers many page changes that flush later (no-force). Steal plus no-force is why recovery needs both redo and undo.
 
 ### A write firehose overwhelms B-tree in-place updates
@@ -243,6 +244,7 @@ updated: 2026-11-27
 
 ### Working set doesn't fit in RAM
 
+- **Recalled:** task 13
 - **Evidence:** judgement · no interview report found
 
 > [!example]- Answer
