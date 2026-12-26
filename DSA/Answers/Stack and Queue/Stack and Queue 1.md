@@ -148,3 +148,113 @@ int trap(vector<int>& height) {
 ```
 
 **Time:** O(N) | **Space:** O(1)
+
+## Implement Min Stack (Striver A2Z, Stack n Queue, Learning)
+
+**Problem Statement:** Design a stack that supports `push(val)`, `pop()`, `top()` and `getMin()`, where `getMin()` returns the smallest value currently in the stack. Every operation must take `O(1)` time. `pop`, `top` and `getMin` are only called on a non-empty stack. ([LC 155](https://leetcode.com/problems/min-stack/))
+
+### Brute (Scan for the minimum)
+
+**Intuition:** Use a normal stack, and look through every element whenever the minimum is asked for. It works, but `getMin()` is slow.
+
+**Complexity:** **Time:** O(n) for `getMin()`, O(1) for the rest — the scan visits every element | **Space:** O(n) — the stack
+
+**Code:**
+```cpp
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+class MinStack {
+    vector<int> st;
+public:
+    void push(int val) { st.push_back(val); }
+    void pop() { st.pop_back(); }
+    int top() { return st.back(); }
+    int getMin() { return *min_element(st.begin(), st.end()); }
+};
+```
+
+### Better (Store the minimum with each element)
+
+**Intuition:** One `min` variable isn't enough, because when the minimum is popped we don't know what the previous one was. So with every element, also store **the minimum of the stack at the time it was pushed**. Everything below an element stays the same until that element is popped, so its stored minimum is always correct. After a pop, the new top already holds the right minimum.
+
+**Complexity:** **Time:** O(1) for every operation — only the top is touched | **Space:** O(2n) — two values per element
+
+**Code:**
+```cpp
+#include <stack>
+#include <algorithm>
+using namespace std;
+
+class MinStack {
+    stack<pair<int, int>> st;   // {value, minimum up to here}
+public:
+    void push(int val) {
+        int mn = st.empty() ? val : min(val, st.top().second);
+        st.push({val, mn});
+    }
+    void pop() { st.pop(); }
+    int top() { return st.top().first; }
+    int getMin() { return st.top().second; }
+};
+```
+
+### Optimal (One value per element, encode the old minimum)
+
+**Intuition:** The minimum changes only when a new smaller value is pushed. So only at those moments do we need to remember the old minimum. We hide it inside the stack: instead of `val`, push `2 * val - mn`, where `mn` is the old minimum. The real value isn't lost, because it's now in `mn`.
+
+**Explanation:**
+1. **Push:** if the stack is empty, push `val` and set `mn = val`. If `val >= mn`, push it normally. If `val < mn`, push `2 * val - mn`, then set `mn = val`.
+2. **How we recognise an encoded value:** since `val < mn`, `2 * val - mn` is always smaller than `val`, which is the new minimum. A normal value is never smaller than the minimum. So **anything on top that is smaller than `mn` is encoded**.
+3. **Top:** if the top is encoded, the real value is `mn`. Otherwise it's the top itself.
+4. **Pop:** if the top is encoded, the minimum is leaving, so get the old one back: `mn = 2 * mn - top`. Then pop.
+5. Use `long long`, because `2 * val - mn` can go beyond the `int` range.
+
+Dry run:
+
+| Operation | Pushed or popped | Stack | `mn` |
+|---|---|---|---|
+| `push(5)` | 5 | 5 | 5 |
+| `push(3)` | 2×3 − 5 = 1 | 5, 1 | 3 |
+| `push(7)` | 7 | 5, 1, 7 | 3 |
+| `push(1)` | 2×1 − 3 = −1 | 5, 1, 7, −1 | 1 |
+| `pop()` | −1 < 1, so encoded: `mn` = 2×1 − (−1) = 3 | 5, 1, 7 | 3 |
+| `pop()` | 7, normal | 5, 1 | 3 |
+| `top()` | 1 < 3, so encoded: return `mn` = **3** | 5, 1 | 3 |
+
+**Complexity:** **Time:** O(1) for every operation — only the top is touched | **Space:** O(n) — one value per element, plus `mn`
+
+**Code:**
+```cpp
+#include <stack>
+using namespace std;
+
+class MinStack {
+    stack<long long> st;
+    long long mn;
+public:
+    void push(int val) {
+        if (st.empty()) {
+            st.push(val);
+            mn = val;
+        } else if (val >= mn) {
+            st.push(val);
+        } else {
+            st.push(2LL * val - mn);     // hide the old minimum
+            mn = val;
+        }
+    }
+    void pop() {
+        if (st.top() < mn)               // encoded: restore the old minimum
+            mn = 2 * mn - st.top();
+        st.pop();
+    }
+    int top() {
+        return st.top() < mn ? mn : st.top();
+    }
+    int getMin() { return mn; }
+};
+```
+
+In an interview, start with the **Better** version. It's simple and already `O(1)` for everything. Use the Optimal one if they ask you to avoid the extra value per element.

@@ -243,7 +243,7 @@ created: 2026-12-14
 - [ ] Implement Stack using Queue (Striver A2Z, Stack n Queue, Learning)
 - [ ] Implement Queue using Stack (Striver A2Z, Stack n Queue, Learning)
 - [ ] Balanced Parenthesis (Striver A2Z, Stack n Queue, Learning)
-- [ ] Implement Min Stack (Striver A2Z, Stack n Queue, Learning)
+- [x] Implement Min Stack (Striver A2Z, Stack n Queue, Learning) · [[Stack and Queue 1#Implement Min Stack (Striver A2Z, Stack n Queue, Learning)|answer]]
 
 - [ ] Number of Greater Elements to the Right (Striver A2Z, Stack n Queue, Monotonic)
 - [x] Trapping Rainwater (Striver A2Z, Stack n Queue, Monotonic) · [[Stack and Queue 1#Trapping Rainwater (Striver A2Z, Stack n Queue, Monotonic)|answer]]
@@ -437,7 +437,7 @@ created: 2026-12-14
 - [ ] Minimum Falling Path Sum (Striver A2Z, DP, 2D/3D/Grid)
 - [ ] Triangle (Striver A2Z, DP, 2D/3D/Grid)
 
-- [ ] Partition Equal subset sum (Striver A2Z, DP, Subsequences)
+- [x] Partition Equal subset sum (Striver A2Z, DP, Subsequences) · [[Dynamic Programming 1#Partition Equal subset sum (Striver A2Z, DP, Subsequences)|answer]]
 - [ ] Partition set into 2 subsets with min absolute sum difference (Striver A2Z, DP, Subsequences)
 - [ ] Count subsets with sum K (Striver A2Z, DP, Subsequences)
 - [ ] Count partitions with given difference (Striver A2Z, DP, Subsequences)

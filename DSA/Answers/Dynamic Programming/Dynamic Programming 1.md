@@ -304,3 +304,122 @@ public:
     }
 };
 ```
+
+## Partition Equal subset sum (Striver A2Z, DP, Subsequences)
+
+**Problem Statement:** Given an array `nums` of positive integers, return `true` if it can be split into two groups with equal sums. Every element must go into exactly one group.
+
+### Brute (Recursion: take or skip)
+
+**Intuition:** If both groups have equal sums, each one is exactly half of the total. So an odd total is impossible. Otherwise, we only need to find **one** group that adds up to `target = total / 2`, because the leftover elements add up to the other half. For every element there are two choices: take it or skip it.
+
+**Complexity:** **Time:** O(2^n) — two choices per element | **Space:** O(n) — recursion depth
+
+**Code:**
+```cpp
+#include <vector>
+#include <numeric>
+using namespace std;
+
+class Solution {
+    bool solve(int i, int remaining, vector<int>& nums) {
+        if (remaining == 0) return true;
+        if (i == (int)nums.size() || remaining < 0) return false;
+        return solve(i + 1, remaining - nums[i], nums)   // take
+            || solve(i + 1, remaining, nums);            // skip
+    }
+public:
+    bool canPartition(vector<int>& nums) {
+        int total = accumulate(nums.begin(), nums.end(), 0);
+        if (total % 2 != 0) return false;
+        return solve(0, total / 2, nums);
+    }
+};
+```
+
+### Better (Memoization)
+
+**Intuition:** Different choices often reach the same `(i, remaining)`, and the answer from there is always the same. So store it and solve each pair only once.
+
+**Complexity:** **Time:** O(n × target) — each pair is solved once | **Space:** O(n × target) — the `dp` table, plus O(n) recursion depth
+
+**Code:**
+```cpp
+#include <vector>
+#include <numeric>
+using namespace std;
+
+class Solution {
+    vector<vector<int>> dp;   // -1 = not solved yet
+    bool solve(int i, int remaining, vector<int>& nums) {
+        if (remaining == 0) return true;
+        if (i == (int)nums.size() || remaining < 0) return false;
+        if (dp[i][remaining] != -1) return dp[i][remaining];
+        return dp[i][remaining] = solve(i + 1, remaining - nums[i], nums)
+                               || solve(i + 1, remaining, nums);
+    }
+public:
+    bool canPartition(vector<int>& nums) {
+        int total = accumulate(nums.begin(), nums.end(), 0);
+        if (total % 2 != 0) return false;
+        int target = total / 2;
+        dp.assign(nums.size(), vector<int>(target + 1, -1));
+        return solve(0, target, nums);
+    }
+};
+```
+
+### Optimal (1D DP)
+
+**Intuition:** Two ideas drive this:
+
+1. **What `dp[j]` means:** `dp[j]` is `true` if the sum `j` can be formed using some of the numbers seen so far, going left to right.
+2. **What each number does:** for each `num`, we try to add it to every sum we can already form, up to `target - num`, because anything bigger would cross `target`. If `dp[j - num]` is `true`, adding `num` to that sum forms `j`, so `dp[j]` becomes `true`.
+
+Doing this for every number is exactly what keeps the meaning of `dp[j]` correct: after each `num`, `dp` holds every sum up to `target` that some combination of the numbers seen so far can form. We build all of them so that at some point a `num` finds `dp[target - num]` already `true`. That `num` is the last one needed, and `dp[target]` becomes `true`.
+
+**Explanation:**
+1. If `total` is odd, return `false`. Otherwise `target = total / 2`.
+2. Start with `dp[0] = true`, because taking nothing gives a sum of 0.
+3. For each `num`, go through `j` from `target` **down to** `num`, and set `dp[j] = true` if `dp[j - num]` is `true`.
+4. Going downward makes sure `dp[j - num]` is still from **before** this `num`, so each number is used at most once. Going upward would reuse it: with only one `3`, `dp[3]` becomes `true`, and then `dp[6]` wrongly becomes `true` from that same `3`.
+5. The answer is `dp[target]`. Stop early once it's `true`.
+
+Dry run on `nums = [1, 5, 11, 5]`, where `total = 22` and `target = 11`:
+
+| `num` | Added to these sums (up to `target - num`) | Reachable sums after it |
+|---|---|---|
+| Start | | 0 |
+| `1` | 0 | 0, 1 |
+| `5` | 0, 1 | 0, 1, 5, 6 |
+| `11` | 0 | 0, 1, 5, 6, **11** → return `true` |
+
+At `11`, `dp[target - num]` is `dp[0]`, which is already `true`, so `dp[11]` becomes `true`. "The last number" means the last one **needed to reach `target`**, not the last in the array. Here it's `11`, and the final `5` is never looked at.
+
+**Complexity:** **Time:** O(n × target) — each element goes through the array once | **Space:** O(target) — one array
+
+**Code:**
+```cpp
+#include <vector>
+#include <numeric>
+using namespace std;
+
+class Solution {
+public:
+    bool canPartition(vector<int>& nums) {
+        int total = accumulate(nums.begin(), nums.end(), 0);
+        if (total % 2 != 0) return false;        // can't split an odd total
+        int target = total / 2;
+
+        vector<bool> dp(target + 1, false);
+        dp[0] = true;                            // take nothing
+
+        for (int num : nums) {
+            for (int j = target; j >= num; j--)  // downward: use num only once
+                if (dp[j - num]) dp[j] = true;
+            if (dp[target]) return true;
+        }
+        return false;
+    }
+};
+```
